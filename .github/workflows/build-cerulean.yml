@@ -21,10 +21,11 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      # The Java side of the launcher must be compiled with JDK 8
+      # The Java side of the launcher must be compiled with JDK 8.
+      # (Temurin has no macOS arm64 build of JDK 8 in setup-java's catalog, Zulu does.)
       - uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '8'
           architecture: aarch64
 
