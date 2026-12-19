@@ -1,0 +1,57 @@
+name: Build Cerulean
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "JIT/**", ".github/workflows/build-jit.yml" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      # The Java side of the launcher must be compiled with JDK 8
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          architecture: aarch64
+
+      - name: Install build tools
+        run: |
+          brew update
+          brew install make cmake ldid
+
+      - name: Build
+        run: |
+          export BOOTJDK="$JAVA_HOME/bin"
+          "$BOOTJDK/javac" -version
+          gmake -j"$(sysctl -n hw.ncpu)" package PLATFORM=2 RELEASE=1
+
+      - name: Name the IPA
+        run: |
+          ls -lah artifacts
+          cp artifacts/org.angelauramc.amethyst-*-ios.ipa Cerulean.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cerulean.ipa
+          path: Cerulean.ipa
+          retention-days: 90
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Cerulean.ipa
