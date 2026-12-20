@@ -573,3 +573,14 @@
 "home.tile.ai" = "AI Assistant";
 "preference.detail.plugins" = "Manage plugins, permissions and the plugin repository";
 "download.tab.install" = "Yükle";
+
+"launcher.menu.library" = "Kütüphane";
+"library.shaderpacks" = "Shader paketleri";
+"library.texturepacks" = "Doku paketleri";
+"library.mods" = "Modlar ve mod paketleri";
+"library.import" = "Dosyalar'dan içe aktar";
+"library.empty" = "Henüz bir şey eklenmedi.";
+"library.error.no_game_dir" = "Oyun klasörü hazır değil. Önce bir hesap seçin.";
+"launcher.menu.diagnostics" = "Durum";
+"diagnostics.copy" = "Kopyala";
+"diagnostics.copied" = "Kopyalandı";

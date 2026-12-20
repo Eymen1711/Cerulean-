@@ -558,6 +558,9 @@ add_executable(AngelAuraAmethyst
   LauncherNavigationController.m
   LauncherNewsViewController.m
   LauncherHelpViewController.m
+  LauncherLibraryViewController.m
+  LauncherDiagnosticsViewController.m
+  CRMotion.m
   HomeCustomizeViewController.m
   LauncherRootViewController.m
   LauncherCardLayoutViewController.m

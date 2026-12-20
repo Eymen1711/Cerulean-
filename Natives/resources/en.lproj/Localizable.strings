@@ -3463,3 +3463,14 @@
 "home.tile.ai" = "AI Assistant";
 "preference.detail.plugins" = "Manage plugins, permissions and the plugin repository";
 "download.tab.install" = "Install";
+
+"launcher.menu.library" = "Library";
+"library.shaderpacks" = "Shader packs";
+"library.texturepacks" = "Resource packs";
+"library.mods" = "Mods and modpacks";
+"library.import" = "Import from Files";
+"library.empty" = "Nothing added yet.";
+"library.error.no_game_dir" = "The game folder isn't ready. Select an account first.";
+"launcher.menu.diagnostics" = "Status";
+"diagnostics.copy" = "Copy";
+"diagnostics.copied" = "Copied";

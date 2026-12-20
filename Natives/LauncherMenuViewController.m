@@ -61,7 +61,9 @@
         // @{@"icon": @"antenna.radiowaves.left.and.right", @"title": @" ", @"index": @4},
         // @{@"icon": @"network", @"title": @" ", @"index": @5},
         @{@"icon": @"gearshape.fill", @"title": @" ", @"index": @4},
-        @{@"icon": @"questionmark.circle.fill", @"title": @" ", @"index": @5}
+        @{@"icon": @"questionmark.circle.fill", @"title": @" ", @"index": @5},
+        @{@"icon": @"books.vertical.fill", @"title": @" ", @"index": @6},
+        @{@"icon": @"stethoscope", @"title": @" ", @"index": @7}
     ];
     
     self.selectedIndex = 0;
@@ -414,6 +416,14 @@
 
         case 5: // 使用问题（Task 82：FAQ 页）
             [self showHelpPage];
+            break;
+
+        case 6: // Kütüphane (Library): shaderpack / texture pack / mod import
+            [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowLibraryPage" object:nil];
+            break;
+
+        case 7: // Durum (Diagnostics)
+            [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowDiagnosticsPage" object:nil];
             break;
     }
 }

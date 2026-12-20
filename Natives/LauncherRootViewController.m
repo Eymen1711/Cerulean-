@@ -1,6 +1,8 @@
 #import "LauncherRootViewController.h"
 #import "UIKit+NativeSurface.h"
 #import "LauncherMenuViewController.h"
+#import "LauncherLibraryViewController.h"
+#import "LauncherDiagnosticsViewController.h"
 #import "LauncherNewsViewController.h"
 #import "LauncherRightPanelViewController.h"
 #import "DownloadViewController.h"
@@ -455,6 +457,14 @@ static CGFloat LauncherRootLayoutRightPanelWidth(UITraitCollection *trait) {
                                              selector:@selector(showHelpPage)
                                                  name:@"ShowHelpPage"
                                                object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(showLibraryPage)
+                                                 name:@"ShowLibraryPage"
+                                               object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(showDiagnosticsPage)
+                                                 name:@"ShowDiagnosticsPage"
+                                               object:nil];
     // ZeroTier/Terracotta 联机暂时移除（排查启动崩溃）
     // [[NSNotificationCenter defaultCenter] addObserver:self
     //                                          selector:@selector(showMultiplayer)
@@ -648,6 +658,20 @@ static CGFloat LauncherRootLayoutRightPanelWidth(UITraitCollection *trait) {
     // 从 AiSessionStore 取最近会话，没有则让 AIViewController 新建一个
     AiSession *session = [[AiSessionStore sharedStore] lastActiveSession];
     AIViewController *vc = [[AIViewController alloc] initWithSession:session];
+    UINavigationController *navVC = [[UINavigationController alloc] initWithRootViewController:vc];
+    navVC.navigationBar.prefersLargeTitles = NO;
+    [self setContentViewController:navVC animated:YES];
+}
+
+- (void)showLibraryPage {
+    LauncherLibraryViewController *vc = [[LauncherLibraryViewController alloc] init];
+    UINavigationController *navVC = [[UINavigationController alloc] initWithRootViewController:vc];
+    navVC.navigationBar.prefersLargeTitles = NO;
+    [self setContentViewController:navVC animated:YES];
+}
+
+- (void)showDiagnosticsPage {
+    LauncherDiagnosticsViewController *vc = [[LauncherDiagnosticsViewController alloc] init];
     UINavigationController *navVC = [[UINavigationController alloc] initWithRootViewController:vc];
     navVC.navigationBar.prefersLargeTitles = NO;
     [self setContentViewController:navVC animated:YES];
