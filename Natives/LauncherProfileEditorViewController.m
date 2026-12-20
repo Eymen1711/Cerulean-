@@ -4,15 +4,15 @@
 #import "MinecraftResourceUtils.h"
 #import "PickTextField.h"
 #import "PLProfiles.h"
-#import "UIKit+hook.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
+#import "BackgroundManager.h"
 
 @interface LauncherProfileEditorViewController()<UIPickerViewDataSource, UIPickerViewDelegate>
 @property(nonatomic) NSString* oldName;
 
 @property(nonatomic) NSArray<NSDictionary *> *versionList;
-@property(nonatomic) PickTextField* versionTextField;
+@property(nonatomic) UITextField* versionTextField;
 @property(nonatomic) UISegmentedControl* versionTypeControl;
 @property(nonatomic) UIPickerView* versionPickerView;
 @property(nonatomic) UIToolbar* versionPickerToolbar;
@@ -28,11 +28,24 @@
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose target:self action:@selector(actionClose)];
     self.navigationController.modalInPresentation = YES;
     self.prefSectionsVisible = YES;
+    
+    // 设置半透明背景
+    [[BackgroundManager sharedManager] applyEffectToView:self.view];
+    
+    // 设置导航栏半透明样式
+    [[BackgroundManager sharedManager] applyEffectToNavigationBar:self.navigationController.navigationBar];
+    self.navigationController.navigationBar.tintColor = [UIColor systemBlueColor];
 
     // Setup preference getter and setter
     __weak LauncherProfileEditorViewController *weakSelf = self;
     self.getPreference = ^id(NSString *section, NSString *key){
-        NSString *value = weakSelf.profile[key];
+        id rawValue = weakSelf.profile[key];
+        // 兼容 NSDictionary 类型的 javaVersion（旧版直装器写入）
+        if ([rawValue isKindOfClass:[NSDictionary class]]) {
+            id major = rawValue[@"majorVersion"];
+            return major ? [major description] : @"(default)";
+        }
+        NSString *value = rawValue;
         if (value.length > 0 || ![weakSelf isPickFieldAtSection:section key:key]) {
             return value;
         } else {
@@ -54,8 +67,8 @@
     }
     NSArray *rendererKeys = getRendererKeys(YES);
     NSArray *rendererList = getRendererNames(YES);
-    NSArray *touchControlList = [self listFilesAtPath:[NSString stringWithFormat:@"%s/controlmap", getenv("AME_HOME")]];
-    NSArray *gamepadControlList = [self listFilesAtPath:[NSString stringWithFormat:@"%s/controlmap/gamepads", getenv("AME_HOME")]];
+    NSArray *touchControlList = [self listFilesAtPath:[NSString stringWithFormat:@"%s/controlmap", getenv("POJAV_HOME")]];
+    NSArray *gamepadControlList = [self listFilesAtPath:[NSString stringWithFormat:@"%s/controlmap/gamepads", getenv("POJAV_HOME")]];
     NSMutableArray *javaList = [getPrefObject(@"java.java_homes") allKeys].mutableCopy;
     [javaList sortUsingSelector:@selector(compare:)];
     javaList[0] = @"(default)";
@@ -64,7 +77,7 @@
     [self setupVersionPicker];
     id typeVersionPicker = ^void(UITableViewCell *cell, NSString *section, NSString *key, NSDictionary *item){
         self.typeTextField(cell, section, key, item);
-        PickTextField *textField = (id)cell.accessoryView;
+        UITextField *textField = (id)cell.accessoryView;
         weakSelf.versionTextField = textField;
         textField.inputAccessoryView = weakSelf.versionPickerToolbar;
         textField.inputView = weakSelf.versionPickerView;
@@ -139,6 +152,13 @@
               @"pickKeys": javaList,
               @"pickList": javaList
             },
+            @{@"key": @"lwjglVersion",
+              @"icon": @"shippingbox",
+              @"title": @"preference.profile.title.lwjgl_version",
+              @"type": self.typePickField,
+              @"pickKeys": @[@"(default)", @"333", @"341"],
+              @"pickList": @[@"(default)", @"3.3.3", @"3.4.1"]
+            },
             @{@"key": @"javaArgs",
               @"icon": @"slider.vertical.3",
               @"title": @"preference.title.java_args",
@@ -149,6 +169,45 @@
     ];
 
     [super viewDidLoad];
+    // 适配自定义启动器背景：将当前视图控制器透明化，让全局背景（图片/视频）能够透出显示。
+    // 此处在上方已通过 applyEffectToView 为视图添加了毛玻璃/半透明效果，
+    // 这里再调用 makeViewControllerTransparent 以确保 tableView 背景也被置为透明。
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+
+    // 监听版本列表刷新通知
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reloadVersionList)
+                                                 name:@"ReloadProfileList"
+                                               object:nil];
+
+    // 监听背景 UI 效果变化通知：当用户在背景设置中切换毛玻璃/半透明或调整透明度时，
+    // 重新调用 makeViewControllerTransparent 以应用最新的视觉效果，保证背景始终正确透出。
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+/// 重新应用背景效果：当 BackgroundUIEffectChanged 通知到达时调用，
+/// 通过 BackgroundManager 重新设置当前视图控制器的透明度/毛玻璃效果，
+/// 确保 tableView 背景透明、全局背景能够正常透出。
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+}
+
+- (void)reloadVersionList {
+    // 清除当前版本列表缓存，下次打开选择器时会重新加载
+    self.versionList = nil;
+    self.versionSelectedAt = -1;
+    
+    // 如果版本选择器正在显示，立即刷新
+    if (self.versionPickerView && self.versionPickerView.window) {
+        [self changeVersionType:nil];
+    }
 }
 
 - (void)actionClose {
@@ -188,11 +247,11 @@
     }
 
     [PLProfiles.current save];
+    
+    // 发送通知刷新配置文件列表
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"SelectedProfileChanged" object:self.profile[@"name"]];
+    
     [self actionClose];
-
-    // Call LauncherProfilesViewController's viewWillAppear
-    UINavigationController *navVC = (id) ((UISplitViewController *)self.presentingViewController).viewControllers[1];
-    [navVC.viewControllers[0] viewWillAppear:NO];
 }
 
 - (BOOL)isPickFieldAtSection:(NSString *)section key:(NSString *)key {
@@ -219,7 +278,7 @@
     self.versionPickerView = [[UIPickerView alloc] init];
     self.versionPickerView.delegate = self;
     self.versionPickerView.dataSource = self;
-    self.versionPickerToolbar = [[UIToolbar alloc] initWithFrame:CGRectMake(0, 0, 390, 44.0)];
+    self.versionPickerToolbar = [[UIToolbar alloc] initWithFrame:CGRectMake(0.0, 0.0, self.view.frame.size.width, 44.0)];
     self.versionTypeControl = [[UISegmentedControl alloc] initWithItems:@[
         localize(@"Installed", nil),
         localize(@"Releases", nil),
@@ -227,12 +286,12 @@
         localize(@"Old-beta", nil),
         localize(@"Old-alpha", nil)
     ]];
-    self.versionTypeControl.frame = CGRectMake(0, 0, 390, 44.0);
-    self.versionTypeControl.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     [self.versionTypeControl addTarget:self action:@selector(changeVersionType:) forControlEvents:UIControlEventValueChanged];
-    // here we go some random private apis I found
-    [[self.versionTypeControl _uiktest_labelsWithState:0] makeObjectsPerformSelector:@selector(setNumberOfLines:) withObject:nil];
-    [self.versionPickerToolbar addSubview:self.versionTypeControl];
+    self.versionPickerToolbar.items = @[
+        [[UIBarButtonItem alloc] initWithCustomView:self.versionTypeControl],
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil],
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(versionClosePicker)]
+    ];
 }
 
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {

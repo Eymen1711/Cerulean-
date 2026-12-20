@@ -7,6 +7,7 @@
 #import "LauncherNavigationController.h"
 #import "LauncherPreferences.h"
 #import "LauncherPrefContCfgViewController.h"
+#import "BackgroundManager.h"
 #import "PickTextField.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
@@ -22,6 +23,7 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
 @property(nonatomic) NSMutableDictionary *currentMappings;
 @property(nonatomic) NSDictionary *keycodePlist;
 @property(nonatomic) UIPickerView *editPickMapping;
+@property(nonatomic) UIToolbar *editPickToolbar;
 @property(nonatomic) UITextField *activeTextField;
 @property(nonatomic) NSArray<NSString*>* prefSections;
 @property(nonatomic) NSMutableArray<NSNumber*>* prefSectionsVisibility;
@@ -48,7 +50,10 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
     self.tableView.sectionFooterHeight = 50;
     
     [self loadGamepadConfigurationFile];
-    self.prefControllerTypes = @[@{@"name": @"xbox"}, @{@"name": @"playstation"}];
+    // ★ Task311（Switch 选项搬家）：设置页 nintendo_layout 开关行退役，
+    //   任天堂布局改到手柄类型单选里（第三项 Switch）——选中即启用
+    //   control.nintendo_layout 布局交换（见 didSelectRow section 3）。
+    self.prefControllerTypes = @[@{@"name": @"xbox"}, @{@"name": @"playstation"}, @{@"name": @"nintendo"}];
     
     self.prefSections = @[@"config_files", @"game_mappings", @"menu_mappings", @"controller_style"];
     
@@ -58,10 +63,36 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
     self.editPickMapping = [[UIPickerView alloc] init];
     self.editPickMapping.delegate = self;
     self.editPickMapping.dataSource = self;
+    self.editPickToolbar = [[UIToolbar alloc] initWithFrame:CGRectMake(0.0, 0.0, self.view.frame.size.width, 44.0)];
+    UIBarButtonItem *btnFlexibleSpace = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:self action:nil];
+    UIBarButtonItem *editDoneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(closeTextField:)];
+    self.editPickToolbar.items = @[btnFlexibleSpace, editDoneButton];
+
+    // 适配自定义启动器背景：将当前视图控制器透明化，让全局背景（图片/视频）能够透出显示。
+    // 放在 tableView 重新创建之后调用，确保 makeViewControllerTransparent 处理的是最终的 tableView。
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+
+    // 监听背景 UI 效果变化通知：当用户在背景设置中切换毛玻璃/半透明或调整透明度时，
+    // 重新调用 makeViewControllerTransparent 以应用最新的视觉效果，保证背景始终正确透出。
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
+}
+
+/// 重新应用背景效果：当 BackgroundUIEffectChanged 通知到达时调用，
+/// 通过 BackgroundManager 重新设置当前视图控制器的透明度/毛玻璃效果，
+/// 确保 tableView 背景透明、全局背景能够正常透出。
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 - (void)loadGamepadConfigurationFile {
-    NSString *gamepadPath = [NSString stringWithFormat:@"%s/controlmap/gamepads/%@", getenv("AME_HOME"), getPrefObject(@"control.default_gamepad_ctrl")];
+    NSString *gamepadPath = [NSString stringWithFormat:@"%s/controlmap/gamepads/%@", getenv("POJAV_HOME"), getPrefObject(@"control.default_gamepad_ctrl")];
     self.currentMappings = parseJSONFromFile(gamepadPath);
     self.currentFileName = [getPrefObject(@"control.default_ctrl") stringByDeletingPathExtension];
     NSPredicate *filterPredicate = [NSPredicate predicateWithBlock:^BOOL(id obj, NSDictionary *dict) {
@@ -117,8 +148,12 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
         cell.detailTextLabel.text = getPrefObject(@"control.default_gamepad_ctrl");
     } else if(indexPath.section == 1 || indexPath.section == 2) {
         NSNumber *keycode = (NSNumber *)item[@"keycode"];
-        cell.textLabel.text = localize(([NSString stringWithFormat:@"controller_configurator.%@.title.%@", getPrefObject(@"control.controller_type"), item[@"name"]]), nil);
-        PickTextField *view = (id)cell.accessoryView;
+        // ★ Task311：Switch 无专属键名表——面键同为 A/B/X/Y 字母（仅位置语义
+        //   不同，由 nintendo_layout 布局交换处理），键名显示回落 Xbox 表。
+        NSString *ame311_nameType = getPrefObject(@"control.controller_type");
+        if ([ame311_nameType isEqualToString:@"nintendo"]) ame311_nameType = @"xbox";
+        cell.textLabel.text = localize(([NSString stringWithFormat:@"controller_configurator.%@.title.%@", ame311_nameType, item[@"name"]]), nil);
+        UITextField *view = (id)cell.accessoryView;
         if (view == nil) {
             view = [[PickTextField alloc] initWithFrame:CGRectMake(0, 0, cell.bounds.size.width / 2.1, cell.bounds.size.height)];
             [view addTarget:view action:@selector(resignFirstResponder) forControlEvents:UIControlEventEditingDidEndOnExit];
@@ -131,8 +166,8 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
             view.textAlignment = NSTextAlignmentRight;
             view.tintColor = UIColor.clearColor;
             view.adjustsFontSizeToFitWidth = YES;
+            view.inputAccessoryView = self.editPickToolbar;
             view.inputView = self.editPickMapping;
-            [view setupDoneButtonWithTarget:self action:@selector(closeTextField:)];
             cell.accessoryView = view;
         }
         view.text = self.keyCodeMap[[self.keyValueMap indexOfObject:keycode]];
@@ -167,7 +202,13 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
     if(indexPath.section == 0) {
         [self actionMenuLoad];
     } else if(indexPath.section == 3) {
-        setPrefObject(@"control.controller_type", self.prefControllerTypes[indexPath.row][@"name"]);
+        // ★ Task311（Switch 选项搬家）：手柄类型单选同时驱动任天堂布局交换——
+        //   选 Switch = control.nintendo_layout YES（面键 A↔B/X↔Y 位置交换，
+        //   ControllerInput ame310_layoutSwapKeycode 消费）；选 Xbox/PlayStation
+        //   = 恢复 Xbox 位置语义（NO）。偏好键不变，运行时消费点零改动。
+        NSString *ame311_type = self.prefControllerTypes[indexPath.row][@"name"];
+        setPrefObject(@"control.controller_type", ame311_type);
+        setPrefObject(@"control.nintendo_layout", [ame311_type isEqualToString:@"nintendo"] ? @YES : @NO);
         NSIndexSet *section = [NSIndexSet indexSetWithIndexesInRange:NSMakeRange(1, 3)];
         [self.tableView reloadSections:section withRowAnimation:UITableViewRowAnimationNone];
     }
@@ -230,12 +271,12 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
 #pragma mark UI
 
 - (void) dismissModalViewController {
-    [self.navigationController dismissViewControllerAnimated:YES completion:nil];
+    dismissModalViewController(self);
 }
 
 - (void)actionOpenFilePicker:(void (^)(NSString *name))handler {
     FileListViewController *vc = [[FileListViewController alloc] init];
-    vc.listPath = [NSString stringWithFormat:@"%s/controlmap/gamepads", getenv("AME_HOME")];
+    vc.listPath = [NSString stringWithFormat:@"%s/controlmap/gamepads", getenv("POJAV_HOME")];
     
     vc.whenItemSelected = handler;
     vc.modalPresentationStyle = UIModalPresentationPopover;
@@ -278,7 +319,7 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
             showDialog(localize(@"custom_controls.control_menu.save.error.json", nil), error.localizedDescription);
             return;
         }
-        BOOL success = [jsonData writeToFile:[NSString stringWithFormat:@"%s/controlmap/gamepads/%@.json", getenv("AME_HOME"), field.text] options:NSDataWritingAtomic error:&error];
+        BOOL success = [jsonData writeToFile:[NSString stringWithFormat:@"%s/controlmap/gamepads/%@.json", getenv("POJAV_HOME"), field.text] options:NSDataWritingAtomic error:&error];
         if (!success) {
             showDialog(localize(@"custom_controls.control_menu.save.error.write", nil), error.localizedDescription);
             return;
@@ -304,7 +345,7 @@ typedef void(^CreateView)(UITableViewCell *, NSString *, NSDictionary *);
 }
 
 - (void)exitButtonSelector {
-    NSString *gamepadPath = [NSString stringWithFormat:@"%s/controlmap/gamepads/%@", getenv("AME_HOME"), getPrefObject(@"control.default_gamepad_ctrl")];
+    NSString *gamepadPath = [NSString stringWithFormat:@"%s/controlmap/gamepads/%@", getenv("POJAV_HOME"), getPrefObject(@"control.default_gamepad_ctrl")];
     if([self.currentMappings isEqualToDictionary:parseJSONFromFile(gamepadPath)]) {
         [self dismissModalViewController];
     } else {

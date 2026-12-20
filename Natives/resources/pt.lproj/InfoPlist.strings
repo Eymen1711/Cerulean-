@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "A Cerulean usa a rede local para encontrar e comunicar com o AltServer e servidores LAN, e ativar o multijogador via Terracotta (compatível com HMCL/FCL/ZL2).";
+"NSMicrophoneUsageDescription" = "A Cerulean usa o microfone para suportar mods de chat de voz.";

@@ -1,10 +1,13 @@
 #import "LauncherNavigationController.h"
 #import "LauncherPreferences.h"
 #import "LauncherPrefGameDirViewController.h"
+#import "BackgroundManager.h"
 #import "NSFileManager+NRFileManager.h"
 #import "PLProfiles.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
+#import "AmeNativeMenu.h"       // Task247（T9）：伪玻璃档长按菜单 ame240 路由
+#import "LiquidGlassCompat.h"   // Task247（T9）：伪玻璃档分档判定
 
 @interface LauncherPrefGameDirViewController ()<UITextFieldDelegate>
 @property(nonatomic) NSMutableArray *array;
@@ -12,9 +15,17 @@
 
 @implementation LauncherPrefGameDirViewController
 
-- (void)viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
+    // ★ Task247（T9）：伪玻璃档——系统 UIContextMenu 长按菜单改由长按手势
+    //   + ame240 统一路由（磨砂面板）；真液态玻璃/原生档保留系统菜单。
+    if (LGCIsPseudoGlassStyleActive()) {
+        UILongPressGestureRecognizer *ame247_lp =
+            [[UILongPressGestureRecognizer alloc] initWithTarget:self
+                                                          action:@selector(ame247_longPressDirMenu:)];
+        ame247_lp.minimumPressDuration = 0.45;
+        [self.tableView addGestureRecognizer:ame247_lp];
+    }
     [self setTitle:localize(@"preference.title.game_directory", nil)];
 
     self.array = [[NSMutableArray alloc] init];
@@ -24,7 +35,7 @@
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
     self.tableView.sectionFooterHeight = 50;
 
-    NSString *path = [NSString stringWithFormat:@"%s/instances", getenv("AME_HOME")];
+    NSString *path = [NSString stringWithFormat:@"%s/instances", getenv("POJAV_HOME")];
 
     NSFileManager *fm = NSFileManager.defaultManager;
     NSArray *files = [fm contentsOfDirectoryAtPath:path error:nil];
@@ -35,19 +46,59 @@
             [self.array addObject:file];
         }
     }
+
+    // 适配自定义启动器背景：将当前视图控制器透明化，让全局背景（图片/视频）能够透出显示。
+    // 放在 tableView 重新创建之后调用，确保 makeViewControllerTransparent 处理的是最终的 tableView。
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+
+    // 监听背景 UI 效果变化通知：当用户在背景设置中切换毛玻璃/半透明或调整透明度时，
+    // 重新调用 makeViewControllerTransparent 以应用最新的视觉效果，保证背景始终正确透出。
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
 }
 
 - (void)changeSelectionTo:(NSString *)name {
     if (getenv("DEMO_LOCK")) return;
 
     setPrefObject(@"general.game_directory", name);
-    NSString *multidirPath = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), name];
-    NSString *lasmPath = @(getenv("GAME_DIR"));
-    [NSFileManager.defaultManager removeItemAtPath:lasmPath error:nil];
-    [NSFileManager.defaultManager createSymbolicLinkAtPath:lasmPath withDestinationPath:multidirPath error:nil];
+    NSString *multidirPath = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), name];
+    NSString *lasmPath = @(getenv("POJAV_GAME_DIR"));
+    NSError *removeError = nil;
+    [NSFileManager.defaultManager removeItemAtPath:lasmPath error:&removeError];
+    // removeItem 失败不一定是致命的（首次切换时 lasmPath 可能不存在），忽略并继续
+
+    NSError *linkError = nil;
+    BOOL linkOK = [NSFileManager.defaultManager createSymbolicLinkAtPath:lasmPath
+                                                       withDestinationPath:multidirPath
+                                                                     error:&linkError];
+    if (!linkOK) {
+        // 符号链接创建失败：POJAV_GAME_DIR 仍是断链，后续所有路径都会失败。
+        // 提示用户并尽早返回，避免把状态搞得更乱。
+        NSLog(@"[GameDir] createSymbolicLink failed: %@", linkError.localizedDescription);
+        showDialog(localize(@"Error", nil),
+                   [NSString stringWithFormat:localize(@"i18n_str_363", nil), linkError.localizedDescription]);
+        return;
+    }
     [NSFileManager.defaultManager changeCurrentDirectoryPath:lasmPath];
+    // 切换 pref.instancePath 到新目录的 launcher_preferences.plist
+    // （内部会基于 POJAV_GAME_DIR 重新计算，已修复之前需重启启动器的 bug）
     toggleIsolatedPref(NO);
-    [self.navigationController performSelector:@selector(reloadProfileList)];
+
+    // 刷新 PLProfiles 缓存，确保后续读取的是新游戏目录的 launcher_profiles.json
+    [PLProfiles updateCurrent];
+
+    // 尝试直接调用 reloadProfileList，如果 navigationController 响应该选择器
+    if ([self.navigationController respondsToSelector:@selector(reloadProfileList)]) {
+        [self.navigationController performSelector:@selector(reloadProfileList)];
+    } else {
+        // 否则发送通知
+        [[NSNotificationCenter defaultCenter] postNotificationName:@"ReloadProfileList" object:nil];
+    }
+
+    // 发送通知刷新版本配置和编辑 profile 界面
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"SelectedProfileChanged" object:nil];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
@@ -81,7 +132,7 @@
     // Calculate the instance size
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         unsigned long long folderSize = 0;
-        NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), self.array[indexPath.row]];
+        NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), self.array[indexPath.row]];
         [NSFileManager.defaultManager nr_getAllocatedSize:&folderSize ofDirectoryAtURL:[NSURL fileURLWithPath:directory] error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
             cell.detailTextLabel.text = [NSByteCountFormatter stringFromByteCount:folderSize countStyle:NSByteCountFormatterCountStyleMemory];
@@ -131,12 +182,71 @@ viewForFooterInSection:(NSInteger)section
     };
 }
 
+// ★ Task247（T9）：伪玻璃档长按手势 → ame240 统一路由（磨砂面板）。
+//   菜单项与系统上下文菜单同源：外部打开（按可用 scheme）+ 重命名 + 删除
+//   （default 实例仅外部打开）。
+- (void)ame247_longPressDirMenu:(UILongPressGestureRecognizer *)gesture {
+    if (gesture.state != UIGestureRecognizerStateBegan) return;
+    CGPoint ame247_pt = [gesture locationInView:self.tableView];
+    NSIndexPath *ame247_ip = [self.tableView indexPathForRowAtPoint:ame247_pt];
+    if (ame247_ip == nil || ame247_ip.row >= self.array.count) return;
+
+    NSString *ame247_name = self.array[ame247_ip.row];
+    NSString *ame247_dir = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), ame247_name];
+    NSMutableArray<NSDictionary *> *ame247_items = [NSMutableArray array];
+    NSDictionary *ame247_apps = @{
+        @"shareddocuments": @"Files",
+        @"filza": @"Filza",
+        @"santander": @"Santander",
+    };
+    for (NSString *ame247_key in ame247_apps.allKeys) {
+        NSString *ame247_url = [NSString stringWithFormat:@"%@://", ame247_key];
+        if ([UIApplication.sharedApplication canOpenURL:[NSURL URLWithString:ame247_url]]) {
+            NSString *ame247_scheme = ame247_key;
+            [ame247_items addObject:@{
+                @"title": ame247_apps[ame247_key],
+                @"handler": ^{
+                    [UIApplication.sharedApplication
+                        openURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@://%@", ame247_scheme, ame247_dir]]
+                        options:@{} completionHandler:nil];
+                },
+            }];
+        }
+    }
+    if (ame247_ip.row != 0) {
+        [ame247_items addObject:@{
+            @"title": localize(@"Rename", nil),
+            @"systemImage": @"pencil",
+            @"handler": ^{
+                UITableViewCell *ame247_cell = [self.tableView cellForRowAtIndexPath:ame247_ip];
+                [ame247_cell.contentView.subviews.firstObject becomeFirstResponder];
+            },
+        }];
+        [ame247_items addObject:@{
+            @"title": localize(@"Delete", nil),
+            @"systemImage": @"trash",
+            @"destructive": @YES,
+            @"handler": ^{
+                [self actionDeleteAtIndexPath:ame247_ip];
+            },
+        }];
+    }
+    if (ame247_items.count == 0) return;
+    UITableViewCell *ame247_anchor = [self.tableView cellForRowAtIndexPath:ame247_ip];
+    [AmeNativeMenu ame240_presentMenuWithTitle:ame247_name
+                                     dictItems:ame247_items
+                                    sourceView:ame247_anchor ?: self.view];
+}
+
 - (UIContextMenuConfiguration *)tableView:(UITableView *)tableView contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath point:(CGPoint)point 
 {
+    // ★ Task247（T9）：伪玻璃档返回 nil（系统上下文菜单不上场），长按由
+    //   viewDidLoad 挂的手势经 ame240 路由呈磨砂面板。
+    if (LGCIsPseudoGlassStyleActive()) return nil;
     NSArray *menuItems;
     NSMutableArray *openItems = [[NSMutableArray alloc] init];
 
-    NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), self.array[indexPath.row]];
+    NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), self.array[indexPath.row]];
     NSDictionary *apps = @{
         @"shareddocuments": @"Files",
         @"filza": @"Filza",
@@ -221,7 +331,7 @@ viewForFooterInSection:(NSInteger)section
     confirmAlert.popoverPresentationController.sourceView = view;
     confirmAlert.popoverPresentationController.sourceRect = view.bounds;
     UIAlertAction *ok = [UIAlertAction actionWithTitle:localize(@"OK", nil) style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
-        NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), self.array[indexPath.row]];
+        NSString *directory = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), self.array[indexPath.row]];
         NSError *error;
         if([NSFileManager.defaultManager removeItemAtPath:directory error:&error]) {
             if ([getPrefObject(@"general.game_directory") isEqualToString:self.array[indexPath.row]]) {
@@ -241,7 +351,7 @@ viewForFooterInSection:(NSInteger)section
 }
 
 - (void) dismissModalViewController {
-    [self.navigationController dismissViewControllerAnimated:YES completion:nil];
+    dismissModalViewController(self);
 }
 
 #pragma mark UITextField
@@ -258,11 +368,11 @@ viewForFooterInSection:(NSInteger)section
 
     NSError *error;
 
-    NSString *dest = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), sender.text];
+    NSString *dest = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), sender.text];
     if (isFooterView) {
         [NSFileManager.defaultManager createDirectoryAtPath:dest withIntermediateDirectories:NO attributes:nil error:&error];
     } else {
-        NSString *source = [NSString stringWithFormat:@"%s/instances/%@", getenv("AME_HOME"), sender.placeholder];
+        NSString *source = [NSString stringWithFormat:@"%s/instances/%@", getenv("POJAV_HOME"), sender.placeholder];
         [NSFileManager.defaultManager moveItemAtPath:source toPath:dest error:&error];
     }
 
@@ -298,6 +408,17 @@ viewForFooterInSection:(NSInteger)section
     frame.size.width = MAX(50, textField.intrinsicContentSize.width + 10);
     textField.frame = frame;
     return YES;
+}
+
+/// 重新应用背景效果：当 BackgroundUIEffectChanged 通知到达时调用，
+/// 通过 BackgroundManager 重新设置当前视图控制器的透明度/毛玻璃效果，
+/// 确保 tableView 背景透明、全局背景能够正常透出。
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end

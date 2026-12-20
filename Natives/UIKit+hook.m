@@ -3,6 +3,7 @@
 #import "LauncherPreferences.h"
 #import "UIKit+hook.h"
 #import "utils.h"
+#import "AmeFloatingMenu.h"   // ★ Task237：悬浮菜单中央路由（钩子实现所在）
 
 __weak UIWindow *mainWindow, *externalWindow;
 
@@ -29,7 +30,22 @@ void swizzleUIImageMethod(SEL originalAction, SEL swizzledAction) {
 }
 
 void init_hookUIKitConstructor(void) {
-    UIUserInterfaceIdiom idiom = getPrefBool(@"debug.debug_ipad_ui") ? UIUserInterfaceIdiomPad : UIUserInterfaceIdiomPhone;
+    // Task 129g：iPad 机型永远使用真实 Pad idiom（用户实测："iPad9 被识别成
+    // 小屏幕设备，右边的新侧边栏变成小屏幕专用的简略侧边栏"）。
+    // 旧逻辑无条件把 idiom 压成 Phone（除非 debug_ipad_ui），仅靠
+    // PLPreferences 里 realUIIdiom==Pad 的默认值兜底——该默认值的求值时机
+    // 依赖构造器顺序/历史落盘，一旦求值时 idiom 已被改写或旧版本存过 NO，
+    // iPad 就永久落入 Phone 形态（弹窗变底部横条、popover 变全屏、整体
+    // "小屏幕专用"观感）。UIDevice.model 不受任何 hook 影响，是最可靠的
+    // 形态判据：iPad 机型直接 Pad；iPhone 保留原"解锁 iPad UI"开关语义。
+    BOOL ame129g_isIPad = [[[UIDevice currentDevice].model lowercaseString]
+        containsString:@"ipad"];
+    UIUserInterfaceIdiom idiom;
+    if (ame129g_isIPad) {
+        idiom = UIUserInterfaceIdiomPad;
+    } else {
+        idiom = getPrefBool(@"debug.debug_ipad_ui") ? UIUserInterfaceIdiomPad : UIUserInterfaceIdiomPhone;
+    }
     [UIDevice.currentDevice _setActiveUserInterfaceIdiom:idiom];
     [UIScreen.mainScreen _setUserInterfaceIdiom:idiom];
     
@@ -37,7 +53,47 @@ void init_hookUIKitConstructor(void) {
     if(UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone) {
         swizzle(UIPointerInteraction.class, @selector(_updateInteractionIsEnabled), @selector(hook__updateInteractionIsEnabled));
     }
-    
+
+    // ★ Task237（用户指令：“彻底重写所有悬浮菜单样式。不要使用原生
+    //   UIAlertController 加魔改，也不要出现原生与液态玻璃混杂”）：
+    //   Task235/236 的“UIAlertController 玻璃化”双钩子整体退役——那套
+    //   方案把玻璃层塞进系统弹窗的私有视图层级，装机两轮实锤“原生与
+    //   玻璃混杂”。新架构：交换 UIViewController 基类自有的
+    //   presentViewController:animated:completion:（Task236 已验证该
+    //   交换点在本工程可用），玻璃风格下 UIAlertController 【永不上屏】，
+    //   由 AmeFloatingMenu 的全自定义液态玻璃悬浮菜单整体接管渲染
+    //   （镜像失败/非玻璃风格一律零开销直透 = 原生弹窗逐字节不变）。
+    //   实现见 Natives/AmeFloatingMenu.m 尾部的
+    //   UIViewController(Ame237FloatingMenuRouter) 分类。
+    {
+        Method ame237_orig = class_getInstanceMethod([UIViewController class],
+                                                      @selector(presentViewController:animated:completion:));
+        Method ame237_hook = class_getInstanceMethod([UIViewController class],
+                                                      @selector(ame237_hook_presentViewController:animated:completion:));
+        if (ame237_orig != NULL && ame237_hook != NULL) {
+            method_exchangeImplementations(ame237_orig, ame237_hook);
+            NSLog(@"[AmeMenu] Task237 floating-menu router installed (glass style presents custom menus; native style passes through)");
+        } else {
+            NSLog(@"[AmeMenu] Task237 floating-menu router SKIPPED (base selector missing -- unexpected)");
+        }
+    }
+
+    // ★ Task275（P1-b1）：dismiss 侧镜像改道钩子（与 Task237 present 钩子配对；
+    //   玻璃档下源 alert 的 dismiss 打在从未上屏的对象上 = 镜像永不关 +
+    //   completion 死亡，见 AmeFloatingMenu.m 路由分类注释）。
+    {
+        Method ame275_orig = class_getInstanceMethod([UIViewController class],
+                                                      @selector(dismissViewControllerAnimated:completion:));
+        Method ame275_hook = class_getInstanceMethod([UIViewController class],
+                                                      @selector(ame237_hook_dismissViewControllerAnimated:completion:));
+        if (ame275_orig != NULL && ame275_hook != NULL) {
+            method_exchangeImplementations(ame275_orig, ame275_hook);
+            NSLog(@"[AmeMenu] Task275 dismiss router installed (mirrored alert dismiss re-routed; native style passes through)");
+        } else {
+            NSLog(@"[AmeMenu] Task275 dismiss router SKIPPED (base selector missing -- unexpected)");
+        }
+    }
+
     // Add this line to swizzle the _imageWithSize: method
     swizzleUIImageMethod(NSSelectorFromString(@"_imageWithSize:"), @selector(hook_imageWithSize:));
 
@@ -54,12 +110,6 @@ void init_hookUIKitConstructor(void) {
         swizzleClass(UISwitch.class, @selector(visualElementForTraitCollection:), @selector(hook_visualElementForTraitCollection:));
    }
 }
-
-@implementation UIBarButtonItem(addition)
-- (UIView *)buttonGlassView {
-    return self.view.superview.superview.superview.superview;
-}
-@end
 
 @implementation UIDevice(hook)
 
@@ -182,6 +232,12 @@ void init_hookUIKitConstructor(void) {
 }
 
 - (UIViewController *)visibleViewController {
+    // 修复上游 Issue #41：防御性检查 ——
+    // 如果 self 不是 UIWindow（例如 __weak 全局变量被错误指向了其他对象），
+    // 直接返回 nil 而不是访问 rootViewController 触发 unrecognized selector 崩溃。
+    if (![self isKindOfClass:[UIWindow class]]) {
+        return nil;
+    }
     UIViewController *current = self.rootViewController;
     while (current.presentedViewController) {
         if ([current.presentedViewController isKindOfClass:UIAlertController.class] || [current.presentedViewController isKindOfClass:NSClassFromString(@"UIInputWindowController")]) {
@@ -190,7 +246,7 @@ void init_hookUIKitConstructor(void) {
         current = current.presentedViewController;
     }
     if ([current isKindOfClass:UINavigationController.class]) {
-        return [(UINavigationController *)self.rootViewController visibleViewController];
+        return [(UINavigationController *)current visibleViewController];
     } else {
         return current;
     }
@@ -234,5 +290,12 @@ void init_hookUIKitConstructor(void) {
 @end
 
 UIViewController* currentVC() {
-    return UIWindow.mainWindow.visibleViewController;
+    UIWindow *window = UIWindow.mainWindow;
+    if (!window) return nil;
+    return window.visibleViewController;
 }
+
+// Task237：Task235/236 的 UIAlertController(Ame235GlassAlert) 与
+// UIViewController(Ame236GlassPresent) 两个魔改分类已随本轮“悬浮菜单
+// 彻底重写”整体退役（玻璃化改由 Natives/AmeFloatingMenu.m 的全自定义
+// 液态玻璃悬浮菜单整体接管，原生弹窗在玻璃风格下永不上屏）。
