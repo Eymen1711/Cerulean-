@@ -16,6 +16,14 @@
          TrollStore builds keep them via entitlements.trollstore.xml
          (TROLLSTORE_JIT_ENT=1), where they are actually honored. -->
 
+    <!-- Memory entitlements: without them iPadOS kills the game process (SIGKILL / jetsam)
+         on devices with little RAM. Honored on jailbroken/TrollStore installs and
+         when the signing profile grants them. -->
+    <key>com.apple.developer.kernel.extended-virtual-addressing</key>
+    <true/>
+    <key>com.apple.developer.kernel.increased-memory-limit</key>
+    <true/>
+
     <!-- Give ability to change Jetsam task limit by itself -->
     <key>com.apple.private.memorystatus</key>
     <true/>
