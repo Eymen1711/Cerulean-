@@ -118,6 +118,16 @@
             }
         }
         [MinecraftResourceUtils tweakVersionJson:self.metadata];
+        // Minecraft 26.x and newer use SDL3 (org.lwjgl:lwjgl-sdl) for windowing/input.
+        // The bundled engine only ships GLFW-based LWJGL, so such versions would
+        // crash at startup with NoClassDefFoundError: org/lwjgl/sdl/SDL.
+        for (NSDictionary *lib in self.metadata[@"libraries"]) {
+            NSString *libName = [lib isKindOfClass:NSDictionary.class] ? lib[@"name"] : nil;
+            if ([libName hasPrefix:@"org.lwjgl:lwjgl-sdl"]) {
+                [self finishDownloadWithErrorString:@"Bu Minecraft sürümü (26.x ve üzeri) SDL3 gerektiriyor ve Cerulean motoru henüz desteklemiyor. Lütfen 1.21.x veya daha eski bir sürüm seç.\n\nThis Minecraft version (26.x and newer) requires SDL3, which the Cerulean engine does not support yet. Please pick 1.21.x or older."];
+                return;
+            }
+        }
         success();
     };
 
