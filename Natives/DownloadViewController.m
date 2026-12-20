@@ -725,7 +725,7 @@ static inline NSString *ame267_lockedDownloadTarget(NSString *ame267_target) {
     // ★ Task267（目标实例可见性）：快照语义保留（防下载中途切实例误写
     //   目录），但目标实例必须在 UI 上可见——页面标题带上实例名，消除
     //   "资源到底装到哪个实例"的黑盒感。
-    self.title = [NSString stringWithFormat:localize(@"ame267.download.target_title", @"下载 · 实例：%@"), self.targetProfileName ?: @"default"];
+    self.title = [NSString stringWithFormat:localize(@"ame267.download.target_title", localize(@"cn_b6681ad19f", nil)), self.targetProfileName ?: @"default"];
 
     [self setupUI];
     // 初始 tab：默认 0（版本）；资源管理界面"去下载"引导跳转时会指定对应资源类型 tab
@@ -758,7 +758,7 @@ static inline NSString *ame267_lockedDownloadTarget(NSString *ame267_target) {
         !self.ame267_profileMismatchToasted) {
         self.ame267_profileMismatchToasted = YES;
         dispatch_async(dispatch_get_main_queue(), ^{
-            [NMToast showMessage:[NSString stringWithFormat:localize(@"ame267.download.target_mismatch", @"注意：下载目标实例仍为「%@」（打开下载页时锁定），切换实例请重新进入下载页"), self.targetProfileName]];
+            [NMToast showMessage:[NSString stringWithFormat:localize(@"ame267.download.target_mismatch", localize(@"cn_aa1c1d178e", nil)), self.targetProfileName]];
         });
     }
     // 重新隐藏导航栏黑条（pop 回根页面时 topViewController == self）
@@ -1393,7 +1393,7 @@ static inline NSString *ame267_lockedDownloadTarget(NSString *ame267_target) {
 
     // ===== 2. 游戏版本选择按钮 =====
     self.sidebarVersionButton = [self createSidebarSelectButtonWithTitle:localize(@"i18n_str_2031", nil)
-                                                                    value:localize(@"ame193.misc.2", @"全部版本")
+                                                                    value:localize(@"ame193.misc.2", localize(@"cn_a027425804", nil))
                                                                   selector:@selector(sidebarVersionButtonClicked:)];
     [self.filterSidebarContainer addSubview:self.sidebarVersionButton];
     self.sidebarVersionTitleLabel = [self findSubviewInButton:self.sidebarVersionButton withTag:100];
@@ -1407,7 +1407,7 @@ static inline NSString *ame267_lockedDownloadTarget(NSString *ame267_target) {
 
     // ===== 3. 模组加载器选择按钮 =====
     self.sidebarLoaderButton = [self createSidebarSelectButtonWithTitle:localize(@"i18n_str_160", nil)
-                                                                   value:localize(@"ame193.misc.1", @"全部")
+                                                                   value:localize(@"ame193.misc.1", localize(@"cn_a8b0c20416", nil))
                                                                  selector:@selector(sidebarLoaderButtonClicked:)];
     [self.filterSidebarContainer addSubview:self.sidebarLoaderButton];
     self.sidebarLoaderTitleLabel = [self findSubviewInButton:self.sidebarLoaderButton withTag:100];
@@ -3190,7 +3190,7 @@ static const NSTimeInterval kAme291MergeWindowSeconds = 7.0 * 24.0 * 3600.0;
         [ame240_items addObject:@{
             @"title": version,
             @"handler": ^{
-                if ([version isEqualToString:localize(@"ame193.misc.2", @"全部版本")]) {
+                if ([version isEqualToString:localize(@"ame193.misc.2", localize(@"cn_a027425804", nil))]) {
                     self.currentGameVersion = nil;
                 } else {
                     self.currentGameVersion = version;

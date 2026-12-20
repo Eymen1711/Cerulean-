@@ -301,7 +301,7 @@
         "dynamicY": "0.0 * ${screen_height} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin}",
         "passThruEnabled": false,
         "cornerRadius": 40,
-        "name": "数字\n按键",
+        "name": "Sayı\ntuşları",
         "isSwipeable": false
       },
       "orientation": "FREE"
@@ -330,7 +330,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin} - ${height} - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "保持\n左键",
+          "name": "Sol\ntık kilit",
           "isSwipeable": false
         },
         {
@@ -355,7 +355,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin} - ${height} - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "保持\n右键",
+          "name": "Sağ\ntık kilit",
           "isSwipeable": false
         },
         {
@@ -380,7 +380,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.000000) / 101.000000 * ${preferred_scale}) - ${margin} + (px(45.000000) / 101.000000 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "显示\n区块",
+          "name": "Chunk\ngöster",
           "isSwipeable": false
         },
         {
@@ -405,7 +405,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "显示\n判定箱",
+          "name": "Hitbox\ngöster",
           "isSwipeable": false
         },
         {
@@ -430,7 +430,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin} - ${height} - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "保持\nCTRL",
+          "name": "CTRL\nkilit",
           "isSwipeable": false
         },
         {
@@ -455,7 +455,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "重载\n资源包",
+          "name": "Kaynak\nyenile",
           "isSwipeable": false
         },
         {
@@ -480,7 +480,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - ${height} - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "模式\n切换器",
+          "name": "Mod\ndeğiştir",
           "isSwipeable": false
         },
         {
@@ -505,7 +505,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.0) /100.0 * ${preferred_scale}) - ${margin} - ${height} - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "保持\nSHIFT",
+          "name": "SHIFT\nkilit",
           "isSwipeable": false
         }
       ],
@@ -531,7 +531,7 @@
         "dynamicY": "0.0 * ${screen_height} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} - (px(43.333332) /100.0 * ${preferred_scale}) - ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin}",
         "passThruEnabled": false,
         "cornerRadius": 40,
-        "name": "按键\n工具",
+        "name": "Tuş\naraçları",
         "isSwipeable": false
       },
       "orientation": "FREE"
@@ -685,7 +685,7 @@
           "dynamicY": "0.38922715 * ${screen_height} - (px(45.000000) / 100.000000 * ${preferred_scale}) - ${margin} + (px(45.000000) / 100.000000 * ${preferred_scale}) + ${margin} + (px(77.000000) / 101.000000 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "右SHIFT",
+          "name": "Sağ SHIFT",
           "isSwipeable": false
         },
         {
@@ -736,7 +736,7 @@
         "dynamicY": "1.0 * ${screen_height} - (px(40.0) /100.0 * ${preferred_scale}) - (px(40.0) /100.0 * ${preferred_scale}) - ${margin} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin}",
         "passThruEnabled": false,
         "cornerRadius": 40,
-        "name": "常用\n操作键",
+        "name": "Sık\nkullanılan",
         "isSwipeable": false
       },
       "orientation": "FREE"
@@ -790,7 +790,7 @@
           "dynamicY": "0.0 * ${screen_height} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin} - (px(40.000000) / 100.000000 * ${preferred_scale}) - ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "中",
+          "name": "TR",
           "isSwipeable": false
         },
         {
@@ -841,7 +841,7 @@
         "dynamicY": "0.0 * ${screen_height} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} - (px(43.333332) /100.0 * ${preferred_scale}) - ${margin} + (px(43.333332) /100.0 * ${preferred_scale}) + ${margin} - ${height} - ${margin}",
         "passThruEnabled": false,
         "cornerRadius": 40,
-        "name": "鼠标\n滚轮",
+        "name": "Fare\ntekeri",
         "isSwipeable": false
       },
       "orientation": "FREE"
@@ -1917,7 +1917,7 @@
           "dynamicY": "0.01110777 * ${screen_height} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "大写锁定",
+          "name": "Caps Lock",
           "isSwipeable": false
         },
         {
@@ -1942,7 +1942,7 @@
           "dynamicY": "0.01110777 * ${screen_height} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "右SHIFT",
+          "name": "Sağ SHIFT",
           "isSwipeable": false
         },
         {
@@ -2192,7 +2192,7 @@
           "dynamicY": "0.01110777 * ${screen_height} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin} - (px(28.333334) /100.0 * ${preferred_scale}) - ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "左ALT",
+          "name": "Sol ALT",
           "isSwipeable": false
         },
         {
@@ -2217,7 +2217,7 @@
           "dynamicY": "0.01110777 * ${screen_height} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(26.666666) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin} - (px(28.333334) /100.0 * ${preferred_scale}) - ${margin} + (px(28.333334) /100.0 * ${preferred_scale}) + ${margin}",
           "passThruEnabled": false,
           "cornerRadius": 40,
-          "name": "右ALT",
+          "name": "Sağ ALT",
           "isSwipeable": false
         },
         {
@@ -2447,7 +2447,7 @@
       "dynamicY": "0.0 * ${screen_height}",
       "passThruEnabled": false,
       "cornerRadius": 40,
-      "name": "⚙\n主菜单",
+      "name": "⚙\nMenü",
       "isSwipeable": false
     },
     {
@@ -2497,7 +2497,7 @@
       "dynamicY": "1.0 * ${screen_height} - (px(40.0) /100.0 * ${preferred_scale}) - (px(40.0) /100.0 * ${preferred_scale}) - ${margin} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin}",
       "passThruEnabled": false,
       "cornerRadius": 40,
-      "name": "虚拟\n鼠标",
+      "name": "Sanal\nfare",
       "isSwipeable": false
     },
     {
@@ -2597,7 +2597,7 @@
       "dynamicY": "0.0 * ${screen_height} + (px(40.0) /100.0 * ${preferred_scale}) + ${margin} - ${height} - ${margin}",
       "passThruEnabled": false,
       "cornerRadius": 40,
-      "name": "✎\n输入法",
+      "name": "✎\nKlavye",
       "isSwipeable": false
     },
     {
@@ -2672,7 +2672,7 @@
       "dynamicY": "0.707975  * ${screen_height} - ${height}",
       "passThruEnabled": false,
       "cornerRadius": 40,
-      "name": "左键",
+      "name": "Sol tık",
       "isSwipeable": false
     },
     {
@@ -2697,7 +2697,7 @@
       "dynamicY": "0.603094  * ${screen_height} - ${height}",
       "passThruEnabled": false,
       "cornerRadius": 40,
-      "name": "右键",
+      "name": "Sağ tık",
       "isSwipeable": false
     },
     {
@@ -2794,7 +2794,7 @@
       "dynamicY": "0.622213  * ${screen_height} - ${height}",
       "passThruEnabled": false,
       "cornerRadius": 65,
-      "name": "持续     奔跑",
+      "name": "Sürekli koş",
       "isSwipeable": false
     }
   ],

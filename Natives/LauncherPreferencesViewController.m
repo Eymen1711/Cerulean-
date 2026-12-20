@@ -1778,7 +1778,7 @@ if ([section isEqualToString:@"general"]) {
             },
             @{@"key": @"jvm_preset",
                 @"hasDetail": @YES,
-                @"title": localize(@"preference.title.jvm_preset", @"JVM 预设"),
+                @"title": localize(@"preference.title.jvm_preset", localize(@"cn_cd2ce2953d", nil)),
                 @"icon": @"gauge",
                 @"type": self.typePickField,
                 @"enableCondition": whenNotInGame,
@@ -1789,15 +1789,15 @@ if ([section isEqualToString:@"general"]) {
                     @"custom"
                 ],
                 @"pickList": @[
-                    localize(@"jvm.preset.memory", @"省内存"),
-                    localize(@"jvm.preset.normal", @"正常（默认）"),
-                    localize(@"jvm.preset.performance", @"性能优先"),
-                    localize(@"jvm.preset.custom", @"自定义")
+                    localize(@"jvm.preset.memory", localize(@"cn_8207ad3e11", nil)),
+                    localize(@"jvm.preset.normal", localize(@"cn_b1ece2ba96", nil)),
+                    localize(@"jvm.preset.performance", localize(@"cn_89a380dc32", nil)),
+                    localize(@"jvm.preset.custom", localize(@"cn_f1d4ff50f3", nil))
                 ]
             },
             @{@"key": @"jvm_preset_custom_args",
                 @"hasDetail": @YES,
-                @"title": localize(@"preference.title.jvm_preset_custom_args", @"自定义 JVM 参数"),
+                @"title": localize(@"preference.title.jvm_preset_custom_args", localize(@"cn_f701ae1417", nil)),
                 @"icon": @"slider.horizontal.3",
                 @"type": self.typeTextField,
                 @"enableCondition": whenNotInGame
@@ -1901,7 +1901,7 @@ if ([section isEqualToString:@"general"]) {
         @[
             @{@"icon": @"sparkles"},
             @{@"key": @"provider_config",
-              @"title": localize(@"ame193.misc.7", @"提供商配置"),
+              @"title": localize(@"ame193.misc.7", localize(@"cn_6bbab9033c", nil)),
               @"icon": @"globe.asia.australia.fill",
               @"type": self.typeButton,
               @"action": ^void(){
@@ -1912,7 +1912,7 @@ if ([section isEqualToString:@"general"]) {
               }
             },
             @{@"key": @"session_list",
-              @"title": localize(@"ame193.misc.8", @"会话列表"),
+              @"title": localize(@"ame193.misc.8", localize(@"cn_b87e250191", nil)),
               @"icon": @"rectangle.stack.badge.person.crop",
               @"type": self.typeButton,
               @"action": ^void(){
@@ -1940,12 +1940,12 @@ if ([section isEqualToString:@"general"]) {
               ]
             },
             @{@"key": @"markdown_enabled",
-              @"title": localize(@"ame193.misc.9", @"Markdown 渲染"),
+              @"title": localize(@"ame193.misc.9", localize(@"cn_6126b1cefc", nil)),
               @"icon": @"textformat",
               @"type": self.typeSwitch
             },
             @{@"key": @"system_prompt",
-              @"title": localize(@"ame193.ai.9", @"系统提示词"),
+              @"title": localize(@"ame193.ai.9", localize(@"cn_cbdb6bc941", nil)),
               @"icon": @"text.book.closed.fill",
               @"type": self.typeButton,
               @"action": ^void(){
@@ -2157,7 +2157,7 @@ if ([section isEqualToString:@"general"]) {
     if (name.length == 0) {
         name = info[@"CFBundleName"];
     }
-    return name.length ? name : @"Prisma";
+    return name.length ? name : @"Cerulean";
 }
 
 - (void)setupHeroHeader {
@@ -2482,16 +2482,16 @@ if ([section isEqualToString:@"general"]) {
     // 分配量，并推荐付费开发者证书；按钮从 GetMoreRam（GitHub 仓库）改为
     // "付费开发者证书"（B 站视频教程 b23.tv/WtgrPJM）。
     UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:localize(@"mem_help.title", @"关于内存限制")
+        alertControllerWithTitle:localize(@"mem_help.title", localize(@"cn_f096fbec37", nil))
                          message:localize(@"mem_help.message",
-                             @"·扩展内存限制权限，使用GetMoreRAM开启\n"
+                             localize(@"cn_ac9c47c88f", nil)
                               "让iOS为启动器分配更多内存空间，通常能分配6GB内存\n\n"
                               "·扩展虚拟内存权限，开启方式见下\n"
                               "让iOS为启动器分配更多内存寻址，通常能分配7GB内存并提升稳定性\n\n"
                               "推荐使用付费开发者证书，安装软件自动开启上述权限且支持开启JIT")
                   preferredStyle:UIAlertControllerStyleAlert];
 
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"mem_help.button", @"付费开发者证书")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"mem_help.button", localize(@"cn_414474e49e", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *action) {
         NSURL *url = [NSURL URLWithString:@"https://b23.tv/WtgrPJM"];

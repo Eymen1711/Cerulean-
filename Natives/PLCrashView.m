@@ -451,8 +451,8 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
         _oomSuggestionLabel.textAlignment = NSTextAlignmentCenter;
         _oomSuggestionLabel.numberOfLines = 0;
         NSString *suggestion = [NSString stringWithFormat:@"%@ %@",
-                                localize(@"crash.suggestion", @"建议操作"),
-                                localize(@"crash.suggestion.oom", @"iOS 内存限制导致崩溃，建议使用 GetMoreRam (LiveContainer) 解除内存限制后重试")];
+                                localize(@"crash.suggestion", localize(@"cn_f3c2fae2bd", nil)),
+                                localize(@"crash.suggestion.oom", localize(@"cn_0f3125b6a9", nil))];
         _oomSuggestionLabel.text = suggestion;
         [_errorCardView addSubview:_oomSuggestionLabel];
 
@@ -532,7 +532,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
 
     _suggestionsTitleLabel = [[UILabel alloc] init];
     _suggestionsTitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    _suggestionsTitleLabel.text = localize(@"crash.quick_fix", @"快速修复建议");
+    _suggestionsTitleLabel.text = localize(@"crash.quick_fix", localize(@"cn_e5e63dff85", nil));
     _suggestionsTitleLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
     _suggestionsTitleLabel.textColor = [UIColor labelColor];
     [titleRow addSubview:_suggestionsTitleLabel];
@@ -621,65 +621,65 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
 
     switch (self.crashType) {
         case CrashTypeOOM:
-            [result addObject:@{@"icon": @"arrow.down.circle", @"text": localize(@"crash.suggestion.oom_ram", @"降低内存分配（建议 1024-2048MB）")}];
-            [result addObject:@{@"icon": @"sparkles", @"text": localize(@"crash.suggestion.oom_getmoream", @"使用 GetMoreRam (LiveContainer) 解除 iOS 内存限制")}];
-            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.oom_mods", @"移除重量级 Mod（如光影、高清材质）")}];
-            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.oom_restart", @"重启启动器后重试（释放内存碎片）")}];
+            [result addObject:@{@"icon": @"arrow.down.circle", @"text": localize(@"crash.suggestion.oom_ram", localize(@"cn_8f3675451b", nil))}];
+            [result addObject:@{@"icon": @"sparkles", @"text": localize(@"crash.suggestion.oom_getmoream", localize(@"cn_9c9eef0fb0", nil))}];
+            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.oom_mods", localize(@"cn_720412c1fc", nil))}];
+            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.oom_restart", localize(@"cn_9af6e4aab7", nil))}];
             break;
         case CrashTypeSegfault:
-            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.segfault_renderer", @"尝试切换渲染器（MobileGlues / Zink / MoltenVK / ANGLE / VirGL）")}];
-            [result addObject:@{@"icon": @"shield", @"text": localize(@"crash.suggestion.segfault_jit", @"确保 JIT 已启用（设置→调试：自动/StikDebug/SideStore/StosDebug/JitStreamer-EB/TrollStore/手动）")}];
-            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.segfault_restart", @"重启启动器后重试")}];
+            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.segfault_renderer", localize(@"cn_d743792e83", nil))}];
+            [result addObject:@{@"icon": @"shield", @"text": localize(@"crash.suggestion.segfault_jit", localize(@"cn_bac5534fa5", nil))}];
+            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.segfault_restart", localize(@"cn_8d456e4052", nil))}];
             break;
         case CrashTypeAbort:
-            [result addObject:@{@"icon": @"exclamationmark.bubble", @"text": localize(@"crash.suggestion.abort_mods", @"检查 Mod 是否兼容（移除最近添加的 Mod）")}];
-            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.abort_renderer", @"尝试切换渲染器")}];
-            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.abort_restart", @"重启启动器后重试")}];
+            [result addObject:@{@"icon": @"exclamationmark.bubble", @"text": localize(@"crash.suggestion.abort_mods", localize(@"cn_062cf05c1f", nil))}];
+            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.abort_renderer", localize(@"cn_79f70ff2bd", nil))}];
+            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.abort_restart", localize(@"cn_8d456e4052", nil))}];
             break;
         case CrashTypeModConflict:
-            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.modconflict_remove", @"移除最近添加的 Mod")}];
-            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.modconflict_check", @"检查 Mod 版本兼容性（Forge/Fabric/API 版本）")}];
-            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.modconflict_log", @"查看完整日志定位冲突 Mod")}];
+            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.modconflict_remove", localize(@"cn_68b6ae2e2d", nil))}];
+            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.modconflict_check", localize(@"cn_01a594c403", nil))}];
+            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.modconflict_log", localize(@"cn_20d80c36b6", nil))}];
             break;
         case CrashTypeMissingLibrary:
-            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": localize(@"crash.suggestion.missinglib_reinstall", @"重新安装当前游戏版本")}];
-            [result addObject:@{@"icon": @"folder", @"text": localize(@"crash.suggestion.missinglib_check", @"检查实例目录中的 libraries 文件夹是否完整")}];
-            [result addObject:@{@"icon": @"wifi", @"text": localize(@"crash.suggestion.missinglib_network", @"检查网络连接，确保下载源可访问")}];
+            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": localize(@"crash.suggestion.missinglib_reinstall", localize(@"cn_e57c1285d4", nil))}];
+            [result addObject:@{@"icon": @"folder", @"text": localize(@"crash.suggestion.missinglib_check", localize(@"cn_c3da92fa92", nil))}];
+            [result addObject:@{@"icon": @"wifi", @"text": localize(@"crash.suggestion.missinglib_network", localize(@"cn_048581b93f", nil))}];
             break;
         case CrashTypeMissingMods:
-            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": [NSString stringWithFormat:localize(@"ame193.crash.1", @"删除该实例并重新导入整合包（建议换个下载源重试）%@"), self.ame95_missingModNames.count > 0 ? [NSString stringWithFormat:localize(@"ame193.crash.2", @"——重点确认：%@"), [self.ame95_missingModNames componentsJoinedByString:@"、"]] : @""]}];
-            [result addObject:@{@"icon": @"square.and.pencil", @"text": localize(@"crash.suggestion.missingmods_manual", @"或在 Mod 管理器中手动补齐缺失的 mod（版本需与整合包要求一致）")}];
+            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": [NSString stringWithFormat:localize(@"ame193.crash.1", localize(@"cn_091745d7a4", nil)), self.ame95_missingModNames.count > 0 ? [NSString stringWithFormat:localize(@"ame193.crash.2", localize(@"cn_3515a06232", nil)), [self.ame95_missingModNames componentsJoinedByString:@"、"]] : @""]}];
+            [result addObject:@{@"icon": @"square.and.pencil", @"text": localize(@"crash.suggestion.missingmods_manual", localize(@"cn_bc36f47628", nil))}];
             if (self.ame95_overriddenEvidence.length > 0) {
-                [result addObject:@{@"icon": @"eye.slash", @"text": localize(@"crash.suggestion.missingmods_override", @"日志显示依赖检查被覆盖（Dependencies overridden），它会让缺失 mod 逃避报错直到运行时崩溃；修复后可删掉 config/fabric-loader.json 里的 dependencyOverrides 条目")}];
+                [result addObject:@{@"icon": @"eye.slash", @"text": localize(@"crash.suggestion.missingmods_override", localize(@"cn_7497cf4799", nil))}];
             }
-            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.missingmods_share", @"分享 latestlog.txt 反馈，可凭崩溃报告中的缺失类清单直接定位")}];
+            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.missingmods_share", localize(@"cn_4ecab5a8b3", nil))}];
             break;
         case CrashTypeJavaVersionMismatch:
-            [result addObject:@{@"icon": @"hammer", @"text": localize(@"crash.suggestion.javaver_change", @"在设置中切换 Java 版本（8/17/21）")}];
-            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.javaver_check", @"检查游戏版本要求的 Java 版本")}];
+            [result addObject:@{@"icon": @"hammer", @"text": localize(@"crash.suggestion.javaver_change", localize(@"cn_b68d5cf9bc", nil))}];
+            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.javaver_check", localize(@"cn_524b459457", nil))}];
             break;
         case CrashTypeRendererError:
-            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.renderer_switch", @"尝试切换渲染器：MobileGlues / Zink / MoltenVK / ANGLE / VirGL")}];
-            [result addObject:@{@"icon": @"eye.slash", @"text": localize(@"crash.suggestion.renderer_shader", @"禁用光影包后重试")}];
-            [result addObject:@{@"icon": @"arrow.down.circle", @"text": localize(@"crash.suggestion.renderer_resolution", @"降低游戏分辨率缩放比例")}];
+            [result addObject:@{@"icon": @"cpu", @"text": localize(@"crash.suggestion.renderer_switch", localize(@"cn_f9ee04f849", nil))}];
+            [result addObject:@{@"icon": @"eye.slash", @"text": localize(@"crash.suggestion.renderer_shader", localize(@"cn_bc62554529", nil))}];
+            [result addObject:@{@"icon": @"arrow.down.circle", @"text": localize(@"crash.suggestion.renderer_resolution", localize(@"cn_f930873030", nil))}];
             break;
         case CrashTypeModLoadingFailure:
-            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.modload_remove", @"移除问题 Mod（查看日志中的错误行）")}];
-            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": localize(@"crash.suggestion.modload_update", @"更新 Mod 加载器（Forge/Fabric/OptiFine）")}];
-            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.modload_version", @"检查 Mod 是否支持当前 MC 版本")}];
+            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.modload_remove", localize(@"cn_74c828302a", nil))}];
+            [result addObject:@{@"icon": @"arrow.clockwise.circle", @"text": localize(@"crash.suggestion.modload_update", localize(@"cn_73a658c682", nil))}];
+            [result addObject:@{@"icon": @"info.circle", @"text": localize(@"crash.suggestion.modload_version", localize(@"cn_e9ad905d77", nil))}];
             break;
         case CrashTypeModIncompatible:
             // ★ Task263：Fabric 自带的人话方案行直接作为首条建议（若解析到）
             if (self.ame263_incompatSummary.length > 0) {
-                [result addObject:@{@"icon": @"wand.and.stars", @"text": [NSString stringWithFormat:localize(@"crash.suggestion.incompat_fabric_plan", @"按 Fabric 给出的方案：%@"), self.ame263_incompatSummary]}];
+                [result addObject:@{@"icon": @"wand.and.stars", @"text": [NSString stringWithFormat:localize(@"crash.suggestion.incompat_fabric_plan", localize(@"cn_1e6e18ce1c", nil)), self.ame263_incompatSummary]}];
             }
-            [result addObject:@{@"icon": @"puzzlepiece", @"text": localize(@"crash.suggestion.incompat_align", @"在 Mod 管理中把报告点名的 mod 更新/降级到匹配版本，或移除多余一方")}];
-            [result addObject:@{@"icon": @"clock.arrow.circlepath", @"text": localize(@"crash.suggestion.incompat_pack_update", @"整合包更新后新旧 mod 混装常见此崩：以报告列出的版本对为准")}];
+            [result addObject:@{@"icon": @"puzzlepiece", @"text": localize(@"crash.suggestion.incompat_align", localize(@"cn_0c2c79eb0a", nil))}];
+            [result addObject:@{@"icon": @"clock.arrow.circlepath", @"text": localize(@"crash.suggestion.incompat_pack_update", localize(@"cn_4f5d4f35dc", nil))}];
             break;
         case CrashTypeJavaException:
-            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.java_log", @"查看完整日志定位异常堆栈")}];
-            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.java_mods", @"检查 Mod 是否兼容（移除最近添加的 Mod）")}];
-            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.java_restart", @"重启启动器后重试")}];
+            [result addObject:@{@"icon": @"doc.text", @"text": localize(@"crash.suggestion.java_log", localize(@"cn_0371270485", nil))}];
+            [result addObject:@{@"icon": @"trash", @"text": localize(@"crash.suggestion.java_mods", localize(@"cn_062cf05c1f", nil))}];
+            [result addObject:@{@"icon": @"arrow.clockwise", @"text": localize(@"crash.suggestion.java_restart", localize(@"cn_8d456e4052", nil))}];
             break;
         case CrashTypeNormal:
         case CrashTypeTerminated:
@@ -778,7 +778,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
         else if ([cls hasPrefix:@"dev.ftb.mods.ftblibrary"]) name = @"FTB Library";
         else if ([cls hasPrefix:@"dev.ftb.mods.ftbteams"]) name = @"FTB Teams";
         else if ([cls hasPrefix:@"dev.ftb.mods.ftbbackups"]) name = @"FTB Backups";
-        else if ([cls hasPrefix:@"dev.ftb.mods."]) name = localize(@"ame193.crash.3", @"FTB 组件");
+        else if ([cls hasPrefix:@"dev.ftb.mods."]) name = localize(@"ame193.crash.3", localize(@"cn_5472307440", nil));
         else if ([cls hasPrefix:@"net.blay09.mods.balm"]) name = @"Balm";
         else if ([cls hasPrefix:@"terrablender."]) name = @"TerraBlender";
         if (name && ![modNames containsObject:name]) {
@@ -791,16 +791,16 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     self.ame95_overriddenEvidence = overriddenLine;
     NSMutableString *detail = [NSMutableString string];
     if (missingClasses.count > 0) {
-        [detail appendString:localize(@"ame193.crash.4", @"缺失的类（对应 mod 未安装或版本不符）：\n")];
+        [detail appendString:localize(@"ame193.crash.4", localize(@"cn_697325c2b5", nil))];
         for (NSString *cls in missingClasses) {
             [detail appendFormat:@"  • %@\n", cls];
         }
     }
     if (modNames.count > 0) {
-        [detail appendFormat:localize(@"ame193.crash.5", @"\n推断缺失组件：%@"), [modNames componentsJoinedByString:@"、"]];
+        [detail appendFormat:localize(@"ame193.crash.5", localize(@"cn_3c2996f0db", nil)), [modNames componentsJoinedByString:@"、"]];
     }
     if (overriddenLine.length > 0) {
-        [detail appendFormat:localize(@"ame193.crash.6", @"\n\n依赖检查被覆盖：%@"), overriddenLine];
+        [detail appendFormat:localize(@"ame193.crash.6", localize(@"cn_3961c3dd8a", nil)), overriddenLine];
     }
     self.crashDetail = detail.length > 0 ? [detail copy] : nil;
     return YES;
@@ -1108,11 +1108,11 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     if (ame267_pf.length > 0) [ame267_diag appendFormat:@"Problematic frame: %@", ame267_pf];
     if (ame267_blamed.length > 0) {
         if (ame267_diag.length > 0) [ame267_diag appendString:@"\n"];
-        [ame267_diag appendFormat:@"CrashAnalyzer 归因：%@（渲染器层库）", ame267_blamed];
+        [ame267_diag appendFormat:localize(@"cn_bd068bb83a", nil), ame267_blamed];
     }
     if (ame267_nf.length > 0) {
         if (ame267_diag.length > 0) [ame267_diag appendString:@"\n"];
-        [ame267_diag appendFormat:@"native 帧：%@", ame267_nf];
+        [ame267_diag appendFormat:localize(@"cn_ec55bcc473", nil), ame267_nf];
     }
     if (ame267_diag.length == 0) return;   // hs_err 无可融合结论，维持原分类
 
@@ -1232,7 +1232,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
 
     // 1. 重启启动器按钮（蓝色强调）
     // 参照 FCL：很多崩溃是临时加载失败（JIT/dylib/内存碎片），重启即可解决。
-    _restartButton = [self createButtonWithTitle:localize(@"crash.restart_launcher", @"重启启动器")
+    _restartButton = [self createButtonWithTitle:localize(@"crash.restart_launcher", localize(@"cn_9c313e9966", nil))
                                             icon:@"arrow.clockwise"
                                    backgroundColor:[UIColor colorWithRed:0.2 green:0.6 blue:0.95 alpha:1.0]
                                        textColor:[UIColor whiteColor]
@@ -1244,7 +1244,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     // 关键修复：之前此按钮调用 dismissAndReturnToLauncher（返回启动器主界面），
     // 与"重启启动器"效果一样（都是回到启动器）。现在改为直接 exit(0) 退出进程，
     // 不重启应用，与 FCL 的"退出"行为一致。
-    _exitButton = [self createButtonWithTitle:localize(@"crash.return_launcher", @"退出启动器")
+    _exitButton = [self createButtonWithTitle:localize(@"crash.return_launcher", localize(@"cn_ed9a111476", nil))
                                          icon:@"xmark.circle.fill"
                                 backgroundColor:[UIColor colorWithRed:0.85 green:0.2 blue:0.2 alpha:1.0]
                                     textColor:[UIColor whiteColor]
@@ -1253,7 +1253,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     [container addArrangedSubview:_exitButton];
 
     // 3. 分享日志按钮
-    _shareButton = [self createButtonWithTitle:localize(@"crash.share_log", @"分享日志")
+    _shareButton = [self createButtonWithTitle:localize(@"crash.share_log", localize(@"cn_47b6632a33", nil))
                                           icon:@"square.and.arrow.up"
                                  backgroundColor:[[UIColor whiteColor] colorWithAlphaComponent:0.15]
                                      textColor:[UIColor labelColor]
@@ -1262,7 +1262,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     [container addArrangedSubview:_shareButton];
 
     // 4. GitHub Issues 按钮
-    _githubButton = [self createButtonWithTitle:localize(@"crash.github_issue", @"前往 GitHub Issues")
+    _githubButton = [self createButtonWithTitle:localize(@"crash.github_issue", localize(@"cn_51d9c12c7e", nil))
                                            icon:@"link"
                                   backgroundColor:[[UIColor colorWithRed:0.3 green:0.5 blue:0.9 alpha:1.0] colorWithAlphaComponent:0.3]
                                       textColor:[UIColor whiteColor]
@@ -1273,7 +1273,7 @@ static void ame274_archiveCrashReportAfterL2Present(void) {
     // 5. 查看完整日志按钮（透明文字按钮）
     _fullLogButton = [UIButton buttonWithType:UIButtonTypeSystem];
     _fullLogButton.translatesAutoresizingMaskIntoConstraints = NO;
-    [_fullLogButton setTitle:localize(@"crash.view_log", @"查看日志详情") forState:UIControlStateNormal];
+    [_fullLogButton setTitle:localize(@"crash.view_log", localize(@"cn_c1298d55d0", nil)) forState:UIControlStateNormal];
     _fullLogButton.titleLabel.font = [UIFont systemFontOfSize:14];
     [_fullLogButton setTitleColor:[UIColor secondaryLabelColor] forState:UIControlStateNormal];
     [_fullLogButton addTarget:self action:@selector(showFullLog) forControlEvents:UIControlEventTouchUpInside];
@@ -1532,39 +1532,39 @@ static NSString *ame274_readFileTail(NSString *path, NSUInteger maxBytes) {
             reason = localize(@"crash.reason.terminated", nil);
             break;
         case CrashTypeModConflict:
-            reason = localize(@"crash.reason.mod_conflict", @"Mod 冲突导致崩溃（NoSuchMethodError/ClassCastException 等）");
+            reason = localize(@"crash.reason.mod_conflict", localize(@"cn_2fc9523dd1", nil));
             break;
         case CrashTypeMissingLibrary:
-            reason = localize(@"crash.reason.missing_library", @"缺失游戏库文件（UnsatisfiedLinkError/NoClassDefFoundError）");
+            reason = localize(@"crash.reason.missing_library", localize(@"cn_ed30c70b29", nil));
             break;
         case CrashTypeMissingMods:
-            reason = localize(@"crash.reason.missing_mods", @"整合包缺失 mod 文件（入口点阶段类加载失败，常见于导入不完整）");
+            reason = localize(@"crash.reason.missing_mods", localize(@"cn_b15f6a7f92", nil));
             break;
         case CrashTypeJavaVersionMismatch:
-            reason = localize(@"crash.reason.java_version", @"Java 版本不匹配（UnsupportedClassVersionError）");
+            reason = localize(@"crash.reason.java_version", localize(@"cn_fd8c3baa1b", nil));
             break;
         case CrashTypeRendererError:
-            reason = localize(@"crash.reason.renderer", @"渲染器错误（OpenGL/Vulkan/EGL 初始化失败）");
+            reason = localize(@"crash.reason.renderer", localize(@"cn_41c0b611e9", nil));
             // ★ Task267：hs_err 归因到具体渲染器库时点名展示。
             if (self.ame267_hsErr[@"blamedRenderer"] &&
                 [self.ame267_hsErr[@"blamedRenderer"] isKindOfClass:NSString.class] &&
                 [(NSString *)self.ame267_hsErr[@"blamedRenderer"] length] > 0) {
-                reason = [NSString stringWithFormat:@"%@（CrashAnalyzer 归因：%@）",
+                reason = [NSString stringWithFormat:localize(@"cn_cb04fa066e", nil),
                           reason, self.ame267_hsErr[@"blamedRenderer"]];
             }
             break;
         case CrashTypeModLoadingFailure:
-            reason = localize(@"crash.reason.mod_loading", @"Mod 加载失败（Forge/Fabric/OptiFine 加载错误）");
+            reason = localize(@"crash.reason.mod_loading", localize(@"cn_41581de590", nil));
             break;
         case CrashTypeModIncompatible:
             // ★ Task263：不兼容类型的原因行只报事实，细节与方案在 crashDetail
-            reason = localize(@"crash.reason.mod_incompatible", @"Mod 版本不兼容（多个 mod 对同一依赖的版本要求冲突，或 mod 与 MC/加载器版本不匹配）");
+            reason = localize(@"crash.reason.mod_incompatible", localize(@"cn_390bdce8c1", nil));
             break;
         case CrashTypeJavaException:
             reason = localize(@"crash.reason.java_exception", nil);
             break;
         case CrashTypeUnknown:
-            reason = [NSString stringWithFormat:localize(@"crash.reason.unknown", @"未知错误 (代码: %d)"), _exitCode];
+            reason = [NSString stringWithFormat:localize(@"crash.reason.unknown", localize(@"cn_f132da0937", nil)), _exitCode];
             break;
     }
 
@@ -1637,8 +1637,8 @@ static NSString *ame274_readFileTail(NSString *path, NSUInteger maxBytes) {
     // ★ Task263 ⑥：双 localize 直调（不写三元内联——三元式调用曾逃过
     //   task248 闸1 静态扫描，crash.collapse_log 一度从未入表）。
     NSString *ame263_buttonTitle = expand
-        ? localize(@"crash.collapse_log", @"收起日志")
-        : localize(@"crash.view_log", @"查看日志详情");
+        ? localize(@"crash.collapse_log", localize(@"cn_f59e9eed2f", nil))
+        : localize(@"crash.view_log", localize(@"cn_c1298d55d0", nil));
     [_fullLogButton setTitle:ame263_buttonTitle forState:UIControlStateNormal];
     if (expand) {
         [self ame263_loadFullLogContent];
@@ -1673,7 +1673,7 @@ static NSString *ame274_readFileTail(NSString *path, NSUInteger maxBytes) {
             [out appendFormat:@"%@\n", lines[i]];
         }
     } else {
-        [out appendString:@"(latestlog.txt 为空或不可读)\n"];   // task250 口径：不裸上键名
+        [out appendString:localize(@"cn_7c85b4fc68", nil)];   // task250 口径：不裸上键名
     }
     // fatal_trace.txt 全量 + 最新 hs_err 头 4KB（与 readLatestLogForAnalysis 同源）
     NSString *extra = [PLCrashView fatalEvidenceText];

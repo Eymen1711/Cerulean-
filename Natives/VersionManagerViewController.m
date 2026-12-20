@@ -941,7 +941,7 @@ static const CGFloat kVMCardCornerRadius = 16.0;
     scan.layer.shadowRadius = 8;
     scan.layer.masksToBounds = NO;
     scan.translatesAutoresizingMaskIntoConstraints = NO;
-    scan.accessibilityLabel = localize(@"vm.scan.title", @"扫描版本");
+    scan.accessibilityLabel = localize(@"vm.scan.title", localize(@"cn_9d144f31a3", nil));
     [scan addTarget:self action:@selector(ame255_showScanActionSheet) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:scan];
     [self.view bringSubviewToFront:fab];
@@ -976,7 +976,7 @@ static const CGFloat kVMCardCornerRadius = 16.0;
 /// 找到视图中的 FAB 按钮
 - (UIButton *)findFabButton {
     for (UIView *v in self.view.subviews) {
-        if ([v isKindOfClass:[UIButton class]] && [v.accessibilityLabel isEqualToString:localize(@"i18n_str_2027", @"新建版本")]) {
+        if ([v isKindOfClass:[UIButton class]] && [v.accessibilityLabel isEqualToString:localize(@"i18n_str_2027", localize(@"cn_4a171ee6bc", nil))]) {
             return (UIButton *)v;
         }
     }
@@ -2041,15 +2041,15 @@ static const CGFloat kVMCardCornerRadius = 16.0;
 /// 扫描 FAB 动作：恢复版本 / 清理垃圾 双入口。
 - (void)ame255_showScanActionSheet {
     UIAlertController *sheet = [UIAlertController
-        alertControllerWithTitle:localize(@"vm.scan.title", @"扫描版本")
+        alertControllerWithTitle:localize(@"vm.scan.title", localize(@"cn_9d144f31a3", nil))
                          message:nil
                   preferredStyle:UIAlertControllerStyleActionSheet];
-    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"vm.scan.restore", @"扫描并恢复版本")
+    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"vm.scan.restore", localize(@"cn_55f5e6e99e", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(__unused UIAlertAction *a) {
         [self ame255_showRestoreDialog];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"vm.scan.cleanup", @"清理垃圾")
+    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"vm.scan.cleanup", localize(@"cn_f2c6133b57", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(__unused UIAlertAction *a) {
         [self ame255_showCleanup];
@@ -2075,13 +2075,13 @@ static const CGFloat kVMCardCornerRadius = 16.0;
         }
         dispatch_async(dispatch_get_main_queue(), ^{
             if (orphans.count == 0) {
-                [self showAlert:localize(@"vm.scan.no_orphan", @"未发现可恢复的版本：目录中的版本均已被实例引用。")];
+                [self showAlert:localize(@"vm.scan.no_orphan", localize(@"cn_8c29984046", nil))];
                 return;
             }
             UIAlertController *alert = [UIAlertController
-                alertControllerWithTitle:localize(@"vm.scan.title", @"扫描版本")
+                alertControllerWithTitle:localize(@"vm.scan.title", localize(@"cn_9d144f31a3", nil))
                                  message:[NSString stringWithFormat:
-                                     localize(@"vm.scan.orphan_msg", @"发现 %lu 个未被实例引用的版本，选择要恢复的："),
+                                     localize(@"vm.scan.orphan_msg", localize(@"cn_7562afb990", nil)),
                                      (unsigned long)orphans.count]
                           preferredStyle:UIAlertControllerStyleAlert];
             NSUInteger ame255_limit = MIN(orphans.count, (NSUInteger)8);

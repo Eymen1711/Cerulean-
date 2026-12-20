@@ -266,7 +266,7 @@ static UIColor *colorFromHex(NSString *hex) {
     mp.tileType = HomeTileTypeShortcut;
     mp.tileSize = HomeTileSizeCompact;
     mp.visible = YES;
-    mp.customTitle = localize(@"game.menu.multiplayer", @"联机");
+    mp.customTitle = localize(@"game.menu.multiplayer", localize(@"cn_c31684df19", nil));
     mp.iconName = @"antenna.radiowaves.left.and.right";
     mp.shortcutAction = kShortcutActionMultiplayer;
     mp.accentColorHex = @"#0EA5E9";
@@ -281,7 +281,7 @@ static UIColor *colorFromHex(NSString *hex) {
     cleanup.tileType = HomeTileTypeShortcut;
     cleanup.tileSize = HomeTileSizeCompact;
     cleanup.visible = YES;
-    cleanup.customTitle = localize(@"home.tile.cleanup", @"清理垃圾");
+    cleanup.customTitle = localize(@"home.tile.cleanup", localize(@"cn_f2c6133b57", nil));
     cleanup.iconName = @"trash.circle.fill";
     cleanup.shortcutAction = kShortcutActionCleanup;
     cleanup.accentColorHex = @"#EF4444";
@@ -295,7 +295,7 @@ static UIColor *colorFromHex(NSString *hex) {
     ame259_dl.tileType = HomeTileTypeShortcut;
     ame259_dl.tileSize = HomeTileSizeCompact;
     ame259_dl.visible = YES;
-    ame259_dl.customTitle = localize(@"home.tile.download_center", @"下载中心");
+    ame259_dl.customTitle = localize(@"home.tile.download_center", localize(@"cn_937902e194", nil));
     ame259_dl.iconName = @"arrow.down.circle.fill";
     ame259_dl.shortcutAction = kShortcutActionDownloadCenter;
     ame259_dl.accentColorHex = @"#3B82F6";
@@ -366,7 +366,7 @@ static UIColor *colorFromHex(NSString *hex) {
         ame235_mp.tileType = HomeTileTypeShortcut;
         ame235_mp.tileSize = HomeTileSizeCompact;
         ame235_mp.visible = YES;
-        ame235_mp.customTitle = localize(@"game.menu.multiplayer", @"联机");
+        ame235_mp.customTitle = localize(@"game.menu.multiplayer", localize(@"cn_c31684df19", nil));
         ame235_mp.iconName = @"antenna.radiowaves.left.and.right";
         ame235_mp.shortcutAction = kShortcutActionMultiplayer;
         ame235_mp.accentColorHex = @"#0EA5E9";
@@ -393,7 +393,7 @@ static UIColor *colorFromHex(NSString *hex) {
         ame256_cleanup.tileType = HomeTileTypeShortcut;
         ame256_cleanup.tileSize = HomeTileSizeCompact;
         ame256_cleanup.visible = YES;
-        ame256_cleanup.customTitle = localize(@"home.tile.cleanup", @"清理垃圾");
+        ame256_cleanup.customTitle = localize(@"home.tile.cleanup", localize(@"cn_f2c6133b57", nil));
         ame256_cleanup.iconName = @"trash.circle.fill";
         ame256_cleanup.shortcutAction = kShortcutActionCleanup;
         ame256_cleanup.accentColorHex = @"#EF4444";
@@ -420,7 +420,7 @@ static UIColor *colorFromHex(NSString *hex) {
         ame259_dl.tileType = HomeTileTypeShortcut;
         ame259_dl.tileSize = HomeTileSizeCompact;
         ame259_dl.visible = YES;
-        ame259_dl.customTitle = localize(@"home.tile.download_center", @"下载中心");
+        ame259_dl.customTitle = localize(@"home.tile.download_center", localize(@"cn_937902e194", nil));
         ame259_dl.iconName = @"arrow.down.circle.fill";
         ame259_dl.shortcutAction = kShortcutActionDownloadCenter;
         ame259_dl.accentColorHex = @"#3B82F6";

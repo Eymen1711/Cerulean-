@@ -965,7 +965,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
 
     UILabel *ame218_name = [[UILabel alloc] init];
     NSDictionary *ame218_info = NSBundle.mainBundle.infoDictionary;
-    ame218_name.text = ame218_info[@"CFBundleDisplayName"] ?: @"Prisma";
+    ame218_name.text = ame218_info[@"CFBundleDisplayName"] ?: @"Cerulean";
     ame218_name.font = [UIFont systemFontOfSize:34 weight:UIFontWeightBold];
     ame218_name.textColor = [self ame224_directTextColor];   // Task224：壁纸直排自适应
     ame218_name.textAlignment = NSTextAlignmentCenter;
@@ -1578,7 +1578,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
         alertControllerWithTitle:localize(@"welcome.env.lc.copied", nil)
                          message:ame219_hostId
                   preferredStyle:UIAlertControllerStyleAlert];
-    [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+    [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                                      style:UIAlertActionStyleDefault
                                                    handler:nil]];
     [self presentViewController:ame219_alert animated:YES completion:nil];
@@ -1589,7 +1589,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
 - (void)ame219_enableJitNow {
     NSString *ame219_enabler = self.pickedJitEnabler ?: @"auto";
     NSString *ame219_bundleId = NSBundle.mainBundle.bundleIdentifier;
-    NSString *ame219_appName = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleDisplayName"] ?: @"Prisma";
+    NSString *ame219_appName = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleDisplayName"] ?: @"Cerulean";
     NSURL *ame219_url = nil;
     NSString *ame219_tool = ame219_enabler;
 
@@ -1645,9 +1645,9 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
                 UIAlertController *ame219_alert = [UIAlertController
                     alertControllerWithTitle:localize(@"Error", nil)
                                      message:[NSString stringWithFormat:
-                                         localize(@"ame193.misc.jit_not_handled", @"%@ 未接管启动请求（未安装或版本过旧？）。请换用其它工具后重试。"), ame219_tool]
+                                         localize(@"ame193.misc.jit_not_handled", localize(@"cn_77133860d2", nil)), ame219_tool]
                               preferredStyle:UIAlertControllerStyleAlert];
-                [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+                [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                                                   style:UIAlertActionStyleDefault
                                                                 handler:nil]];
                 [self presentViewController:ame219_alert animated:YES completion:nil];

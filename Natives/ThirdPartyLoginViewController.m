@@ -347,7 +347,7 @@
 
     UILabel *title = [[UILabel alloc] init];
     title.translatesAutoresizingMaskIntoConstraints = NO;
-    title.text = localize(@"login.thirdparty.servers.title", @"已保存的服务器");
+    title.text = localize(@"login.thirdparty.servers.title", localize(@"cn_faf44590d8", nil));
     title.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
     title.textColor = [UIColor secondaryLabelColor];
     [self.serversCard addSubview:title];
@@ -425,9 +425,9 @@
 
     // ★ Task240：换装系统原生 UIMenu（长按服务器 chip → 删除项；
     // 旧 actionSheet 确认壳退役）。
-    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"login.thirdparty.servers.remove.title", @"删除该服务器？")
+    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"login.thirdparty.servers.remove.title", localize(@"cn_3837e822bd", nil))
                                      dictItems:@[
-        @{ @"title": localize(@"login.thirdparty.servers.remove.confirm", @"删除"), @"destructive": @YES, @"handler": ^{
+        @{ @"title": localize(@"login.thirdparty.servers.remove.confirm", localize(@"cn_2f4aaddde3", nil)), @"destructive": @YES, @"handler": ^{
             NSMutableArray<NSString *> *list = [ThirdPartyLoginViewController savedServerList];
             [list removeObject:url];
             [ThirdPartyLoginViewController saveServerList:list];
@@ -560,7 +560,7 @@
                         @"handler": ^{ complete(p); },
                     }];
                 }
-                [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"login.thirdparty.profiles.title", @"选择要登录的角色")
+                [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"login.thirdparty.profiles.title", localize(@"cn_b52d51af7f", nil))
                                                  dictItems:ame240_items
                                                 sourceView:sSelf.loginButton
                                                 onDismiss:^{ complete(nil); }];

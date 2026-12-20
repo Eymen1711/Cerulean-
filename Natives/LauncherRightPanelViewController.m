@@ -1835,7 +1835,7 @@ static const CGFloat AmePanelVerticalEdgeInset = 12;
             NSLog(@"[JIT] [RightPanel] Task185 openURL apple-magnifier:// -> %d", ame185_ok);
             if (!ame185_ok) {
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    showDialog(localize(@"Error", nil), @"apple-magnifier:// 无响应（TrollStore JIT 助手未接管，常见于 TrollStore 版本过旧）。请更新 TrollStore，或在设置的 JIT 开启工具改用 stikjit / SideStore / StosDebug 后重试。\napple-magnifier:// not handled. Update TrollStore or switch the JIT enabler in Settings.");
+                    showDialog(localize(@"Error", nil), localize(@"cn_bf5d14a12e", nil));
                 });
             }
         }];
@@ -2125,7 +2125,7 @@ static const CGFloat AmePanelVerticalEdgeInset = 12;
         NSLog(@"[JIT] [RightPanel] Task185 openURL %@ -> %d", tool, ok);
         if (!ok) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                showDialog(localize(@"Error", nil), [NSString stringWithFormat:localize(@"ame193.misc.jit_not_handled", @"%@ 未接管启动请求（未安装或版本过旧？）。请在设置的 JIT 开启工具中换用其它工具后重试。"), tool]);
+                showDialog(localize(@"Error", nil), [NSString stringWithFormat:localize(@"ame193.misc.jit_not_handled", localize(@"cn_fccc373f4c", nil)), tool]);
             });
         }
     }];

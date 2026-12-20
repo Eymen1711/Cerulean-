@@ -533,7 +533,7 @@ static UIColor *CFKErrorColor(void) {
         // Task211：占位键拒绝入库（同 installer 侧 VC 的保存门）
         [PLPreferences setCurseForgeAPIKey:nil];
         [self loadInitialValue];
-        [self setStatusText:@"✗ 占位/无效的 Key 不予保存（留空即可走免 Key 镜像）" success:NO];
+        [self setStatusText:localize(@"cn_a544596de4", nil) success:NO];
         return;
     } else {
         [PLPreferences setCurseForgeAPIKey:key];
@@ -564,7 +564,7 @@ static UIColor *CFKErrorColor(void) {
     if (key.length > 0 && [CurseForgeAPI isPlaceholderAPIKey:key]) {
         [PLPreferences setCurseForgeAPIKey:nil];
         [self loadInitialValue];
-        [self setStatusText:@"✗ 占位/无效的 Key 不予测试（留空即可走免 Key 镜像）" success:NO];
+        [self setStatusText:localize(@"cn_94fab77c9f", nil) success:NO];
         return;
     }
     [PLPreferences setCurseForgeAPIKey:key.length > 0 ? key : nil];

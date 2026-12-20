@@ -1,3 +1,4 @@
+#import "utils.h"
 #import <mach-o/dyld.h>
 #import <dlfcn.h>
 #import <spawn.h>
@@ -430,7 +431,7 @@ void init_setupCustomControls() {
                         NSArray *ame230_bodyKc = [ame230_body isKindOfClass:[NSDictionary class]]
                             ? [ame230_body objectForKey:@"keycodes"] : nil;
                         if ([ame230_bodyName isKindOfClass:[NSString class]] &&
-                            ([ame230_bodyName containsString:@"常用"] || [ame230_bodyName containsString:@"奔跑"]) &&
+                            ([ame230_bodyName containsString:localize(@"cn_f7e68bde2c", nil)] || [ame230_bodyName containsString:localize(@"cn_b82ad5070a", nil)]) &&
                             [ame230_bodyKc isKindOfClass:[NSArray class]] && ame230_bodyKc.count == 4 &&
                             [ame230_bodyKc[0] intValue] == 341 &&
                             [ame230_bodyKc[1] intValue] == 0 &&
@@ -449,7 +450,7 @@ void init_setupCustomControls() {
                     NSString *ame230_nm = [node objectForKey:@"name"];
                     NSArray *ame230_kc = [node objectForKey:@"keycodes"];
                     if ([ame230_nm isKindOfClass:[NSString class]] &&
-                        ([ame230_nm containsString:@"常用"] || [ame230_nm containsString:@"奔跑"]) &&
+                        ([ame230_nm containsString:localize(@"cn_f7e68bde2c", nil)] || [ame230_nm containsString:localize(@"cn_b82ad5070a", nil)]) &&
                         [ame230_kc isKindOfClass:[NSArray class]] && ame230_kc.count >= 1) {
                         BOOL ame230_allZero = YES;
                         for (id k in ame230_kc) {

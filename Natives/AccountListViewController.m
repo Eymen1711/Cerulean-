@@ -296,7 +296,7 @@
         [self.tableView addGestureRecognizer:ame247_lp];
     }
 
-    self.title = localize(@"login.title", @"账户管理");
+    self.title = localize(@"login.title", localize(@"cn_c354f97359", nil));
     self.view.backgroundColor = [UIColor clearColor];
 
     if (self.accountList == nil) {
@@ -380,7 +380,7 @@
 - (void)setupAddAccountButton {
     UIButton *addBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     addBtn.translatesAutoresizingMaskIntoConstraints = NO;
-    [addBtn setTitle:localize(@"login.option.add", @"添加账户") forState:UIControlStateNormal];
+    [addBtn setTitle:localize(@"login.option.add", localize(@"cn_24caaf910e", nil)) forState:UIControlStateNormal];
     addBtn.titleLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
     [addBtn setImage:[UIImage systemImageNamed:@"plus"] forState:UIControlStateNormal];
     addBtn.tintColor = [UIColor whiteColor];
@@ -425,22 +425,22 @@
 - (NSString *)ame190_accountTypeTextForAccount:(NSDictionary *)accountData {
     NSString *username = accountData[@"username"] ?: @"";
     if ([username hasPrefix:@"Demo."]) {
-        return localize(@"login.option.demo", @"演示");
+        return localize(@"login.option.demo", localize(@"cn_cb85935cd7", nil));
     }
     NSString *ame220_type = accountData[@"accountType"];
     if ([ame220_type isKindOfClass:NSString.class] && ame220_type.length > 0) {
         if ([ame220_type isEqualToString:@"thirdparty"]) {
-            return localize(@"login.option.3rdparty", @"第三方");
+            return localize(@"login.option.3rdparty", localize(@"cn_79fed117bc", nil));
         } else if ([ame220_type isEqualToString:@"local"]) {
-            return localize(@"login.option.local", @"本地");
+            return localize(@"login.option.local", localize(@"cn_8e7eca1f70", nil));
         }
         return @"Microsoft";
     }
     // 旧文件回退（与 loadSavedName 同口径：clientToken 先于 xboxGamertag）
     if (accountData[@"clientToken"] != nil) {
-        return localize(@"login.option.3rdparty", @"第三方");
+        return localize(@"login.option.3rdparty", localize(@"cn_79fed117bc", nil));
     } else if (accountData[@"xboxGamertag"] == nil) {
-        return localize(@"login.option.local", @"本地");
+        return localize(@"login.option.local", localize(@"cn_8e7eca1f70", nil));
     }
     return @"Microsoft";
 }
@@ -652,7 +652,7 @@ static NSMutableSet *ame128_validatedSet(void) {
     };
 
     // ① 选用账号——与点击卡片同一条选择链
-    ame223_add(localize(@"account.menu.use", @"选用账号"), @"person.circle", NO, ^{
+    ame223_add(localize(@"account.menu.use", localize(@"cn_fabd4e1677", nil)), @"person.circle", NO, ^{
         [self ame190_selectAccountAtIndexPath:indexPath];
     });
 
@@ -691,14 +691,14 @@ static NSMutableSet *ame128_validatedSet(void) {
         isLocal = !isMicrosoft;
     }
     if (isMicrosoft) {
-        ame223_add(localize(@"account.menu.change_name", @"更换游戏名字"), @"pencil.circle", NO, ^{
+        ame223_add(localize(@"account.menu.change_name", localize(@"cn_e21e87dbfb", nil)), @"pencil.circle", NO, ^{
             [self ame224_changeNameForAccountAtIndexPath:indexPath];
         });
-        ame223_add(localize(@"account.menu.change_skin", @"更换皮肤"), @"paintbrush", NO, ^{
+        ame223_add(localize(@"account.menu.change_skin", localize(@"cn_5163b7211d", nil)), @"paintbrush", NO, ^{
             [self ame224_changeSkinForAccountAtIndexPath:indexPath];
         });
     } else if (is3P) {
-        ame223_add(localize(@"account.menu.change_skin", @"更换皮肤"), @"paintbrush", NO, ^{
+        ame223_add(localize(@"account.menu.change_skin", localize(@"cn_5163b7211d", nil)), @"paintbrush", NO, ^{
             [self ame224_changeSkinForAccountAtIndexPath:indexPath];
         });
     } else if (isLocal) {
@@ -709,7 +709,7 @@ static NSMutableSet *ame128_validatedSet(void) {
         void (^ame240_steve)(void) = ^{ [self ame224_applyOfflineDefaultSkin:@"Steve" forAccountAtIndexPath:indexPath loadKey:ame240_loadKey]; };
         void (^ame240_alex)(void) = ^{ [self ame224_applyOfflineDefaultSkin:@"Alex" forAccountAtIndexPath:indexPath loadKey:ame240_loadKey]; };
         [items addObject:@{
-            @"title": localize(@"account.menu.default_skin", @"默认皮肤"),
+            @"title": localize(@"account.menu.default_skin", localize(@"cn_813ff59798", nil)),
             @"systemImage": @"person.crop.square",
             @"subitems": @[
                 @{ @"title": @"Steve", @"handler": ame240_steve },
@@ -719,7 +719,7 @@ static NSMutableSet *ame128_validatedSet(void) {
     }
 
     // ③ 删除账号（红字破坏性）——与左滑删除同一条删除链
-    ame223_add(localize(@"account.menu.delete", @"删除账号"), @"trash", YES, ^{
+    ame223_add(localize(@"account.menu.delete", localize(@"cn_35021d5411", nil)), @"trash", YES, ^{
         [self ame190_deleteAccountAtIndexPath:indexPath];
     });
 
@@ -761,7 +761,7 @@ static NSMutableSet *ame128_validatedSet(void) {
     NSString *loadKey = accountData[@"accountId"] ?: accountData[@"username"];
     if (loadKey.length == 0) return;
 
-    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"account.default_skin.title", @"默认皮肤")
+    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"account.default_skin.title", localize(@"cn_813ff59798", nil))
                                      dictItems:@[
         @{ @"title": @"Steve", @"handler": ^{
             [self ame224_applyOfflineDefaultSkin:@"Steve" forAccountAtIndexPath:indexPath loadKey:loadKey];
@@ -808,7 +808,7 @@ static NSMutableSet *ame128_validatedSet(void) {
         acct[@"profileId"] = profileId;
     }];
     if (!ame255_ok) {
-        [NMToast showMessage:localize(@"account.default_skin.failed", @"设置失败：账号文件不可读")];
+        [NMToast showMessage:localize(@"account.default_skin.failed", localize(@"cn_b1255ced29", nil))];
         return;
     }
     // 内存态同步（该账号若为当前选中实例，避免旧 authData 残留至下次重载）
@@ -827,7 +827,7 @@ static NSMutableSet *ame128_validatedSet(void) {
                                                         object:nil
                                                       userInfo:nil];
     [NMToast showMessage:[NSString stringWithFormat:
-        localize(@"account.default_skin.applied", @"默认皮肤已设定：%@（启动器头像已同步）"), skinName]];
+        localize(@"account.default_skin.applied", localize(@"cn_31145c5f18", nil)), skinName]];
     NSLog(@"[AccountOps] Task224/255 offline default skin set for %@ -> %@ (auth_uuid parity via %@)",
           loadKey, skinName, profileId);
 }
@@ -900,7 +900,7 @@ static NSMutableSet *ame128_validatedSet(void) {
             displayName = [displayName substringFromIndex:5];
         }
         self.ame224_quickTitleLabel.text = [NSString
-            stringWithFormat:localize(@"account.quick_actions.title_fmt", @"账户操作 — %@"), displayName];
+            stringWithFormat:localize(@"account.quick_actions.title_fmt", localize(@"cn_40853b6731", nil)), displayName];
         NSString *accountType = selected[@"accountType"];
         BOOL ame224_hasType = [accountType isKindOfClass:[NSString class]] && accountType.length > 0;
         BOOL is3P = ame220_accountIsThirdParty(selected);
@@ -913,14 +913,14 @@ static NSMutableSet *ame128_validatedSet(void) {
         BOOL isDemo = [(selected[@"username"] ?: @"") hasPrefix:@"Demo."];
         if (!isDemo) {
             if (isMicrosoft || is3P) {
-                [self ame224_addQuickButtonWithTitle:localize(@"account.menu.change_skin", @"更换皮肤")
+                [self ame224_addQuickButtonWithTitle:localize(@"account.menu.change_skin", localize(@"cn_5163b7211d", nil))
                                           systemImage:@"paintbrush" destructive:NO handler:^{
                     [self ame224_changeSkinForAccountAtIndexPath:selectedPath];
                 }];
                 hasActions = YES;
             }
             if (isMicrosoft) {
-                [self ame224_addQuickButtonWithTitle:localize(@"account.menu.change_name", @"更换游戏名字")
+                [self ame224_addQuickButtonWithTitle:localize(@"account.menu.change_name", localize(@"cn_e21e87dbfb", nil))
                                           systemImage:@"pencil.circle" destructive:NO handler:^{
                     [self ame224_changeNameForAccountAtIndexPath:selectedPath];
                 }];
@@ -943,14 +943,14 @@ static NSMutableSet *ame128_validatedSet(void) {
             }
             NSArray *ame224_profiles = selected[@"availableProfiles"];
             if (is3P && [ame224_profiles isKindOfClass:[NSArray class]] && ame224_profiles.count >= 2) {
-                [self ame224_addQuickButtonWithTitle:localize(@"account.switch_role.button", @"切换角色")
+                [self ame224_addQuickButtonWithTitle:localize(@"account.switch_role.button", localize(@"cn_a6df2e3917", nil))
                                           systemImage:@"arrow.triangle.2.circlepath" destructive:NO handler:^{
                     [self ame224_switchRoleSheetForSelectedAccount];
                 }];
             }
         }
         // 删除账号：所有类型通用（与左滑删除 / 长按菜单同一条删除链）
-        [self ame224_addQuickButtonWithTitle:localize(@"account.menu.delete", @"删除账号")
+        [self ame224_addQuickButtonWithTitle:localize(@"account.menu.delete", localize(@"cn_35021d5411", nil))
                                   systemImage:@"trash" destructive:YES handler:^{
             [self ame190_deleteAccountAtIndexPath:selectedPath];
         }];
@@ -1022,7 +1022,7 @@ static NSMutableSet *ame128_validatedSet(void) {
     NSDictionary *accountData = self.accountList[indexPath.row];
     NSString *username = accountData[@"username"] ?: @"";
     if ([username hasPrefix:@"Demo."]) {
-        [NMToast showMessage:localize(@"account.action.demo_unsupported", @"演示账户不支持此操作")];
+        [NMToast showMessage:localize(@"account.action.demo_unsupported", localize(@"cn_db1ac8accc", nil))];
         return;
     }
     NSString *accountType = accountData[@"accountType"];
@@ -1064,12 +1064,12 @@ static NSMutableSet *ame128_validatedSet(void) {
     if (accessing) [url stopAccessingSecurityScopedResource];
     UIImage *image = [raw isKindOfClass:[NSData class]] ? [UIImage imageWithData:raw] : nil;
     if (image == nil || image.CGImage == nil) {
-        [NMToast showMessage:localize(@"account.skin.error.invalid_png", @"皮肤文件无效：需要 PNG 图片")];
+        [NMToast showMessage:localize(@"account.skin.error.invalid_png", localize(@"cn_3fe371d2ae", nil))];
         return;
     }
     NSData *png = UIImagePNGRepresentation(image);
     if (png == nil) {
-        [NMToast showMessage:localize(@"account.skin.error.invalid_png", @"皮肤文件无效：需要 PNG 图片")];
+        [NMToast showMessage:localize(@"account.skin.error.invalid_png", localize(@"cn_3fe371d2ae", nil))];
         return;
     }
     BOOL is3P = ame220_accountIsThirdParty(accountData);
@@ -1078,13 +1078,13 @@ static NSMutableSet *ame128_validatedSet(void) {
     if (!is3P) {
         // 微软 API 严格要求 64x64 皮肤 PNG
         if (ame224_w != 64 || ame224_h != 64) {
-            [NMToast showMessage:localize(@"account.skin.error.invalid_png", @"皮肤文件无效：需要 PNG 图片")];
+            [NMToast showMessage:localize(@"account.skin.error.invalid_png", localize(@"cn_3fe371d2ae", nil))];
             return;
         }
     } else {
         // 皮肤站普遍接受 64x64 / 64x32 / 等比 HD
         if (ame224_w < 64 || (ame224_h != ame224_w && ame224_h * 2 != ame224_w)) {
-            [NMToast showMessage:localize(@"account.skin.error.invalid_png_3p", @"皮肤文件无效：需要 64x64（或等比 HD）PNG 图片")];
+            [NMToast showMessage:localize(@"account.skin.error.invalid_png_3p", localize(@"cn_32e4cba8ec", nil))];
             return;
         }
     }
@@ -1103,22 +1103,22 @@ static NSMutableSet *ame128_validatedSet(void) {
     NSDictionary *accountData = self.accountList[indexPath.row];
     BOOL is3P = ame220_accountIsThirdParty(accountData);
     UIAlertController *sheet = [UIAlertController
-        alertControllerWithTitle:localize(@"account.skin.pick_variant.title", @"选择皮肤模型")
+        alertControllerWithTitle:localize(@"account.skin.pick_variant.title", localize(@"cn_ce1610a27a", nil))
                          message:[NSString stringWithFormat:@"%@\n%@",
-                             localize(@"account.skin.pick_variant.hint", @"经典 = Steve 宽体模型，纤细 = Alex 窄体模型"),
+                             localize(@"account.skin.pick_variant.hint", localize(@"cn_ce2c2235db", nil)),
                              fileName ?: @""]
                   preferredStyle:UIAlertControllerStyleAlert];
-    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"account.skin.variant.classic", @"经典（Steve）")
+    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"account.skin.variant.classic", localize(@"cn_a6d10a171d", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *a) {
         [self ame224_uploadSkinPNGData:pngData atIndexPath:indexPath model:(is3P ? @"wide" : @"classic")];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"account.skin.variant.slim", @"纤细（Alex）")
+    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"account.skin.variant.slim", localize(@"cn_84708af2f2", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *a) {
         [self ame224_uploadSkinPNGData:pngData atIndexPath:indexPath model:@"slim"];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"resman.common.cancel", @"取消")
+    [sheet addAction:[UIAlertAction actionWithTitle:localize(@"resman.common.cancel", localize(@"cn_625fb26b4b", nil))
                                               style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:sheet animated:YES completion:nil];
 }
@@ -1130,14 +1130,14 @@ static NSMutableSet *ame128_validatedSet(void) {
     NSString *loadKey = accountData[@"accountId"] ?: accountData[@"username"];
     if (![loadKey isKindOfClass:[NSString class]] || loadKey.length == 0) return;
     BOOL is3P = ame220_accountIsThirdParty(accountData);
-    [NMToast showMessage:localize(@"account.skin.uploading", @"正在上传皮肤…")];
+    [NMToast showMessage:localize(@"account.skin.uploading", localize(@"cn_f3463129e1", nil))];
     if (is3P) {
         ThirdPartyAuthenticator *auth = [ThirdPartyAuthenticator loadSavedName:loadKey];
         [auth ame224_uploadSkinPNGData:pngData model:model callback:^(id status, BOOL success) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (!success) {
                     [NMToast showMessage:[NSString
-                        stringWithFormat:localize(@"account.skin.error.upload_failed", @"皮肤上传失败：%@"),
+                        stringWithFormat:localize(@"account.skin.error.upload_failed", localize(@"cn_cb59e44068", nil)),
                         [self ame224_statusText:status]] duration:6.0];
                     return;
                 }
@@ -1149,7 +1149,7 @@ static NSMutableSet *ame128_validatedSet(void) {
                         [[NSNotificationCenter defaultCenter] postNotificationName:@"UpdateAccountInfo"
                                                                             object:nil
                                                                           userInfo:nil];
-                        [NMToast showMessage:localize(@"account.skin.done", @"皮肤已更新")];
+                        [NMToast showMessage:localize(@"account.skin.done", localize(@"cn_8aaa6f5e98", nil))];
                         NSLog(@"[AccountOps] Task224 3P skin avatar refreshed after upload (ok=%d)", ok2);
                     });
                 }];
@@ -1161,12 +1161,12 @@ static NSMutableSet *ame128_validatedSet(void) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (!success) {
                     [NMToast showMessage:[NSString
-                        stringWithFormat:localize(@"account.skin.error.upload_failed", @"皮肤上传失败：%@"),
+                        stringWithFormat:localize(@"account.skin.error.upload_failed", localize(@"cn_cb59e44068", nil)),
                         [self ame224_statusText:status]] duration:6.0];
                     return;
                 }
                 [self reloadAccountList];
-                [NMToast showMessage:localize(@"account.skin.done", @"皮肤已更新")];
+                [NMToast showMessage:localize(@"account.skin.done", localize(@"cn_8aaa6f5e98", nil))];
                 NSLog(@"[AccountOps] Task224 MS skin upload flow complete");
             });
         }];
@@ -1179,14 +1179,14 @@ static NSMutableSet *ame128_validatedSet(void) {
     NSDictionary *accountData = self.accountList[indexPath.row];
     NSString *username = accountData[@"username"] ?: @"";
     if ([username hasPrefix:@"Demo."]) {
-        [NMToast showMessage:localize(@"account.action.demo_unsupported", @"演示账户不支持此操作")];
+        [NMToast showMessage:localize(@"account.action.demo_unsupported", localize(@"cn_db1ac8accc", nil))];
         return;
     }
     NSString *loadKey = accountData[@"accountId"] ?: accountData[@"username"];
     if (![loadKey isKindOfClass:[NSString class]] || loadKey.length == 0) return;
     UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:localize(@"account.name.change.title", @"更改游戏名字")
-                         message:localize(@"account.name.change.hint", @"输入新名字：3-16 个字符，仅限字母、数字和下划线")
+        alertControllerWithTitle:localize(@"account.name.change.title", localize(@"cn_a3829138e0", nil))
+                         message:localize(@"account.name.change.hint", localize(@"cn_043238f696", nil))
                   preferredStyle:UIAlertControllerStyleAlert];
     [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
         textField.placeholder = localize(@"login.alert.field.username", nil);
@@ -1210,13 +1210,13 @@ static NSMutableSet *ame128_validatedSet(void) {
             return;
         }
         NSLog(@"[AccountOps] Task224 MS name change requested: %@", newName);
-        [NMToast showMessage:localize(@"account.name.working", @"正在改名…")];
+        [NMToast showMessage:localize(@"account.name.working", localize(@"cn_b847839d57", nil))];
         MicrosoftAuthenticator *auth = (MicrosoftAuthenticator *)[BaseAuthenticator loadSavedName:loadKey];
         [auth ame224_changePlayerName:newName callback:^(id status, BOOL success) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (!success) {
                     [NMToast showMessage:[NSString
-                        stringWithFormat:localize(@"account.name.error.failed", @"改名失败：%@"),
+                        stringWithFormat:localize(@"account.name.error.failed", localize(@"cn_040f95f822", nil)),
                         [self ame224_statusText:status]] duration:6.0];
                     return;
                 }
@@ -1231,7 +1231,7 @@ static NSMutableSet *ame128_validatedSet(void) {
                                                                     object:nil
                                                                   userInfo:nil];
                 [NMToast showMessage:[NSString
-                    stringWithFormat:localize(@"account.name.done", @"已改名为 %@"), newName]];
+                    stringWithFormat:localize(@"account.name.done", localize(@"cn_355a145278", nil)), newName]];
                 NSLog(@"[AccountOps] Task224 MS name change applied: %@", newName);
             });
         }];
@@ -1266,7 +1266,7 @@ static NSMutableSet *ame128_validatedSet(void) {
             @"handler": ^{ [self ame129b_switchAccountAtIndexPath:indexPath toProfile:p]; },
         }];
     }
-    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"account.switch_role.button", @"切换角色")
+    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"account.switch_role.button", localize(@"cn_a6df2e3917", nil))
                                      dictItems:ame240_items
                                     sourceView:self.view];
 }
@@ -1321,7 +1321,7 @@ static NSMutableSet *ame128_validatedSet(void) {
     if (loadKey.length == 0) return;
 
     NSLog(@"[AccountList] Task129b: switching profile for %@ -> %@", loadKey, profile[@"name"]);
-    [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.working", @"正在切换到 %@ …"), profile[@"name"]]];
+    [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.working", localize(@"cn_f8c4159fcc", nil)), profile[@"name"]]];
 
     ThirdPartyAuthenticator *auth = [ThirdPartyAuthenticator loadSavedName:loadKey];
     if (!auth) return;
@@ -1329,12 +1329,12 @@ static NSMutableSet *ame128_validatedSet(void) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if (success) {
                 NSLog(@"[AccountList] Task129b: profile switch OK (%@)", profile[@"name"]);
-                [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.done", @"已切换到 %@"), profile[@"name"]]];
+                [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.done", localize(@"cn_e75eb33333", nil)), profile[@"name"]]];
                 [self reloadAccountList];
             } else {
                 NSString *errMsg = [status isKindOfClass:[NSError class]] ? [(NSError *)status localizedDescription]
                                  : ([status isKindOfClass:[NSString class]] ? status : localize(@"Error", nil));
-                [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.failed", @"切换失败：%@"), errMsg ?: @"?"]];
+                [NMToast showMessage:[NSString stringWithFormat:localize(@"account.switch_role.failed", localize(@"cn_440951cb3e", nil)), errMsg ?: @"?"]];
             }
         });
     }];
@@ -1581,7 +1581,7 @@ static NSMutableSet *ame128_validatedSet(void) {
             }
             if (ame126_msg.length > 0) {
                 [NMToast showMessage:[NSString stringWithFormat:@"%@：%@",
-                    localize(@"login.title", @"账户"), ame126_msg]
+                    localize(@"login.title", localize(@"cn_7116e7ec16", nil)), ame126_msg]
                                   duration:6.0];
             }
             if ([status isKindOfClass:NSString.class] && [status isEqualToString:@"DEMO"]) {

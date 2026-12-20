@@ -148,12 +148,12 @@
             unsigned long long sz = 0;
             for (NSString *p in ame255_launcher) sz += [CleanupViewController ame255_sizeOfPath:p];
             [rows addObject:@{
-                @"title": localize(@"cleanup.launcher_logs", @"启动器日志"),
-                @"detail": [NSString stringWithFormat:localize(@"cleanup.row_detail", @"%lu 个文件 · %@"),
+                @"title": localize(@"cleanup.launcher_logs", localize(@"cn_e5ea389cfe", nil)),
+                @"detail": [NSString stringWithFormat:localize(@"cleanup.row_detail", localize(@"cn_38e947a0d0", nil)),
                             (unsigned long)ame255_launcher.count,
                             [NSByteCountFormatter stringFromByteCount:sz countStyle:NSByteCountFormatterCountStyleMemory]],
                 @"paths": ame255_launcher,
-                @"confirm": localize(@"cleanup.launcher_logs.confirm", @"删除全部历史日志？正在使用的 latestlog.txt 不受影响。"),
+                @"confirm": localize(@"cleanup.launcher_logs.confirm", localize(@"cn_9a20aeeaa1", nil)),
             }];
         }
 
@@ -163,12 +163,12 @@
             unsigned long long sz = 0;
             for (NSString *p in ame255_mc) sz += [CleanupViewController ame255_sizeOfPath:p];
             [rows addObject:@{
-                @"title": localize(@"cleanup.mc_logs", @"MC 日志与崩溃报告"),
-                @"detail": [NSString stringWithFormat:localize(@"cleanup.row_detail", @"%lu 个文件 · %@"),
+                @"title": localize(@"cleanup.mc_logs", localize(@"cn_1b50118da0", nil)),
+                @"detail": [NSString stringWithFormat:localize(@"cleanup.row_detail", localize(@"cn_38e947a0d0", nil)),
                             (unsigned long)ame255_mc.count,
                             [NSByteCountFormatter stringFromByteCount:sz countStyle:NSByteCountFormatterCountStyleMemory]],
                 @"paths": ame255_mc,
-                @"confirm": localize(@"cleanup.mc_logs.confirm", @"删除全部 MC 日志与崩溃报告？（仅删日志类文件，不影响存档与资源）"),
+                @"confirm": localize(@"cleanup.mc_logs.confirm", localize(@"cn_218f53c589", nil)),
             }];
         }
 
@@ -181,12 +181,12 @@
                 unsigned long long sz = [v[@"sizeBytes"] unsignedLongLongValue];
                 NSString *path = v[@"path"];
                 [rows addObject:@{
-                    @"title": [NSString stringWithFormat:localize(@"cleanup.orphan_row", @"无引用版本：%@"),
+                    @"title": [NSString stringWithFormat:localize(@"cleanup.orphan_row", localize(@"cn_fe6881045e", nil)),
                                [vid isKindOfClass:[NSString class]] && vid.length > 0 ? vid : @"?"],
                     @"detail": [NSByteCountFormatter stringFromByteCount:sz countStyle:NSByteCountFormatterCountStyleMemory],
                     @"paths": @[path],
                     @"confirm": [NSString stringWithFormat:
-                        localize(@"cleanup.orphan_confirm", @"删除无引用版本「%@」及其隔离数据目录？（Task242 隔离的 game 目录一并删除，存档不保留）"), vid],
+                        localize(@"cleanup.orphan_confirm", localize(@"cn_9dc8ef3d6f", nil)), vid],
                 }];
             }
         }
@@ -202,10 +202,10 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = localize(@"cleanup.title", @"清理垃圾");
+    self.title = localize(@"cleanup.title", localize(@"cn_f2c6133b57", nil));
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 16, 0, 16);
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
-        initWithTitle:localize(@"cleanup.close", @"关闭")
+        initWithTitle:localize(@"cleanup.close", localize(@"cn_b15d91274e", nil))
                 style:UIBarButtonItemStylePlain
                target:self action:@selector(ame255_close)];
     if (@available(iOS 13.0, *)) {

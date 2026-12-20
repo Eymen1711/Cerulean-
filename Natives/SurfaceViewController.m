@@ -2531,7 +2531,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
             NSLog(@"[SurfaceViewController] Error: metadata is nil");
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self dismissLaunchOverlayOnError];
-                showDialog(localize(@"Error", nil), localize(@"ame202.surface.version_load_failed", @"游戏版本加载失败，请重新选择版本"));
+                showDialog(localize(@"Error", nil), localize(@"ame202.surface.version_load_failed", localize(@"cn_6822e7d0b7", nil)));
             });
             return;
         }
@@ -2572,7 +2572,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
             NSLog(@"[SurfaceViewController] Error: no authenticator available");
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self dismissLaunchOverlayOnError];
-                showDialog(localize(@"Error", nil), localize(@"ame202.surface.login_required", @"请先登录账号"));
+                showDialog(localize(@"Error", nil), localize(@"ame202.surface.login_required", localize(@"cn_3e2f39fc4b", nil)));
             });
             return;
         }
@@ -2795,7 +2795,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
     // 标题文字（转圈下方，简短提示）
     self.launchTitleLabel = [[UILabel alloc] init];
     self.launchTitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    self.launchTitleLabel.text = localize(@"launch.title", @"正在启动 Minecraft");
+    self.launchTitleLabel.text = localize(@"launch.title", localize(@"cn_230500dfc5", nil));
     self.launchTitleLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightMedium];
     self.launchTitleLabel.textColor = [UIColor colorWithWhite:0.9 alpha:1.0];
     self.launchTitleLabel.textAlignment = NSTextAlignmentCenter;
@@ -2853,7 +2853,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
     // ========================================================================
     self.launchCancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
     self.launchCancelButton.translatesAutoresizingMaskIntoConstraints = NO;
-    [self.launchCancelButton setTitle:localize(@"launch.cancel", @"取消启动") forState:UIControlStateNormal];
+    [self.launchCancelButton setTitle:localize(@"launch.cancel", localize(@"cn_ea505cb5af", nil)) forState:UIControlStateNormal];
     [self.launchCancelButton setTitleColor:[UIColor colorWithWhite:0.7 alpha:1.0] forState:UIControlStateNormal];
     self.launchCancelButton.titleLabel.font = [UIFont systemFontOfSize:14];
     self.launchCancelButton.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.1];
@@ -2987,7 +2987,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
         s_ame267_fallbackToasted = YES;
         dispatch_async(dispatch_get_main_queue(), ^{
             [NMToast showMessage:localize(@"ame267.toast.vulkan_fallback",
-                @"游戏已回退到 Vulkan 渲染（GL 后端不可用）。若出现崩溃或性能问题，建议在实例设置里更换渲染器")];
+                localize(@"cn_96893b37cd", nil))];
         });
         NSLog(@"[SurfaceVC] Task267: Vulkan fallback detected from game log -- user notified");
     }
@@ -2996,10 +2996,10 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
 /// 取消启动：用户点击"取消启动"按钮时调用。
 /// 终止 JVM 启动流程，移除遮罩层，返回启动器主界面。
 - (void)cancelLaunch {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:localize(@"launch.cancel_confirm_title", @"确认取消启动？")
-                                                                   message:localize(@"launch.cancel_confirm_message", @"取消启动将终止当前的游戏加载流程并返回启动器。")
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:localize(@"launch.cancel_confirm_title", localize(@"cn_5f677efbd0", nil))
+                                                                   message:localize(@"launch.cancel_confirm_message", localize(@"cn_296eabe7f6", nil))
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"launch.cancel_confirm_yes", @"确认取消")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"launch.cancel_confirm_yes", localize(@"cn_e8606af72d", nil))
                                               style:UIAlertActionStyleDestructive
                                             handler:^(UIAlertAction *action) {
         NSLog(@"[SurfaceViewController] User cancelled launch");
@@ -3008,7 +3008,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
         // 返回启动器
         [[SurfaceViewController currentInstance].logOutputView dismissAndReturnToLauncher];
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"launch.cancel_confirm_no", @"继续等待")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"launch.cancel_confirm_no", localize(@"cn_7dd61f31a2", nil))
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
@@ -3078,7 +3078,7 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
         NSLog(@"[SurfaceViewController] Task267: launch overlay auto-dismissed after %.0fs "
               @"(no first-frame signal; game may still be rendering)", elapsed);
         [NMToast showMessage:localize(@"ame267.launch.overlay_timeout",
-            @"加载时间较长，已自动显示游戏画面；如仍黑屏请点菜单里的关闭按钮返回")];
+            localize(@"cn_fecf2fa6d3", nil))];
         [self dismissLaunchOverlayOnError];
     }
 }

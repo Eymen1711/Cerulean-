@@ -15,13 +15,13 @@ static NSDictionary *availableShortcuts(void) {
         kShortcutActionBackground: @{@"title": localize(@"i18n_str_278", nil),    @"icon": @"photo.fill.on.rectangle.fill",@"color": @"#EC4899"},
         kShortcutActionVersions:   @{@"title": localize(@"i18n_str_279", nil),    @"icon": @"square.stack.3d.up.fill",    @"color": @"#6366F1"},
         // Task235：联机快捷磁贴进自定义主页的可选清单（与默认磁贴同配色）。
-        kShortcutActionMultiplayer:@{@"title": localize(@"game.menu.multiplayer", @"联机"), @"icon": @"antenna.radiowaves.left.and.right", @"color": @"#0EA5E9"},
+        kShortcutActionMultiplayer:@{@"title": localize(@"game.menu.multiplayer", localize(@"cn_c31684df19", nil)), @"icon": @"antenna.radiowaves.left.and.right", @"color": @"#0EA5E9"},
         // ★ Task256（清单 3）：清理垃圾磁贴进可选清单（默认开启 + 老布局注入）。
-        kShortcutActionCleanup:   @{@"title": localize(@"home.tile.cleanup", @"清理垃圾"),    @"icon": @"trash.circle.fill",             @"color": @"#EF4444"},
+        kShortcutActionCleanup:   @{@"title": localize(@"home.tile.cleanup", localize(@"cn_f2c6133b57", nil)),    @"icon": @"trash.circle.fill",             @"color": @"#EF4444"},
         // ★ Task259（清单 6）：下载中心磁贴进可选清单（默认开启 + 老布局注入）。
-        kShortcutActionDownloadCenter: @{@"title": localize(@"home.tile.download_center", @"下载中心"), @"icon": @"arrow.down.circle.fill", @"color": @"#3B82F6"},
+        kShortcutActionDownloadCenter: @{@"title": localize(@"home.tile.download_center", localize(@"cn_937902e194", nil)), @"icon": @"arrow.down.circle.fill", @"color": @"#3B82F6"},
         // ★ Task318（用户："原来的ai功能怎么不见了"）：AI 助手磁贴进可选清单。
-        kShortcutActionAI: @{@"title": localize(@"home.tile.ai", @"AI 助手"), @"icon": @"sparkles", @"color": @"#A855F7"},
+        kShortcutActionAI: @{@"title": localize(@"home.tile.ai", localize(@"cn_318e1bb043", nil)), @"icon": @"sparkles", @"color": @"#A855F7"},
     };
 }
 

@@ -101,14 +101,22 @@
     [self.sidebarView addSubview:self.menuStackView];
 
     CGFloat buttonSize = 50;
+    BOOL showLabels = ![[UIDevice currentDevice].model.lowercaseString containsString:@"iphone"];
     for (NSInteger i = 0; i < self.menuItems.count; i++) {
         NSDictionary *item = self.menuItems[i];
         UIButton *btn = [self createMenuButtonWithItem:item index:i];
         [self.menuStackView addArrangedSubview:btn];
-        [NSLayoutConstraint activateConstraints:@[
-            [btn.widthAnchor constraintEqualToConstant:buttonSize],
-            [btn.heightAnchor constraintEqualToConstant:buttonSize]
-        ]];
+        if (showLabels) {
+            [NSLayoutConstraint activateConstraints:@[
+                [btn.widthAnchor constraintEqualToAnchor:self.menuStackView.widthAnchor constant:-16],
+                [btn.heightAnchor constraintEqualToConstant:44]
+            ]];
+        } else {
+            [NSLayoutConstraint activateConstraints:@[
+                [btn.widthAnchor constraintEqualToConstant:buttonSize],
+                [btn.heightAnchor constraintEqualToConstant:buttonSize]
+            ]];
+        }
     }
 
     [NSLayoutConstraint activateConstraints:@[
@@ -137,6 +145,22 @@
     }
     [btn setImage:icon forState:UIControlStateNormal];
 
+    // Cerulean: show the tab name next to its icon (iPad)
+    if (![[UIDevice currentDevice].model.lowercaseString containsString:@"iphone"]) {
+        NSArray<NSString *> *titleKeys = @[@"cerulean.tab.home", @"cerulean.tab.download", @"cerulean.tab.ai", @"cerulean.tab.versions", @"cerulean.tab.settings", @"cerulean.tab.help", @"launcher.menu.library", @"launcher.menu.diagnostics"];
+        NSInteger ti = [item[@"index"] integerValue];
+        if (ti >= 0 && ti < (NSInteger)titleKeys.count) {
+            [btn setTitle:localize(titleKeys[ti], nil) forState:UIControlStateNormal];
+            btn.titleLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
+            btn.titleLabel.adjustsFontSizeToFitWidth = YES;
+            btn.titleLabel.minimumScaleFactor = 0.7;
+            btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeading;
+            btn.contentEdgeInsets = UIEdgeInsetsMake(0, 14, 0, 18);
+            btn.imageEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 10);
+            btn.titleEdgeInsets = UIEdgeInsetsMake(0, 10, 0, -10);
+        }
+    }
+
     // 设置颜色 - 选中项高亮
     // 支持自定义字体颜色：用户在设置中配置 general.text_color 后，
     // 未选中项使用自定义颜色，选中项保持高亮蓝色
@@ -151,7 +175,9 @@
     // 图标居中（Task101：原 imageEdgeInsets(-10,0,0,0)+空白标题的
     // 图标在上文字在下布局退役——菜单项标题本就是空格 " "，
     // 原偏移让图标偏离高亮面板中心，用户实测"高亮和图标有点偏差"）
-    btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
+    if ([btn titleForState:UIControlStateNormal].length == 0) {
+        btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
+    }
     btn.contentVerticalAlignment = UIControlContentVerticalAlignmentCenter;
 
     // Task111：z 序保险——图标子视图存在时显式提到最前，两种绘制路径下

@@ -504,7 +504,7 @@
                                                                                   error:&error];
 
         dispatch_async(dispatch_get_main_queue(), ^{
-            BOOL wasCancelled = [[error.userInfo objectForKey:NSLocalizedDescriptionKey] containsString:localize(@"Cancel", @"取消")];
+            BOOL wasCancelled = [[error.userInfo objectForKey:NSLocalizedDescriptionKey] containsString:localize(@"Cancel", localize(@"cn_625fb26b4b", nil))];
             [self hideProgressCard];
             if (success) {
                 [self showExportSuccessWithPath:destPath];

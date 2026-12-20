@@ -1,3 +1,4 @@
+#import "utils.h"
 #import "AFNetworking.h"
 #import "ThirdPartyAuthenticator.h"
 #import "../ios_uikit_bridge.h"
@@ -1310,7 +1311,7 @@ static NSString *ame131_readCredentials(NSString *authserver, NSString *loginIde
                         if (![chosen isKindOfClass:[NSDictionary class]] ||
                             ![chosen[@"id"] isKindOfClass:[NSString class]]) {
                             NSLog(@"[ThirdPartyAuthenticator] Task129b: profile selection cancelled by user");
-                            NSError *error = createError(localize(@"login.error.cancelled", @"已取消"), 1030);
+                            NSError *error = createError(localize(@"login.error.cancelled", localize(@"cn_2111ccbb19", nil)), 1030);
                             callback(error, NO);
                             return;
                         }

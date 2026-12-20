@@ -418,7 +418,7 @@ static BOOL g_ame256_terraLibInitialized = NO;
                 _guestRetryArmed = YES;
                 NSInteger ame256_seq = _guestRetryCount;
                 NSString *ame256_stage = [NSString stringWithFormat:
-                    localize(@"terracotta.stage.retry", @"正在重试连接房主（第 %lu/2 次）…"),
+                    localize(@"terracotta.stage.retry", localize(@"cn_1c18a958e1", nil)),
                     (unsigned long)ame256_seq];
                 self.stageDescription = ame256_stage;
                 NSLog(@"[TerracottaManager] Task256: guest PingHostFail -- auto-retry %lu/2 in 4s", (unsigned long)ame256_seq);

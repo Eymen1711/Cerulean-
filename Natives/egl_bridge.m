@@ -1,3 +1,4 @@
+#import "utils.h"
 #import "SurfaceViewController.h"
 
 #include "jni.h"
@@ -546,7 +547,7 @@ static int pojavInitOpenGLInternal(BOOL setLwjglProperty) {
                     alertControllerWithTitle:localize(@"ame219.virgl.fallback.title", nil)
                                      message:localize(@"ame219.virgl.fallback.body", nil)
                               preferredStyle:UIAlertControllerStyleAlert];
-                [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+                [ame219_alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                                                   style:UIAlertActionStyleDefault
                                                                 handler:nil]];
                 // 顶层 VC 手工回溯（无全局 category 可用；仅取 keyWindow 链）。

@@ -31,7 +31,7 @@
 #import "LauncherHelpViewController.h"
 
 // 布局常量（iPad/宽屏基准值；iPhone 上通过 traitCollection 适配后会变窄）
-static const CGFloat kSidebarWidthPad = 70.0;      // iPad 左侧边栏卡片宽度
+static const CGFloat kSidebarWidthPad = 172.0;      // iPad 左侧边栏卡片宽度
 static const CGFloat kSidebarWidthPhone = 56.0;    // iPhone 左侧边栏卡片宽度（仅图标）
 static const CGFloat kRightPanelWidthPad = 220.0;  // iPad 右侧面板卡片宽度
 static const CGFloat kRightPanelWidthPhone = 168.0; // iPhone 右侧面板卡片宽度（保证启动/JAR 按钮可读）

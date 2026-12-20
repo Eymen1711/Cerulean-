@@ -497,7 +497,7 @@ static NSString *const ame217_qqGroup = @"1126547426";
                     alertControllerWithTitle:localize(@"about.donate.save_title", nil)
                                      message:msg
                               preferredStyle:UIAlertControllerStyleAlert];
-                [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+                [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                                           style:UIAlertActionStyleDefault handler:nil]];
                 [self presentViewController:alert animated:YES completion:nil];
             });
@@ -517,7 +517,7 @@ static NSString *const ame217_qqGroup = @"1126547426";
                             alertControllerWithTitle:localize(@"about.donate.save_title", nil)
                                              message:localize(@"about.donate.save_failed", nil)
                                       preferredStyle:UIAlertControllerStyleAlert];
-                        [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+                        [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                                                   style:UIAlertActionStyleDefault handler:nil]];
                         [self presentViewController:alert animated:YES completion:nil];
                     }
@@ -546,7 +546,7 @@ static NSString *const ame217_qqGroup = @"1126547426";
         alertControllerWithTitle:localize(@"about.qq.copied", nil)
                          message:ame217_qqGroup
                   preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
@@ -560,7 +560,7 @@ static NSString *const ame217_qqGroup = @"1126547426";
 /// 检查更新（与设置页旧入口同链路：UpdateChecker 正式版检查 + 弹窗结果）。
 - (void)ame217_checkForUpdate {
     UIAlertController *loadingAlert = [UIAlertController
-        alertControllerWithTitle:localize(@"check_update.checking", @"正在检查更新…")
+        alertControllerWithTitle:localize(@"check_update.checking", localize(@"cn_037647ef33", nil))
                          message:nil
                   preferredStyle:UIAlertControllerStyleAlert];
     [self presentViewController:loadingAlert animated:YES completion:nil];
@@ -568,16 +568,16 @@ static NSString *const ame217_qqGroup = @"1126547426";
     [UpdateChecker checkForUpdateWithCompletion:^(UpdateInfo *info, NSError *error) {
         [loadingAlert dismissViewControllerAnimated:YES completion:^{
             if (error || info == nil) {
-                [self ame217_showUpdateAlertWithTitle:localize(@"check_update.failed", @"检查更新失败")
+                [self ame217_showUpdateAlertWithTitle:localize(@"check_update.failed", localize(@"cn_9e1acb3bc9", nil))
                                                 message:error.localizedDescription ?: localize(@"i18n_str_97", nil)];
                 return;
             }
             if (info.hasUpdate) {
                 [self ame217_showUpdateAvailableAlert:info];
             } else {
-                [self ame217_showUpdateAlertWithTitle:localize(@"check_update.up_to_date", @"已是最新版本")
+                [self ame217_showUpdateAlertWithTitle:localize(@"check_update.up_to_date", localize(@"cn_b520fb4d40", nil))
                                                 message:[NSString stringWithFormat:
-                                                    localize(@"check_update.current_version", @"当前版本 %@，已是最新正式版。"),
+                                                    localize(@"check_update.current_version", localize(@"cn_4286499a0c", nil)),
                                                     info.currentVersion]];
             }
         }];
@@ -588,7 +588,7 @@ static NSString *const ame217_qqGroup = @"1126547426";
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", localize(@"cn_375ec8858f", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
@@ -607,12 +607,12 @@ static NSString *const ame217_qqGroup = @"1126547426";
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"check_update.download", @"前往下载")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"check_update.download", localize(@"cn_598e98aba4", nil))
                                               style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *action) {
         [UpdateChecker openReleasePage];
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", @"取消")
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", localize(@"cn_625fb26b4b", nil))
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];

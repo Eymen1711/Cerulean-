@@ -810,7 +810,7 @@ static NSArray<NSString *> *ame232_layoutSafetyIssues(NSData *raw, id jsonObj) {
             return;
         }
         NSString *ame255_msg = [NSString stringWithFormat:
-            localize(@"custom_controls.repo.auto_update_found", @"检测到 %lu 个控件布局有更新（%@），可在控件仓库页下载"),
+            localize(@"custom_controls.repo.auto_update_found", localize(@"cn_70bf33d65f", nil)),
             (unsigned long)ame255_updatable.count,
             [ame255_updatable componentsJoinedByString:@", "]];
         dispatch_async(dispatch_get_main_queue(), ^{

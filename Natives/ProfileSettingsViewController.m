@@ -93,27 +93,27 @@ static NSString * localizeProfileTitle(NSString *title) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         map = @{
-            @"渲染器": @"preference.title.renderer",
+            localize(@"cn_6ca5f198bb", nil): @"preference.title.renderer",
             // Task159：分辨率缩放（per-instance，紧随渲染器行）
-            @"分辨率缩放": @"preference.profile.title.resolution_scale",
+            localize(@"cn_95bc2cec12", nil): @"preference.profile.title.resolution_scale",
             // Task 150（[可撤销] 删除渲染器全局控制）：跟随全局渲染器开关退役，
             // 映射项同步删除（l10n 键 preference.profile.renderer_follow_global_toggle 退役）
-            @"图形 API": @"i18n_str_2057",
-            @"Java版本": @"i18n_str_2036",
-            @"内存分配": @"i18n_str_2037",
+            localize(@"cn_1a8be6cce8", nil): @"i18n_str_2057",
+            localize(@"cn_79b58d051d", nil): @"i18n_str_2036",
+            localize(@"cn_c2083682b1", nil): @"i18n_str_2037",
             // ★ Task256（清单 8）：实例级 JVM 预设行（全局设置同款标题键）
-            @"JVM 预设": @"preference.title.jvm_preset",
-            @"JVM 启动参数": @"preference.title.java_args",
-            @"清除JVM参数": @"i18n_str_2038",
+            localize(@"cn_cd2ce2953d", nil): @"preference.title.jvm_preset",
+            localize(@"cn_d3c0a190c1", nil): @"preference.title.java_args",
+            localize(@"cn_34f8bd2672", nil): @"i18n_str_2038",
             // Task172：TouchController 行标题语言中立，无需翻译键（回退标题本身）
-            @"名称": @"preference.profile.title.name",
-            @"游戏版本": @"i18n_str_2031",
-            @"游戏目录": @"preference.title.game_directory",
-            @"模组管理": @"i18n_str_2039",
-            @"光影管理": @"i18n_str_2016",
-            @"资源包管理": @"i18n_str_2040",
-            @"数据包管理": @"i18n_str_2041",
-            @"世界管理": @"i18n_str_2042",
+            localize(@"cn_d7ec2d3fea", nil): @"preference.profile.title.name",
+            localize(@"cn_a9ccf12bc4", nil): @"i18n_str_2031",
+            localize(@"cn_916a9f0d9a", nil): @"preference.title.game_directory",
+            localize(@"cn_df17948757", nil): @"i18n_str_2039",
+            localize(@"cn_6c5d33a880", nil): @"i18n_str_2016",
+            localize(@"cn_dbdeb96eb3", nil): @"i18n_str_2040",
+            localize(@"cn_a68ddbf1c3", nil): @"i18n_str_2041",
+            localize(@"cn_59bd68d9d3", nil): @"i18n_str_2042",
             @"Fabric API": @"Fabric API",
             // Task 157：Sodium + Iris Shaders 组件安装入口（火焰图标；与 Fabric API 同逻辑）
             @"Sodium + Iris Shaders": @"Sodium + Iris Shaders",
@@ -669,13 +669,13 @@ static NSString * localizeProfileTitle(NSString *title) {
     // 强制单独选择，无键实例缺省 auto）+ 分辨率缩放（Task159：全局滑条
     // 退役后迁入，per-instance 25~100）+ 图形 API（仅 MC 26.2+）+
     // Java/内存/JVM。
-    NSMutableArray *advancedRows = [NSMutableArray arrayWithArray:@[@"渲染器"]];
+    NSMutableArray *advancedRows = [NSMutableArray arrayWithArray:@[localize(@"cn_6ca5f198bb", nil)]];
     // Task159：分辨率缩放迁入实例页，紧随渲染器行（用户指令"渲染器选项下"）
-    [advancedRows addObject:@"分辨率缩放"];
+    [advancedRows addObject:localize(@"cn_95bc2cec12", nil)];
     if ([self isCurrentProfileModernVersion]) {
-        [advancedRows addObject:@"图形 API"];
+        [advancedRows addObject:localize(@"cn_1a8be6cce8", nil)];
     }
-    [advancedRows addObjectsFromArray:@[@"Java版本", @"内存分配", @"JVM 预设", @"JVM 启动参数", @"清除JVM参数"]];
+    [advancedRows addObjectsFromArray:@[localize(@"cn_79b58d051d", nil), localize(@"cn_c2083682b1", nil), localize(@"cn_cd2ce2953d", nil), localize(@"cn_d3c0a190c1", nil), localize(@"cn_34f8bd2672", nil)]];
     // Task173：TouchController 从高级设置区退役（Task172 的开关式 picker 一并
     // 退役），改为组件安装区的 Sodium 同款样式（用户指令"TouchController 选项
     // 是跟 sodium 一样的样式，点击自动安装加自动配置，而不是只有自动配置"）。
@@ -691,8 +691,8 @@ static NSString * localizeProfileTitle(NSString *title) {
     //   3: 高级设置  - 渲染器 / 图形 API / Java / 内存 / JVM 参数
     //   4: 服务器    - 服务器地址
     self.sections = @[
-        @[@"名称", @"游戏版本", @"游戏目录"],
-        @[@"模组管理", @"光影管理", @"资源包管理", @"数据包管理", @"世界管理"],
+        @[localize(@"cn_d7ec2d3fea", nil), localize(@"cn_a9ccf12bc4", nil), localize(@"cn_916a9f0d9a", nil)],
+        @[localize(@"cn_df17948757", nil), localize(@"cn_6c5d33a880", nil), localize(@"cn_dbdeb96eb3", nil), localize(@"cn_a68ddbf1c3", nil), localize(@"cn_59bd68d9d3", nil)],
         @[@"Fabric API", @"Sodium + Iris Shaders", @"TouchController", @"OptiFine"],
         [advancedRows copy],
         @[localize(@"i18n_str_730", nil)]
@@ -1065,16 +1065,16 @@ static NSString * localizeProfileTitle(NSString *title) {
 
     switch (globalSection) {
         case 0: // 版本信息
-            if ([title isEqualToString:@"名称"]) {
+            if ([title isEqualToString:localize(@"cn_d7ec2d3fea", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"tag"];
                 cell.accessoryView = [self buildNameTextField];
-            } else if ([title isEqualToString:@"游戏版本"]) {
+            } else if ([title isEqualToString:localize(@"cn_a9ccf12bc4", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"archivebox"];
                 // Task163：原 disclosureType 赋值删除——accessoryView 已被
                 // 版本输入框占用，系统箭头本就不绘制，留着误导维护者
                 cell.accessoryView = [self buildVersionTextField];
                 cell.detailTextLabel.text = nil;
-            } else if ([title isEqualToString:@"游戏目录"]) {
+            } else if ([title isEqualToString:localize(@"cn_916a9f0d9a", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"folder"];
                 cell.accessoryView = [self ame163_disclosureChevron];
                 // Task217：FCL 三态隔离态显示（不隔离/versions/<id>/自定义路径），
@@ -1092,19 +1092,19 @@ static NSString * localizeProfileTitle(NSString *title) {
             break;
 
         case 1: // 资源管理
-            if ([title isEqualToString:@"模组管理"]) {
+            if ([title isEqualToString:localize(@"cn_df17948757", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"puzzlepiece.fill"];
                 cell.accessoryView = [self ame163_disclosureChevron];
-            } else if ([title isEqualToString:@"光影管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_6c5d33a880", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"paintbrush.fill"];
                 cell.accessoryView = [self ame163_disclosureChevron];
-            } else if ([title isEqualToString:@"资源包管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_dbdeb96eb3", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"rectangle.stack.fill"];
                 cell.accessoryView = [self ame163_disclosureChevron];
-            } else if ([title isEqualToString:@"数据包管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_a68ddbf1c3", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"shippingbox.fill"];
                 cell.accessoryView = [self ame163_disclosureChevron];
-            } else if ([title isEqualToString:@"世界管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_59bd68d9d3", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"globe.asia.australia.fill"];
                 cell.accessoryView = [self ame163_disclosureChevron];
             }
@@ -1148,28 +1148,28 @@ static NSString * localizeProfileTitle(NSString *title) {
             break;
 
         case 3: // 高级设置
-            if ([title isEqualToString:@"渲染器"]) {
+            if ([title isEqualToString:localize(@"cn_6ca5f198bb", nil)]) {
                 // Task 150：跟随全局开关退役——每个实例强制单独选择，
                 // 渲染器行永远可点（不再有置灰态）
                 cell.imageView.image = [UIImage systemImageNamed:@"cpu"];
                 cell.accessoryView = [self ame163_disclosureChevron];
                 cell.detailTextLabel.text = [self rendererDisplayName:self.selectedRenderer];
-            } else if ([title isEqualToString:@"分辨率缩放"]) {
+            } else if ([title isEqualToString:localize(@"cn_95bc2cec12", nil)]) {
                 // Task160：per-instance 分辨率缩放（25~150）——右侧参数样式与
                 // 内存分配行同款（灰字 + 向右箭头），行内输入保留（点击行聚焦）；
                 // "%" 为独立标签（不在输入框内）；容器尾端补仿系统箭头
                 cell.imageView.image = [UIImage systemImageNamed:@"viewfinder"];
                 cell.accessoryView = [self buildResolutionScaleAccessory];
                 cell.detailTextLabel.text = nil;
-            } else if ([title isEqualToString:@"图形 API"]) {
+            } else if ([title isEqualToString:localize(@"cn_1a8be6cce8", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"rectangle.dashed"];
                 cell.accessoryView = [self ame163_disclosureChevron];
                 cell.detailTextLabel.text = [self graphicsApiDisplayName:self.selectedGraphicsApi];
-            } else if ([title isEqualToString:@"Java版本"]) {
+            } else if ([title isEqualToString:localize(@"cn_79b58d051d", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"j.square"];
                 cell.accessoryView = [self ame163_disclosureChevron];
                 cell.detailTextLabel.text = [self.selectedJavaVersion isEqualToString:@"0"] ? localize(@"preference.auto", nil) : [NSString stringWithFormat:@"Java %@", self.selectedJavaVersion];
-            } else if ([title isEqualToString:@"内存分配"]) {
+            } else if ([title isEqualToString:localize(@"cn_c2083682b1", nil)]) {
                 // Task157：右侧只显示当前分配值（去"/ 最大可分配内存"）+
                 // 与 Java版本同款箭头；自动分配态显示"自动分配内存"
                 cell.imageView.image = [UIImage systemImageNamed:@"memorychip"];
@@ -1177,16 +1177,16 @@ static NSString * localizeProfileTitle(NSString *title) {
                 cell.detailTextLabel.text = self.memoryAutoEnabled
                     ? localize(@"memory.auto_row", nil)
                     : [NSString stringWithFormat:@"%ld MB", (long)self.allocatedMemory];
-            } else if ([title isEqualToString:@"JVM 预设"]) {
+            } else if ([title isEqualToString:localize(@"cn_cd2ce2953d", nil)]) {
                 // ★ Task256（清单 8）：实例级 JVM 预设行（渲染器/图形 API 同款箭头样式）
                 cell.imageView.image = [UIImage systemImageNamed:@"gauge"];
                 cell.accessoryView = [self ame163_disclosureChevron];
                 cell.detailTextLabel.text = [self jvmPresetDisplayName:self.selectedJVM];
-            } else if ([title isEqualToString:@"JVM 启动参数"]) {
+            } else if ([title isEqualToString:localize(@"cn_d3c0a190c1", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"slider.vertical.3"];
                 cell.accessoryView = [self buildJavaArgsTextField];
                 cell.detailTextLabel.text = nil;
-            } else if ([title isEqualToString:@"清除JVM参数"]) {
+            } else if ([title isEqualToString:localize(@"cn_34f8bd2672", nil)]) {
                 cell.imageView.image = [UIImage systemImageNamed:@"trash"];
                 cell.imageView.tintColor = [UIColor systemRedColor];
                 cell.textLabel.textColor = [UIColor systemRedColor];
@@ -1623,13 +1623,13 @@ static NSString * localizeProfileTitle(NSString *title) {
 
     switch (globalSection) {
         case 0: // 版本信息
-            if ([title isEqualToString:@"名称"]) {
+            if ([title isEqualToString:localize(@"cn_d7ec2d3fea", nil)]) {
                 // 聚焦名称输入框
                 if (self.nameTextField) [self.nameTextField becomeFirstResponder];
-            } else if ([title isEqualToString:@"游戏版本"]) {
+            } else if ([title isEqualToString:localize(@"cn_a9ccf12bc4", nil)]) {
                 // 聚焦版本选择器
                 if (self.versionTextField) [self.versionTextField becomeFirstResponder];
-            } else if ([title isEqualToString:@"游戏目录"]) {
+            } else if ([title isEqualToString:localize(@"cn_916a9f0d9a", nil)]) {
                 // Task217：FCL 风格版本隔离——游戏目录行点击弹三态选择器
                 //（不隔离 / 隔离此版本 / 自定义路径），替代旧版直接弹文本框。
                 [self ame217_showIsolationPicker];
@@ -1637,15 +1637,15 @@ static NSString * localizeProfileTitle(NSString *title) {
             break;
 
         case 1: // 资源管理
-            if ([title isEqualToString:@"模组管理"]) {
+            if ([title isEqualToString:localize(@"cn_df17948757", nil)]) {
                 [self openModsManager];
-            } else if ([title isEqualToString:@"光影管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_6c5d33a880", nil)]) {
                 [self openShadersManager];
-            } else if ([title isEqualToString:@"资源包管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_dbdeb96eb3", nil)]) {
                 [self openResourcePacksManager];
-            } else if ([title isEqualToString:@"数据包管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_a68ddbf1c3", nil)]) {
                 [self openDataPacksManager];
-            } else if ([title isEqualToString:@"世界管理"]) {
+            } else if ([title isEqualToString:localize(@"cn_59bd68d9d3", nil)]) {
                 [self openWorldsManager];
             }
             break;
@@ -1665,24 +1665,24 @@ static NSString * localizeProfileTitle(NSString *title) {
             break;
 
         case 3: // 高级设置
-            if ([title isEqualToString:@"渲染器"]) {
+            if ([title isEqualToString:localize(@"cn_6ca5f198bb", nil)]) {
                 // Task 150：跟随全局开关退役——渲染器行永远直接弹选择器
                 [self showRendererSelector];
-            } else if ([title isEqualToString:@"分辨率缩放"]) {
+            } else if ([title isEqualToString:localize(@"cn_95bc2cec12", nil)]) {
                 // Task159：聚焦行内输入框（名称行同款交互）
                 if (self.resolutionScaleTextField) [self.resolutionScaleTextField becomeFirstResponder];
-            } else if ([title isEqualToString:@"图形 API"]) {
+            } else if ([title isEqualToString:localize(@"cn_1a8be6cce8", nil)]) {
                 [self showGraphicsApiSelector];
-            } else if ([title isEqualToString:@"Java版本"]) {
+            } else if ([title isEqualToString:localize(@"cn_79b58d051d", nil)]) {
                 [self showJavaVersionSelector];
-            } else if ([title isEqualToString:@"内存分配"]) {
+            } else if ([title isEqualToString:localize(@"cn_c2083682b1", nil)]) {
                 [self showMemoryAllocator];
-            } else if ([title isEqualToString:@"JVM 预设"]) {
+            } else if ([title isEqualToString:localize(@"cn_cd2ce2953d", nil)]) {
                 // ★ Task256（清单 8）：实例级 JVM 预设选择器
                 [self showJVMSelector];
-            } else if ([title isEqualToString:@"JVM 启动参数"]) {
+            } else if ([title isEqualToString:localize(@"cn_d3c0a190c1", nil)]) {
                 if (self.javaArgsTextField) [self.javaArgsTextField becomeFirstResponder];
-            } else if ([title isEqualToString:@"清除JVM参数"]) {
+            } else if ([title isEqualToString:localize(@"cn_34f8bd2672", nil)]) {
                 [self clearJavaArgs];
             }
             // Task173：TouchController 分支已迁往组件安装区（case 2）。
@@ -3319,12 +3319,12 @@ static ModVersion *ame217_pickVersionForGameVersion(NSArray<ModVersion *> *versi
 
 /// ★ Task256（清单 8）：实例级 JVM 预设展示名（nil = 跟随全局）。
 - (NSString *)jvmPresetDisplayName:(NSString *)preset {
-    if (preset.length == 0) return localize(@"preference.profile.jvm_follow_global", @"跟随全局设置");
+    if (preset.length == 0) return localize(@"preference.profile.jvm_follow_global", localize(@"cn_d10899994d", nil));
     NSDictionary *names = @{
-        @"memory":      localize(@"jvm.preset.memory", @"省内存"),
-        @"normal":      localize(@"jvm.preset.normal", @"正常（默认）"),
-        @"performance": localize(@"jvm.preset.performance", @"性能优先"),
-        @"custom":      localize(@"jvm.preset.custom", @"自定义"),
+        @"memory":      localize(@"jvm.preset.memory", localize(@"cn_8207ad3e11", nil)),
+        @"normal":      localize(@"jvm.preset.normal", localize(@"cn_b1ece2ba96", nil)),
+        @"performance": localize(@"jvm.preset.performance", localize(@"cn_89a380dc32", nil)),
+        @"custom":      localize(@"jvm.preset.custom", localize(@"cn_f1d4ff50f3", nil)),
     };
     NSString *ame256_name = names[preset];
     return ame256_name ?: preset;
@@ -3338,7 +3338,7 @@ static ModVersion *ame217_pickVersionForGameVersion(NSArray<ModVersion *> *versi
     NSMutableArray<NSDictionary *> *ame256_items = [NSMutableArray array];
 
     [ame256_items addObject:@{
-        @"title": localize(@"preference.profile.jvm_follow_global", @"跟随全局设置"),
+        @"title": localize(@"preference.profile.jvm_follow_global", localize(@"cn_d10899994d", nil)),
         @"handler": ^{
             self.selectedJVM = nil;
             [self saveSettings];
@@ -3347,10 +3347,10 @@ static ModVersion *ame217_pickVersionForGameVersion(NSArray<ModVersion *> *versi
     }];
     NSArray *ame256_keys = @[@"memory", @"normal", @"performance", @"custom"];
     NSArray *ame256_names = @[
-        localize(@"jvm.preset.memory", @"省内存"),
-        localize(@"jvm.preset.normal", @"正常（默认）"),
-        localize(@"jvm.preset.performance", @"性能优先"),
-        localize(@"jvm.preset.custom", @"自定义"),
+        localize(@"jvm.preset.memory", localize(@"cn_8207ad3e11", nil)),
+        localize(@"jvm.preset.normal", localize(@"cn_b1ece2ba96", nil)),
+        localize(@"jvm.preset.performance", localize(@"cn_89a380dc32", nil)),
+        localize(@"jvm.preset.custom", localize(@"cn_f1d4ff50f3", nil)),
     ];
     for (NSInteger i = 0; i < ame256_keys.count; i++) {
         NSString *ame256_key = ame256_keys[i];
@@ -3369,11 +3369,11 @@ static ModVersion *ame217_pickVersionForGameVersion(NSArray<ModVersion *> *versi
        → 行下标动态扫描（不硬编码；cellForGlobalSection 内部处理双表映射） */
     UITableViewCell *ame256_cell = nil;
     NSArray *ame256_advanced = (self.sections.count > 3) ? self.sections[3] : nil;
-    NSUInteger ame256_rowIdx = [ame256_advanced indexOfObject:@"JVM 预设"];
+    NSUInteger ame256_rowIdx = [ame256_advanced indexOfObject:localize(@"cn_cd2ce2953d", nil)];
     if (ame256_advanced && ame256_rowIdx != NSNotFound) {
         ame256_cell = [self cellForGlobalSection:3 row:ame256_rowIdx];
     }
-    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"preference.title.jvm_preset", @"JVM 预设")
+    [AmeNativeMenu ame240_presentMenuWithTitle:localize(@"preference.title.jvm_preset", localize(@"cn_cd2ce2953d", nil))
                                      dictItems:ame256_items
                                     sourceView:ame256_cell ?: self.view];
 }

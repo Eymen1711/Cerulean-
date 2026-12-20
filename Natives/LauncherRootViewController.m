@@ -35,7 +35,7 @@
 #import "LauncherHelpViewController.h"
 
 // 布局常量（iPad 基准值；iPhone 上通过 LauncherRootLayoutWidth 适配后会变窄）
-static const CGFloat kSidebarWidthPad = 70.0;      // iPad 左侧边栏宽度
+static const CGFloat kSidebarWidthPad = 172.0;      // iPad 左侧边栏宽度
 static const CGFloat kSidebarWidthPhone = 56.0;    // iPhone 左侧边栏宽度（仅图标）
 static const CGFloat kRightPanelWidthPad = 220.0;  // iPad 右侧面板宽度
 // Task 146a：撤销 Task 139 的 iPhone 右面板 96pt 图标轨（真机反馈"变窄"非

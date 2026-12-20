@@ -1278,8 +1278,8 @@ static inline NSString *ame267_effectiveTargetProfile(NSString *ame267_target) {
 
     // 游戏版本按语义版本号降序排列（新的在前），"全部"始终在最前
     self.availableGameVersions = [[gameVersions allObjects] sortedArrayUsingComparator:^NSComparisonResult(NSString *obj1, NSString *obj2) {
-        if ([obj1 isEqualToString:localize(@"ame193.misc.1", @"全部")]) return NSOrderedAscending;
-        if ([obj2 isEqualToString:localize(@"ame193.misc.1", @"全部")]) return NSOrderedDescending;
+        if ([obj1 isEqualToString:localize(@"ame193.misc.1", localize(@"cn_a8b0c20416", nil))]) return NSOrderedAscending;
+        if ([obj2 isEqualToString:localize(@"ame193.misc.1", localize(@"cn_a8b0c20416", nil))]) return NSOrderedDescending;
         return [obj2 compare:obj1 options:NSNumericSearch];
     }];
 
@@ -1325,9 +1325,9 @@ static inline NSString *ame267_effectiveTargetProfile(NSString *ame267_target) {
 - (void)applyFiltersAndSort {
     // ----- 1. 筛选：游戏版本 + 加载器 -----
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(ModVersion *evaluatedObject, NSDictionary *bindings) {
-        BOOL gameVersionMatch = [self.selectedGameVersion isEqualToString:localize(@"ame193.misc.1", @"全部")] ||
+        BOOL gameVersionMatch = [self.selectedGameVersion isEqualToString:localize(@"ame193.misc.1", localize(@"cn_a8b0c20416", nil))] ||
                                  [evaluatedObject.gameVersions containsObject:self.selectedGameVersion];
-        BOOL loaderMatch = [self.selectedLoader isEqualToString:localize(@"ame193.misc.1", @"全部")] ||
+        BOOL loaderMatch = [self.selectedLoader isEqualToString:localize(@"ame193.misc.1", localize(@"cn_a8b0c20416", nil))] ||
                             [evaluatedObject.loaders containsObject:self.selectedLoader.lowercaseString];
         return gameVersionMatch && loaderMatch;
     }];
