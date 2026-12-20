@@ -42,7 +42,7 @@
     }
 
     [self configureWithIcon:@"paintbrush.fill"
-                  iconColor:[UIColor systemPurpleColor]
+                  iconColor:[UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0]
                       title:(shader.displayName ?: shader.fileName)
                    subtitle:shader.fileName
                      detail:detail];
@@ -80,7 +80,7 @@ static NSString * const kShaderCardCellIdentifier = @"ShaderCardCell";
 - (instancetype)init {
     // 兼容既有调用方（[[ShadersManagerViewController alloc] init]）：
     // 转发到基类便利初始化，注入光影类型图标与语义色（Prisma-Design 2.4）
-    return [self initWithTitle:localize(@"resman.shaders.title", nil) resourceTypeIcon:@"paintbrush.fill" iconColor:[UIColor systemPurpleColor]];
+    return [self initWithTitle:localize(@"resman.shaders.title", nil) resourceTypeIcon:@"paintbrush.fill" iconColor:[UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0]];
 }
 
 #pragma mark - Lifecycle
@@ -407,7 +407,7 @@ static NSString * const kShaderCardCellIdentifier = @"ShaderCardCell";
         // 目录为空：引导去统一下载界面获取光影
         __weak typeof(self) weakSelf = self;
         [self showEmptyStateWithIcon:@"paintbrush.fill"
-                           iconColor:[UIColor systemPurpleColor]
+                           iconColor:[UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0]
                              message:localize(@"resman.shaders.empty", nil)
                         actionTitle:localize(@"resman.common.go_download", nil)
                       actionHandler:^{

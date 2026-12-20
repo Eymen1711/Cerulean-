@@ -2729,7 +2729,7 @@ if ([section isEqualToString:@"general"]) {
     if ([sectionKey isEqualToString:@"general"]) {
         return [UIColor systemBlueColor];
     } else if ([sectionKey isEqualToString:@"video"]) {
-        return [UIColor systemPurpleColor];
+        return [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
     } else if ([sectionKey isEqualToString:@"mobileglues"]) {
         return [UIColor systemIndigoColor];
     } else if ([sectionKey isEqualToString:@"control"]) {

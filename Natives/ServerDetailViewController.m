@@ -160,7 +160,7 @@
     self.downloadPackButton.translatesAutoresizingMaskIntoConstraints = NO;
     [self.downloadPackButton setTitle:localize(@"i18n_str_961", nil) forState:UIControlStateNormal];
     // Task137：恢复 Task89 之前的原生次按钮（系统紫底白字）
-    self.downloadPackButton.backgroundColor = [UIColor systemPurpleColor];
+    self.downloadPackButton.backgroundColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
     self.downloadPackButton.layer.cornerRadius = 10;
     [self.downloadPackButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     self.downloadPackButton.titleLabel.font = [UIFont boldSystemFontOfSize:16];

@@ -163,7 +163,7 @@ static NSArray<NSDictionary *> *SortOptionItems(void) {
                                     categories:self.shaderItem.categories
                                    lastUpdated:self.shaderItem.lastUpdated
                            placeholderSymbolName:@"paintbrush.fill"
-                               placeholderColor:[UIColor systemPurpleColor]];
+                               placeholderColor:[UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0]];
 
     [self updateTableHeaderHeight];
     self.tableView.tableHeaderView = self.detailHeaderView;

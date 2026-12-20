@@ -238,16 +238,16 @@
         typeText = localize(@"i18n_str_2059", nil);
     } else if ([type isEqualToString:@"old_alpha"]) {
         iconName = @"clock.fill";
-        typeColor = [UIColor systemPurpleColor];
+        typeColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
         typeText = @"Alpha";
     } else if ([type isEqualToString:@"old_beta"]) {
         iconName = @"clock.fill";
-        typeColor = [UIColor systemPurpleColor];
+        typeColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
         typeText = @"Beta";
     } else {
         // 兜底：远古版（合并 old_alpha + old_beta 时使用）
         iconName = @"clock.fill";
-        typeColor = [UIColor systemPurpleColor];
+        typeColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
         typeText = localize(@"i18n_str_154", nil);
     }
 

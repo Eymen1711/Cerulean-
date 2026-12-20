@@ -242,9 +242,12 @@ BOOL convertLayoutIfNecessary(NSMutableDictionary* dict) {
 
 void generateAndSaveDefaultControl() {
     NSString *defaultPath = [NSString stringWithFormat:@"%s/controlmap/default.json", getenv("POJAV_HOME")];
-    if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath]) {
+    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".joystick-controls-v1"];
+    if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath] &&
+        [NSFileManager.defaultManager fileExistsAtPath:markerPath]) {
         return;
     }
+    [NSFileManager.defaultManager createFileAtPath:markerPath contents:[NSData data] attributes:nil];
 
     // Generate a v2.7 control
     NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
@@ -319,40 +322,16 @@ void generateAndSaveDefaultControl() {
         @"${margin} * 2 + ${height}",
         BTN_RECT
     )];
-    [dict[@"mControlDataList"] addObject:createButton(@"▲",
-        (int[]){GLFW_KEY_W,0,0,0},
-        @"${margin} * 2 + ${width}",
-        @"${bottom} - ${margin} * 3 - ${height} * 2",
-        BTN_SQUARE
-    )];
-    [dict[@"mControlDataList"] addObject:createButton(@"◀",
-        (int[]){GLFW_KEY_A,0,0,0},
-        @"${margin}",
-        @"${bottom} - ${margin} * 2 - ${height}",
-        BTN_SQUARE
-    )];
-    [dict[@"mControlDataList"] addObject:createButton(@"▼",
-        (int[]){GLFW_KEY_S,0,0,0},
-        @"${margin} * 2 + ${width}",
-        @"${bottom} - ${margin}",
-        BTN_SQUARE
-    )];
-    [dict[@"mControlDataList"] addObject:createButton(@"▶",
-        (int[]){GLFW_KEY_D,0,0,0},
-        @"${margin} * 3 + ${width} * 2",
-        @"${bottom} - ${margin} * 2 - ${height}",
-        BTN_SQUARE
-    )];
     [dict[@"mControlDataList"] addObject:createButton(@"Inv",
         (int[]){GLFW_KEY_E,0,0,0},
-        @"${margin} * 3 + ${width} * 2",
-        @"${bottom} - ${margin}",
+        @"0.02326631 * ${screen_width} + (px(204.8) / 100.0 * ${preferred_scale}) + ${margin}",
+        @"${bottom} - ${margin} * 2 - ${height}",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"◇",
         (int[]){GLFW_KEY_LEFT_SHIFT,0,0,0},
-        @"${margin} * 2 + ${width}",
-        @"${screen_height} - ${margin} * 2 - ${height} * 2",
+        @"0.02326631 * ${screen_width} + (px(204.8) / 100.0 * ${preferred_scale}) + ${margin}",
+        @"${bottom} - ${margin}",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"⬛",
@@ -367,7 +346,22 @@ void generateAndSaveDefaultControl() {
         @"${bottom} - ${margin}",
         BTN_RECT
     )];
-    NSOutputStream *os = [[NSOutputStream alloc] initToFileAtPath:defaultPath append:NO];
+        // PojavLauncher-style movement joystick (replaces WASD buttons)
+    NSMutableDictionary *joystick = createButton(@"button",
+        (int[]){0,0,0,0},
+        @"0.02326631 * ${screen_width}",
+        @"0.9753418 * ${screen_height} - ${height}",
+        204.8, 204.8);
+    joystick[@"cornerRadius"] = @(100);
+    joystick[@"strokeColor"] = @(1291845632);
+    joystick[@"strokeWidth"] = @(0);
+    joystick[@"absolute"] = @NO;
+    joystick[@"forwardLock"] = @NO;
+    joystick[@"displayInMenu"] = @NO;
+    joystick[@"cornerRadius"] = @(0);
+    [dict[@"mJoystickDataList"] addObject:joystick];
+
+NSOutputStream *os = [[NSOutputStream alloc] initToFileAtPath:defaultPath append:NO];
     [os open];
     [NSJSONSerialization writeJSONObject:dict toStream:os options:NSJSONWritingPrettyPrinted error:nil];
     [os close];

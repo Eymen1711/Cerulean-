@@ -177,7 +177,7 @@
     if (self.mode == ThirdPartyLoginModeLittleSkin) {
         self.headerIcon.image = [UIImage systemImageNamed:@"person.fill.viewfinder"]
                               ?: [UIImage systemImageNamed:@"person.crop.circle.fill"];
-        self.headerIcon.tintColor = [UIColor systemPurpleColor];
+        self.headerIcon.tintColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
         self.headerTitle.text = @"LittleSkin";
         self.headerSubtitle.text = localize(@"i18n_str_1036", nil);
     } else {
@@ -456,7 +456,7 @@
     [self.loginButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     self.loginButton.titleLabel.font = [UIFont boldSystemFontOfSize:17];
     UIColor *accent = (self.mode == ThirdPartyLoginModeLittleSkin)
-                        ? [UIColor systemPurpleColor]
+                        ? [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0]
                         : [UIColor systemOrangeColor];
     self.loginButton.backgroundColor = accent;
     self.loginButton.layer.cornerRadius = 14;

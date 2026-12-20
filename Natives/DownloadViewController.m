@@ -246,7 +246,7 @@ typedef NS_ENUM(NSInteger, ModernAssetType) {
 - (UIColor *)placeholderColorForType:(ModernAssetType)type {
     switch (type) {
         case ModernAssetTypeMod:          return [UIColor systemOrangeColor];
-        case ModernAssetTypeShader:       return [UIColor systemPurpleColor];
+        case ModernAssetTypeShader:       return [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
         case ModernAssetTypeResourcepack: return [UIColor systemBlueColor];
         case ModernAssetTypeDatapack:     return [UIColor systemTealColor];
         case ModernAssetTypeWorld:        return [UIColor systemGreenColor];
@@ -358,7 +358,7 @@ typedef NS_ENUM(NSInteger, ModernAssetType) {
         return [ModLoaderIconHelper brandColorForLoader:category];
     }
     // 常见模组类别配色
-    if ([lower containsString:@"magic"])     return [UIColor systemPurpleColor];
+    if ([lower containsString:@"magic"])     return [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
     if ([lower containsString:@"tech"])      return [UIColor systemOrangeColor];
     if ([lower containsString:@"adventure"]) return [UIColor systemTealColor];
     if ([lower containsString:@"decoration"]) return [UIColor systemPinkColor];
@@ -888,7 +888,7 @@ static inline NSString *ame267_lockedDownloadTarget(NSString *ame267_target) {
     [self.importModpackButton setTitle:localize(@"i18n_str_156", nil) forState:UIControlStateNormal];
     // Task137：恢复 Task89 之前的原生主按钮（系统紫底白字）
     self.importModpackButton.tintColor = [UIColor whiteColor];
-    self.importModpackButton.backgroundColor = [UIColor systemPurpleColor];
+    self.importModpackButton.backgroundColor = [UIColor colorWithRed:0.18 green:0.44 blue:0.93 alpha:1.0];
     self.importModpackButton.layer.cornerRadius = 10;
     self.importModpackButton.layer.masksToBounds = YES;
     [self.importModpackButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
