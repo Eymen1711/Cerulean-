@@ -197,6 +197,17 @@ static void *ProgressObserverContext = &ProgressObserverContext;
         [remoteVersionList addObjectsFromArray:responseObject[@"versions"]];
         NSDebugLog(@"[VersionList] Got %d versions", remoteVersionList.count);
         setPrefObject(@"internal.latest_version", responseObject[@"latest"]);
+        // Minecraft 26.x (SDL3) isn't supported by the engine yet: make "latest release"
+        // point to the newest release older than that so the default profile launches.
+        NSString *latestRelease = responseObject[@"latest"][@"release"];
+        if (latestRelease.intValue >= 26) {
+            for (NSDictionary *v in responseObject[@"versions"]) {
+                if ([v[@"type"] isEqualToString:@"release"] && [v[@"id"] intValue] < 26) {
+                    setPrefObject(@"internal.latest_version.release", v[@"id"]);
+                    break;
+                }
+            }
+        }
         [(id)(self.buttonInstall ?: self.buttonInstallItem) setEnabled:YES];
     } failure:^(NSURLSessionTask *operation, NSError *error) {
         NSDebugLog(@"[VersionList] Warning: Unable to fetch version list: %@", error.localizedDescription);

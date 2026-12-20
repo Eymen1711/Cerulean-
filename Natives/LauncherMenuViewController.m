@@ -204,26 +204,56 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"cell"];
     }
 
-    cell.textLabel.text = [self.options[indexPath.row] title];
-    
-    UIImage *origImage = [UIImage systemImageNamed:[self.options[indexPath.row]
-        performSelector:@selector(imageName)]];
-    if (origImage) {
-        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(40, 40)];
-        UIImage *image = [renderer imageWithActions:^(UIGraphicsImageRendererContext*_Nonnull myContext) {
-            CGFloat scaleFactor = 40/origImage.size.height;
-            [origImage drawInRect:CGRectMake(20 - origImage.size.width*scaleFactor/2, 0, origImage.size.width*scaleFactor, 40)];
+    id option = self.options[indexPath.row];
+    cell.textLabel.text = [option title];
+    cell.textLabel.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
+    cell.backgroundColor = UIColor.clearColor;
+
+    // Pill-shaped selection, inset from the edges
+    UIView *selBg = [[UIView alloc] init];
+    UIView *pill = [[UIView alloc] init];
+    pill.translatesAutoresizingMaskIntoConstraints = NO;
+    pill.backgroundColor = [UIColor colorWithRed:47/255.0 green:111/255.0 blue:237/255.0 alpha:0.22];
+    pill.layer.cornerRadius = 14;
+    pill.layer.cornerCurve = kCACornerCurveContinuous;
+    [selBg addSubview:pill];
+    [NSLayoutConstraint activateConstraints:@[
+        [pill.leadingAnchor constraintEqualToAnchor:selBg.leadingAnchor constant:10],
+        [pill.trailingAnchor constraintEqualToAnchor:selBg.trailingAnchor constant:-10],
+        [pill.topAnchor constraintEqualToAnchor:selBg.topAnchor constant:3],
+        [pill.bottomAnchor constraintEqualToAnchor:selBg.bottomAnchor constant:-3],
+    ]];
+    cell.selectedBackgroundView = selBg;
+
+    // Icon on a rounded blue tile
+    NSString *imageName = [option performSelector:@selector(imageName)];
+    NSString *symbol = imageName;
+    switch (indexPath.row) {
+        case 0: symbol = @"cube.fill"; break;
+        case 1: symbol = @"books.vertical.fill"; break;
+        case 2: symbol = @"slider.horizontal.3"; break;
+        case 3: symbol = @"stethoscope"; break;
+        default:
+            if ([imageName isEqualToString:@"MenuCustomControls"]) symbol = @"gamecontroller.fill";
+            else if ([imageName isEqualToString:@"MenuInstallJar"]) symbol = @"shippingbox.fill";
+            break;
+    }
+    UIImage *glyph = [UIImage systemImageNamed:symbol withConfiguration:
+        [UIImageSymbolConfiguration configurationWithPointSize:16 weight:UIImageSymbolWeightSemibold]];
+    if (glyph) {
+        glyph = [glyph imageWithTintColor:UIColor.whiteColor renderingMode:UIImageRenderingModeAlwaysOriginal];
+        CGSize tile = CGSizeMake(34, 34);
+        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:tile];
+        UIImage *img = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
+            [[UIColor colorWithRed:47/255.0 green:111/255.0 blue:237/255.0 alpha:1] setFill];
+            [[UIBezierPath bezierPathWithRoundedRect:CGRectMake(0, 0, tile.width, tile.height) cornerRadius:9] fill];
+            [glyph drawInRect:CGRectMake((tile.width - glyph.size.width) / 2, (tile.height - glyph.size.height) / 2, glyph.size.width, glyph.size.height)];
         }];
-        cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        cell.imageView.image = img;
+    } else {
+        cell.imageView.image = [[UIImage imageNamed:imageName] _imageWithSize:CGSizeMake(34, 34)];
     }
-    
-    if (cell.imageView.image == nil) {
-        cell.imageView.layer.magnificationFilter = kCAFilterNearest;
-        cell.imageView.layer.minificationFilter = kCAFilterNearest;
-        cell.imageView.image = [UIImage imageNamed:[self.options[indexPath.row]
-            performSelector:@selector(imageName)]];
-        cell.imageView.image = [cell.imageView.image _imageWithSize:CGSizeMake(40, 40)];
-    }
+    cell.imageView.layer.cornerCurve = kCACornerCurveContinuous;
     return cell;
 }
 
@@ -233,6 +263,13 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    if (CRMotion.enabled) {
+        UIView *icon = [tableView cellForRowAtIndexPath:indexPath].imageView;
+        icon.transform = CGAffineTransformMakeScale(0.82, 0.82);
+        [UIView animateWithDuration:0.45 delay:0 usingSpringWithDamping:0.5 initialSpringVelocity:0.8 options:0 animations:^{
+            icon.transform = CGAffineTransformIdentity;
+        } completion:nil];
+    }
     LauncherMenuCustomItem *selected = self.options[indexPath.row];
     
     if (selected.action != nil) {
