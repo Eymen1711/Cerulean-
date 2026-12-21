@@ -327,7 +327,7 @@ static UIColor *colorFromHex(NSString *hex) {
     ame318_ai.iconName = @"sparkles";
     ame318_ai.shortcutAction = kShortcutActionAI;
     ame318_ai.accentColorHex = @"#A855F7";
-    [tiles addObject:ame318_ai];
+    (void)ame318_ai; // Cerulean: AI tile removed
 
     return tiles;
 }
@@ -466,10 +466,11 @@ static UIColor *colorFromHex(NSString *hex) {
         if (c.tileType == HomeTileTypeShortcut &&
             [c.shortcutAction isEqualToString:kShortcutActionAI]) {
             ame318_hasAI = YES;
+            c.visible = NO; // Cerulean: AI tile removed
             break;
         }
     }
-    if (!ame318_hasAI) {
+    if (NO && !ame318_hasAI) {
         NSMutableArray<HomeTileConfig *> *ame318_injected = [result mutableCopy];
         HomeTileConfig *ame318_aiTile = [[HomeTileConfig alloc] init];
         ame318_aiTile.tileId = @"shortcut_ai";
