@@ -145,7 +145,7 @@ static UIColor *colorFromHex(NSString *hex) {
     if (_accentColorHex) return colorFromHex(_accentColorHex);
     // 默认颜色基于磁贴类型
     switch (_tileType) {
-        case HomeTileTypeProfile:        return colorFromHex(@"#8B5CF6");
+        case HomeTileTypeProfile:        return colorFromHex(@"#3B82F6");
         case HomeTileTypeAnnouncement:   return colorFromHex(@"#3B82F6");
         case HomeTileTypeVersionRelease: return colorFromHex(@"#10B981");
         case HomeTileTypeVersionSnapshot:return colorFromHex(@"#F59E0B");
@@ -165,7 +165,7 @@ static UIColor *colorFromHex(NSString *hex) {
     profile.tileSize = HomeTileSizeFull;
     profile.visible = YES;
     profile.iconName = @"person.crop.circle.fill";
-    profile.accentColorHex = @"#8B5CF6";
+    profile.accentColorHex = @"#3B82F6";
     [tiles addObject:profile];
     
     // 1. 公告 (全宽) — 位于版本信息之前
@@ -241,7 +241,7 @@ static UIColor *colorFromHex(NSString *hex) {
     modpack.customTitle = localize(@"i18n_str_277", nil);
     modpack.iconName = @"shippingbox.fill";
     modpack.shortcutAction = kShortcutActionModpack;
-    modpack.accentColorHex = @"#8B5CF6";
+    modpack.accentColorHex = @"#3B82F6";
     [tiles addObject:modpack];
     
     // 8. 快捷入口: 壁纸设置 (半宽)
@@ -326,7 +326,7 @@ static UIColor *colorFromHex(NSString *hex) {
     ame318_ai.customTitle = localize(@"home.tile.ai", nil);
     ame318_ai.iconName = @"sparkles";
     ame318_ai.shortcutAction = kShortcutActionAI;
-    ame318_ai.accentColorHex = @"#A855F7";
+    ame318_ai.accentColorHex = @"#0EA5E9";
     (void)ame318_ai; // Cerulean: AI tile removed
 
     return tiles;
@@ -480,7 +480,7 @@ static UIColor *colorFromHex(NSString *hex) {
         ame318_aiTile.customTitle = localize(@"home.tile.ai", nil);
         ame318_aiTile.iconName = @"sparkles";
         ame318_aiTile.shortcutAction = kShortcutActionAI;
-        ame318_aiTile.accentColorHex = @"#A855F7";
+        ame318_aiTile.accentColorHex = @"#0EA5E9";
         [ame318_injected addObject:ame318_aiTile];
         result = ame318_injected;
         [self saveConfigs:result];

@@ -11,7 +11,7 @@ static NSDictionary *availableShortcuts(void) {
     return @{
         kShortcutActionMods:       @{@"title": localize(@"i18n_str_275", nil),    @"icon": @"puzzlepiece.extension.fill", @"color": @"#14B8A6"},
         kShortcutActionShaders:    @{@"title": localize(@"i18n_str_2016", nil),    @"icon": @"sun.max.fill",              @"color": @"#F97316"},
-        kShortcutActionModpack:    @{@"title": localize(@"i18n_str_277", nil),  @"icon": @"shippingbox.fill",           @"color": @"#8B5CF6"},
+        kShortcutActionModpack:    @{@"title": localize(@"i18n_str_277", nil),  @"icon": @"shippingbox.fill",           @"color": @"#3B82F6"},
         kShortcutActionBackground: @{@"title": localize(@"i18n_str_278", nil),    @"icon": @"photo.fill.on.rectangle.fill",@"color": @"#EC4899"},
         kShortcutActionVersions:   @{@"title": localize(@"i18n_str_279", nil),    @"icon": @"square.stack.3d.up.fill",    @"color": @"#6366F1"},
         // Task235：联机快捷磁贴进自定义主页的可选清单（与默认磁贴同配色）。
@@ -21,7 +21,7 @@ static NSDictionary *availableShortcuts(void) {
         // ★ Task259（清单 6）：下载中心磁贴进可选清单（默认开启 + 老布局注入）。
         kShortcutActionDownloadCenter: @{@"title": localize(@"home.tile.download_center", localize(@"cn_937902e194", nil)), @"icon": @"arrow.down.circle.fill", @"color": @"#3B82F6"},
         // ★ Task318（用户："原来的ai功能怎么不见了"）：AI 助手磁贴进可选清单。
-        kShortcutActionAI: @{@"title": localize(@"home.tile.ai", localize(@"cn_318e1bb043", nil)), @"icon": @"sparkles", @"color": @"#A855F7"},
+        kShortcutActionAI: @{@"title": localize(@"home.tile.ai", localize(@"cn_318e1bb043", nil)), @"icon": @"sparkles", @"color": @"#0EA5E9"},
     };
 }
 
@@ -97,7 +97,7 @@ static UIColor *hexColor(NSString *hex) {
         self.visibilitySwitch = [[UISwitch alloc] init];
         self.visibilitySwitch.translatesAutoresizingMaskIntoConstraints = NO;
         self.visibilitySwitch.transform = CGAffineTransformMakeScale(0.7, 0.7);
-        self.visibilitySwitch.onTintColor = hexColor(@"#8B5CF6");
+        self.visibilitySwitch.onTintColor = hexColor(@"#3B82F6");
         [self.contentView addSubview:self.visibilitySwitch];
         
         [NSLayoutConstraint activateConstraints:@[
@@ -479,7 +479,7 @@ static UIColor *hexColor(NSString *hex) {
     NSMutableArray<NSDictionary *> *ame240_items = [NSMutableArray array];
     
     NSDictionary *colors = @{
-        localize(@"i18n_str_2022", nil):   @"#8B5CF6",
+        localize(@"i18n_str_2022", nil):   @"#3B82F6",
         localize(@"i18n_str_2062", nil):   @"#3B82F6",
         localize(@"i18n_str_2063", nil):   @"#14B8A6",
         localize(@"i18n_str_2065", nil):   @"#10B981",
