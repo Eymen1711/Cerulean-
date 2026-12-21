@@ -55,15 +55,14 @@
     self.menuItems = @[
         @{@"icon": @"house.fill", @"title": @" ", @"index": @0},
         @{@"icon": @"arrow.down.circle.fill", @"title": @" ", @"index": @1},
-        @{@"icon": @"sparkles", @"title": @" ", @"index": @2},
-        @{@"icon": @"puzzlepiece.fill", @"title": @" ", @"index": @3},
+        @{@"icon": @"puzzlepiece.fill", @"title": @" ", @"index": @2},
         // 暂时移除两个联机图标，恢复时取消下方两行注释并将设置项 index 顺延
         // @{@"icon": @"antenna.radiowaves.left.and.right", @"title": @" ", @"index": @4},
         // @{@"icon": @"network", @"title": @" ", @"index": @5},
-        @{@"icon": @"gearshape.fill", @"title": @" ", @"index": @4},
-        @{@"icon": @"questionmark.circle.fill", @"title": @" ", @"index": @5},
-        @{@"icon": @"books.vertical.fill", @"title": @" ", @"index": @6},
-        @{@"icon": @"stethoscope", @"title": @" ", @"index": @7}
+        @{@"icon": @"gearshape.fill", @"title": @" ", @"index": @3},
+        @{@"icon": @"questionmark.circle.fill", @"title": @" ", @"index": @4},
+        @{@"icon": @"books.vertical.fill", @"title": @" ", @"index": @5},
+        @{@"icon": @"stethoscope", @"title": @" ", @"index": @6}
     ];
     
     self.selectedIndex = 0;
@@ -147,7 +146,7 @@
 
     // Cerulean: show the tab name next to its icon (iPad)
     if (![[UIDevice currentDevice].model.lowercaseString containsString:@"iphone"]) {
-        NSArray<NSString *> *titleKeys = @[@"cerulean.tab.home", @"cerulean.tab.download", @"cerulean.tab.ai", @"cerulean.tab.versions", @"cerulean.tab.settings", @"cerulean.tab.help", @"launcher.menu.library", @"launcher.menu.diagnostics"];
+        NSArray<NSString *> *titleKeys = @[@"cerulean.tab.home", @"cerulean.tab.download", @"cerulean.tab.versions", @"cerulean.tab.settings", @"cerulean.tab.help", @"launcher.menu.library", @"launcher.menu.diagnostics"];
         NSInteger ti = [item[@"index"] integerValue];
         if (ti >= 0 && ti < (NSInteger)titleKeys.count) {
             [btn setTitle:localize(titleKeys[ti], nil) forState:UIControlStateNormal];
@@ -428,27 +427,23 @@
             [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowDownloadPage" object:nil];
             break;
 
-        case 2: // AI 助手
-            [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowAIPage" object:nil];
-            break;
-
-        case 3: // 版本管理（合并了原"当前版本设置"功能）
+        case 2: // 版本管理（合并了原"当前版本设置"功能）
             [self showVersionManager];
             break;
 
-        case 4: // 设置（联机入口暂时移除，恢复时顺延 index）
+        case 3: // 设置（联机入口暂时移除，恢复时顺延 index）
             [self showSettings];
             break;
 
-        case 5: // 使用问题（Task 82：FAQ 页）
+        case 4: // 使用问题（Task 82：FAQ 页）
             [self showHelpPage];
             break;
 
-        case 6: // Kütüphane (Library): shaderpack / texture pack / mod import
+        case 5: // Kütüphane (Library): shaderpack / texture pack / mod import
             [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowLibraryPage" object:nil];
             break;
 
-        case 7: // Durum (Diagnostics)
+        case 6: // Durum (Diagnostics)
             [[NSNotificationCenter defaultCenter] postNotificationName:@"ShowDiagnosticsPage" object:nil];
             break;
     }
