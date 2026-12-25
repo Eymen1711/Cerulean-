@@ -1,4 +1,5 @@
 #import "LauncherMenuViewController.h"
+#import "CRMotion.h"
 #import "LauncherPreferencesViewController.h"
 #import "LauncherPreferences.h"
 #import "VersionManagerViewController.h"
@@ -118,13 +119,115 @@
         }
     }
 
+    if (!showLabels) {
+        // iPhone: eski, ikon-only dikey dağılım
+        [NSLayoutConstraint activateConstraints:@[
+            [self.menuStackView.leadingAnchor constraintEqualToAnchor:self.sidebarView.leadingAnchor],
+            [self.menuStackView.trailingAnchor constraintEqualToAnchor:self.sidebarView.trailingAnchor],
+            [self.menuStackView.topAnchor constraintEqualToAnchor:self.sidebarView.topAnchor constant:8],
+            [self.menuStackView.bottomAnchor constraintEqualToAnchor:self.sidebarView.bottomAnchor constant:-8],
+            [self.menuStackView.centerXAnchor constraintEqualToAnchor:self.sidebarView.centerXAnchor]
+        ]];
+        return;
+    }
+
+    // iPad: klasik Amethyst yan menüsü düzeni — üstte uygulama başlığı, sol hizalı satırlar
+    // (üstten başlar), bölümler arası ayırıcı, altta sürüm.
+    self.menuStackView.distribution = UIStackViewDistributionFill;
+    self.menuStackView.spacing = 4;
+    if (self.menuStackView.arrangedSubviews.count > 3) {
+        [self.menuStackView setCustomSpacing:22 afterView:self.menuStackView.arrangedSubviews[2]];
+    }
+
+    UIView *header = [[UIView alloc] init];
+    header.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.sidebarView addSubview:header];
+
+    UIImageView *logo = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"WelcomeAppIcon"]];
+    logo.translatesAutoresizingMaskIntoConstraints = NO;
+    logo.contentMode = UIViewContentModeScaleAspectFill;
+    logo.layer.cornerRadius = 9;
+    logo.clipsToBounds = YES;
+    [header addSubview:logo];
+
+    UILabel *name = [[UILabel alloc] init];
+    name.translatesAutoresizingMaskIntoConstraints = NO;
+    name.text = @"Cerulean";
+    name.font = [UIFont systemFontOfSize:19 weight:UIFontWeightBold];
+    name.textColor = [self menuNormalColor];
+    name.adjustsFontSizeToFitWidth = YES;
+    name.minimumScaleFactor = 0.7;
+    [header addSubview:name];
+
+    UILabel *sub = [[UILabel alloc] init];
+    sub.translatesAutoresizingMaskIntoConstraints = NO;
+    sub.text = @"Java Edition";
+    sub.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
+    sub.textColor = [UIColor secondaryLabelColor];
+    [header addSubview:sub];
+
+    UIView *rule = [[UIView alloc] init];
+    rule.translatesAutoresizingMaskIntoConstraints = NO;
+    rule.backgroundColor = [UIColor.separatorColor colorWithAlphaComponent:0.6];
+    [header addSubview:rule];
+
+    UILabel *footer = [[UILabel alloc] init];
+    footer.translatesAutoresizingMaskIntoConstraints = NO;
+    NSString *ver = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.0";
+    footer.text = [NSString stringWithFormat:@"Cerulean %@", ver];
+    footer.font = [UIFont systemFontOfSize:11 weight:UIFontWeightMedium];
+    footer.textColor = [UIColor tertiaryLabelColor];
+    footer.textAlignment = NSTextAlignmentCenter;
+    [self.sidebarView addSubview:footer];
+
     [NSLayoutConstraint activateConstraints:@[
+        [header.leadingAnchor constraintEqualToAnchor:self.sidebarView.leadingAnchor constant:16],
+        [header.trailingAnchor constraintEqualToAnchor:self.sidebarView.trailingAnchor constant:-12],
+        [header.topAnchor constraintEqualToAnchor:self.sidebarView.topAnchor constant:14],
+        [header.heightAnchor constraintEqualToConstant:62],
+
+        [logo.leadingAnchor constraintEqualToAnchor:header.leadingAnchor],
+        [logo.topAnchor constraintEqualToAnchor:header.topAnchor constant:2],
+        [logo.widthAnchor constraintEqualToConstant:40],
+        [logo.heightAnchor constraintEqualToConstant:40],
+
+        [name.leadingAnchor constraintEqualToAnchor:logo.trailingAnchor constant:10],
+        [name.trailingAnchor constraintEqualToAnchor:header.trailingAnchor],
+        [name.topAnchor constraintEqualToAnchor:logo.topAnchor constant:1],
+
+        [sub.leadingAnchor constraintEqualToAnchor:name.leadingAnchor],
+        [sub.topAnchor constraintEqualToAnchor:name.bottomAnchor constant:1],
+
+        [rule.leadingAnchor constraintEqualToAnchor:header.leadingAnchor],
+        [rule.trailingAnchor constraintEqualToAnchor:header.trailingAnchor],
+        [rule.bottomAnchor constraintEqualToAnchor:header.bottomAnchor],
+        [rule.heightAnchor constraintEqualToConstant:1.0 / UIScreen.mainScreen.scale],
+
         [self.menuStackView.leadingAnchor constraintEqualToAnchor:self.sidebarView.leadingAnchor],
         [self.menuStackView.trailingAnchor constraintEqualToAnchor:self.sidebarView.trailingAnchor],
-        [self.menuStackView.topAnchor constraintEqualToAnchor:self.sidebarView.topAnchor constant:8],
-        [self.menuStackView.bottomAnchor constraintEqualToAnchor:self.sidebarView.bottomAnchor constant:-8],
-        [self.menuStackView.centerXAnchor constraintEqualToAnchor:self.sidebarView.centerXAnchor]
+        [self.menuStackView.topAnchor constraintEqualToAnchor:header.bottomAnchor constant:12],
+        [self.menuStackView.bottomAnchor constraintLessThanOrEqualToAnchor:footer.topAnchor constant:-8],
+        [self.menuStackView.centerXAnchor constraintEqualToAnchor:self.sidebarView.centerXAnchor],
+
+        [footer.leadingAnchor constraintEqualToAnchor:self.sidebarView.leadingAnchor],
+        [footer.trailingAnchor constraintEqualToAnchor:self.sidebarView.trailingAnchor],
+        [footer.bottomAnchor constraintEqualToAnchor:self.sidebarView.bottomAnchor constant:-12]
     ]];
+
+    // Açılışta satırlar sırayla kayarak/solarak gelir (Reduce Motion açıksa atlanır).
+    if ([CRMotion enabled]) {
+        NSArray<UIView *> *rows = self.menuStackView.arrangedSubviews;
+        for (NSUInteger i = 0; i < rows.count; i++) {
+            UIView *row = rows[i];
+            row.alpha = 0;
+            row.transform = CGAffineTransformMakeTranslation(-14, 0);
+            [UIView animateWithDuration:0.45 delay:0.05 + 0.05 * i
+                 usingSpringWithDamping:0.85 initialSpringVelocity:0.2
+                                options:UIViewAnimationOptionAllowUserInteraction
+                             animations:^{ row.alpha = 1; row.transform = CGAffineTransformIdentity; }
+                             completion:nil];
+        }
+    }
 }
 
 - (UIButton *)createMenuButtonWithItem:(NSDictionary *)item index:(NSInteger)index {
