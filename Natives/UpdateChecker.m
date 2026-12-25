@@ -16,8 +16,8 @@
 // 此前两处 URL（API + 打开页面）都指向上游：用户点"检查更新"会把上游的
 // release 当成自己的更新（版本号/下载链接全部错位）。repoOwner/repoName
 // 是这两个 URL 的唯一来源，改这里即全链路生效。
-+ (NSString *)repoOwner { return @"Gsjsjzhznsz"; }
-+ (NSString *)repoName { return @"Prisma-Minecraft-iOS-Launcher"; }
++ (NSString *)repoOwner { return @"Eymen1711"; }
++ (NSString *)repoName { return @"Cerulean-"; }
 
 + (NSString *)latestReleaseURL {
     /* /releases/latest 接口自动返回最新的非 pre-release（正式版） */
@@ -50,7 +50,7 @@
                                                         timeoutInterval:15.0];
     [request setHTTPMethod:@"GET"];
     /* GitHub API 要求 User-Agent 头，否则可能被拒绝 */
-    [request setValue:@"Prisma-iOS-UpdateChecker" forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"Cerulean-iOS-UpdateChecker" forHTTPHeaderField:@"User-Agent"];
     [request setValue:@"application/vnd.github+json" forHTTPHeaderField:@"Accept"];
 
     NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:request

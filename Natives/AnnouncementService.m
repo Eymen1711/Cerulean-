@@ -35,9 +35,9 @@ static NSString * const kLegacyAnnouncementURL =
 /// 丢失 jsDelivr 回退）；GitHub 对改名仓库的 raw/CDN 请求虽会重定向，但
 /// 归一到新级联不依赖重定向，更稳。
 static NSString * const kPreRenameAnnouncementURL =
-    @"https://raw.githubusercontent.com/Gsjsjzhznsz/Air-Minecraft-iOS-Launcher/main/announcements.json";
+    @"https://raw.githubusercontent.com/Eymen1711/Cerulean-/main/announcements.json";
 static NSString * const kPreRenameAnnouncementMirrorURL =
-    @"https://cdn.jsdelivr.net/gh/Gsjsjzhznsz/Air-Minecraft-iOS-Launcher@main/announcements.json";
+    @"https://cdn.jsdelivr.net/gh/Eymen1711/Cerulean-@main/announcements.json";
 
 @implementation AnnouncementService
 

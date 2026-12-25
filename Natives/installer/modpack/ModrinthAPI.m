@@ -162,7 +162,7 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.timeoutInterval = 30.0;
     [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-    [request setValue:@"Amethyst-iOS/1.0" forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"Cerulean/1.0 (github.com/Eymen1711/Cerulean-)" forHTTPHeaderField:@"User-Agent"];
 
     NSURLSession *session = [NSURLSession sharedSession];
     NSURLSessionDataTask *task = [session dataTaskWithRequest:request
@@ -371,6 +371,16 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
             modData[@"lastUpdated"] = item[@"date_modified"] ?: @"";
             [results addObject:modData];
         }
+        // Cerulean: yeni oyun sürümleri (ör. 26.x) için shader / kaynak paketi / datapack
+        // neredeyse hiç etiketlenmediğinden sürüm filtresi sonucu boşaltıyordu.
+        // İlk sayfa boş dönerse sürüm filtresi olmadan bir kez daha ara.
+        if (results.count == 0 && offset == 0 && mcVersion.length > 0 && ame179_loaderLessType) {
+            NSMutableDictionary *relaxed = [filters mutableCopy];
+            [relaxed removeObjectForKey:@"mcVersion"];
+            [relaxed removeObjectForKey:@"version"];
+            [self searchModWithFilters:relaxed completion:completion];
+            return;
+        }
         if (completion) completion(results, nil);
     }];
 }
@@ -414,7 +424,7 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
         NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
         request.timeoutInterval = 30.0;
         [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-        [request setValue:@"Amethyst-iOS/1.0" forHTTPHeaderField:@"User-Agent"];
+        [request setValue:@"Cerulean/1.0 (github.com/Eymen1711/Cerulean-)" forHTTPHeaderField:@"User-Agent"];
         NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
             if (error || !data || data.length == 0) {
                 if (attempt == 0) {
@@ -477,7 +487,7 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.timeoutInterval = 30.0;
     [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-    [request setValue:@"Amethyst-iOS/1.0" forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"Cerulean/1.0 (github.com/Eymen1711/Cerulean-)" forHTTPHeaderField:@"User-Agent"];
 
     NSURLSession *session = [NSURLSession sharedSession];
     NSURLSessionDataTask *task = [session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
@@ -541,7 +551,7 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.timeoutInterval = 30.0;
     [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-    [request setValue:@"Amethyst-iOS/1.0" forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"Cerulean/1.0 (github.com/Eymen1711/Cerulean-)" forHTTPHeaderField:@"User-Agent"];
 
     NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
         if (error) { if (completion) completion(nil, error); return; }
@@ -619,7 +629,7 @@ static NSString *MRAMirrorResolvedURL(NSString *urlString) {
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.timeoutInterval = 30.0;
     [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
-    [request setValue:@"Amethyst-iOS/1.0" forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"Cerulean/1.0 (github.com/Eymen1711/Cerulean-)" forHTTPHeaderField:@"User-Agent"];
 
     NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
         if (error) { if (completion) completion(nil, error); return; }

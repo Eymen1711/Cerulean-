@@ -917,7 +917,23 @@ static NSString *CFA169NormalizeGameVersion(NSString *v) {
     request.timeoutInterval = 30.0;
     NSLog(@"[CurseForgeAPI] searchModWithFilters starting request: %@", urlString);
 
-    [self ame169_issueSearchRequest:request attempt:0 projectType:projectType completion:completion];
+    // Cerulean: yeni oyun sürümlerinde (26.x) shader/kaynak paketi/datapack/dünya etiketi
+    // neredeyse yok; ilk sayfa boş dönerse sürüm filtresi olmadan bir kez daha ara.
+    BOOL cerulean_relaxable = (mcVersion.length > 0 && offset == 0 &&
+        ([projectType isEqualToString:@"shader"] || [projectType isEqualToString:@"resourcepack"] ||
+         [projectType isEqualToString:@"datapack"] || [projectType isEqualToString:@"world"]));
+    __weak typeof(self) cerulean_weakSelf = self;
+    void (^cerulean_completion)(NSArray *, NSError *) = ^(NSArray *results, NSError *err) {
+        if (cerulean_relaxable && !err && results.count == 0 && cerulean_weakSelf) {
+            NSMutableDictionary *relaxed = [filters mutableCopy];
+            [relaxed removeObjectForKey:@"mcVersion"];
+            [relaxed removeObjectForKey:@"version"];
+            [cerulean_weakSelf searchModWithFilters:relaxed completion:completion];
+            return;
+        }
+        if (completion) completion(results, err);
+    };
+    [self ame169_issueSearchRequest:request attempt:0 projectType:projectType completion:cerulean_completion];
 }
 
 /// Task169：异步搜索请求的实际执行（带网关错误检测 + 一次自动重试）。
