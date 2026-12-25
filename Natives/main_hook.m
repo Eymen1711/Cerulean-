@@ -943,6 +943,13 @@ void* hooked_dlopen(const char* path, int mode) {
     // Task 132/133 同样需要拿到真实句柄做后处理，与 zink 重绑同款非尾返路径
     BOOL needsPostLoadFixup = needsZinkRebind || needsJnaDlsymRebind || needsT133Scan || needsGl4esRecord;
 
+    // Cerulean teşhis: JNA/.tmp native kütüphane yüklemesinde donma/ölme olursa
+    // log'un son satırı hangi aşamada kaldığını göstersin.
+    BOOL cerulean_traceLoad = path != NULL && (strstr(path, "jna") != NULL || strstr(path, ".tmp") != NULL);
+    if (cerulean_traceLoad) {
+        NSLog(@"[Cerulean] dlopen begin: %s (bypass=%d ppl=%d)", path, shouldUseDyldBypass, shouldUseDyldBypass26PPL);
+        fflush(stdout); fflush(stderr);
+    }
     void *handle;
     if (shouldUseDyldBypass26PPL) {
         if (needsPostLoadFixup) {
@@ -968,6 +975,10 @@ void* hooked_dlopen(const char* path, int mode) {
         }
     }
 
+    if (cerulean_traceLoad) {
+        NSLog(@"[Cerulean] dlopen end: %s handle=%p err=%s", path, handle, handle ? "-" : (dlerror() ?: "?"));
+        fflush(stdout); fflush(stderr);
+    }
     // Zink stride fix rebind（仅在 needsZinkRebind 时执行）
     if (handle && needsZinkRebind) {
         NSLog(@"[ZinkStrideFix] libOSMesa loaded via dlopen, re-rebinding Vulkan symbols");
