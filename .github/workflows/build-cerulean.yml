@@ -339,6 +339,7 @@ jobs:
       - name: Upload ipa
         uses: actions/upload-artifact@v4
         if: success()
+        continue-on-error: true
         with:
           name: Cerulean-ipa
           path: artifacts/dev.cerulean.launcher-*-ios.ipa
@@ -346,6 +347,7 @@ jobs:
       - name: Upload tipa (TrollStore)
         uses: actions/upload-artifact@v4
         if: success()
+        continue-on-error: true
         with:
           name: Cerulean-trollstore-tipa
           path: artifacts/dev.cerulean.launcher-*-ios-trollstore.tipa
