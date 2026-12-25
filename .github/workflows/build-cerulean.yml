@@ -342,12 +342,14 @@ jobs:
         with:
           name: Cerulean-ipa
           path: artifacts/dev.cerulean.launcher-*-ios.ipa
+          retention-days: 3
       - name: Upload tipa (TrollStore)
         uses: actions/upload-artifact@v4
         if: success()
         with:
           name: Cerulean-trollstore-tipa
           path: artifacts/dev.cerulean.launcher-*-ios-trollstore.tipa
+          retention-days: 3
           if-no-files-found: ignore
       - name: Release on tag
         if: success() && startsWith(github.ref, 'refs/tags/v')
