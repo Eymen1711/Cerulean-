@@ -494,7 +494,17 @@ static void ame172_applyProfileTouchController(void) {
     }
 }
 
+// Cerulean: tek bir "Oyna" dokunuşu birden fazla başlatma zincirini tetikleyebiliyordu
+// (log: aynı anda 3x SurfaceViewController + 3x JLI_Launch -> ikincisi "Could not create the
+// Java Virtual Machine" ile exit(1) yapıp uygulamayı kapatıyordu). Oyun dönene kadar tek başlatma.
+static BOOL cerulean_launchInFlight = NO;
+
 void UIKit_launchMinecraftSurfaceVC(UIWindow* window, NSDictionary* metadata) {
+    if (cerulean_launchInFlight || [window.rootViewController isKindOfClass:SurfaceViewController.class]) {
+        NSLog(@"[SurfaceSwap] Cerulean: duplicate launch request ignored (a game session is already starting)");
+        return;
+    }
+    cerulean_launchInFlight = YES;
     // Leave this pref, might be useful later for launching with Quick Actions/Shortcuts/URL Scheme
     //setPreference(@"internal_launch_on_boot", getPreference(@"restart_before_launch"));
     BaseAuthenticator *currentAuth = BaseAuthenticator.current;
@@ -531,6 +541,7 @@ void UIKit_launchMinecraftSurfaceVC(UIWindow* window, NSDictionary* metadata) {
 }
 
 void UIKit_returnToSplitView() {
+    cerulean_launchInFlight = NO;
     // Researching memory-safe ways to return from SurfaceViewController to the split view
     // so that the app doesn't close when quitting the game (similar behaviour to Android)
     dispatch_async(dispatch_get_main_queue(), ^{
