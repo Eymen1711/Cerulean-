@@ -889,6 +889,19 @@ void* hooked_dlopen(const char* path, int mode) {
         }
         return NULL;
     }
+    // Cerulean: iOS 18 öncesi cihazlarda (iPadOS 17.6.1 logu: "dlopen begin" var, "dlopen end"
+    // yok) JNA'nın jar'dan çıkarıp ad-hoc yeniden imzaladığı libjnidispatch yüklenirken süreç
+    // ölüyor ve oyun yükleme ekranında kalıyordu. Vanilla 26.x için JNA zorunlu değil
+    // (narrator vb.); yükleme engellenince JNA UnsatisfiedLinkError verir ve oyun devam eder.
+    if (path != NULL && strstr(path, "/jna/jna") != NULL && strstr(path, ".tmp") != NULL &&
+        NSProcessInfo.processInfo.operatingSystemVersion.majorVersion < 18) {
+        static int s_cerulean_jna_blocked = 0;
+        if (s_cerulean_jna_blocked < 3) {
+            ++s_cerulean_jna_blocked;
+            NSLog(@"[Cerulean] blocked dlopen of JNA native (%s) -- re-signed library load kills the process on iOS < 18; JNA falls back (UnsatisfiedLinkError), game continues", path);
+        }
+        return NULL;
+    }
     // 同步自上游：非 TXM 的 iOS 26+ 设备需要硬件断点重定向（hooked_dlopen_26_ppl）
     BOOL shouldUseDyldBypass26PPL = NO;
     if (DeviceHasJITFlags(JIT_FLAG_FORCE_MIRRORED)) {
