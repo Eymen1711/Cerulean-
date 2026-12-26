@@ -294,6 +294,25 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/Natives/resources/Frameworks"
           cp com/sun/jna/darwin-aarch64/libjnidispatch.jnilib "$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjnidispatch.dylib"
           file "$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjnidispatch.dylib"
+          # The macOS build links against macOS-style framework paths
+          # (.../Foundation.framework/Versions/C/Foundation) that do not exist on iOS
+          # (device log: "Library not loaded: .../Versions/C/Foundation"). iOS uses flat
+          # framework paths (.../Foundation.framework/Foundation), so rewrite every dependency.
+          L="$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjnidispatch.dylib"
+          echo "--- deps before ---"; otool -L "$L"
+          otool -L "$L" | tail -n +2 | awk '{print $1}' | while read -r dep; do
+            case "$dep" in
+              /System/Library/Frameworks/*.framework/Versions/*/*)
+                fw="${dep#/System/Library/Frameworks/}"; name="${fw%%.framework*}"
+                install_name_tool -change "$dep" "/System/Library/Frameworks/$name.framework/$name" "$L" ;;
+            esac
+          done
+          install_name_tool -id "@rpath/libjnidispatch.dylib" "$L" || true
+          echo "--- deps after ---"; otool -L "$L"
+          # Anything left that is not a system lib would also fail at runtime on the device.
+          if otool -L "$L" | tail -n +2 | awk '{print $1}' | grep -vE '^(/usr/lib/|/System/Library/|@rpath/libjnidispatch)' ; then
+            echo "::warning::libjnidispatch has non-system dependencies"
+          fi
       - name: Build for ${{ matrix.platform_name }}
         env:
           IPHONEOS_DEPLOYMENT_TARGET: 14.0
