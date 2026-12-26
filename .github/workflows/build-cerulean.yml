@@ -275,6 +275,25 @@ jobs:
       # Mithril（Task 139）：libmithril.dylib 已 vendored 自 Mithril-Wrapper
       # 主线构建（Natives/resources/Frameworks/，随 Natives/resources/* 一起
       # 打包）——"OpenGL 4.0 实验性"后端自此随包可用，不再显示"未构建"。
+      - name: Bundle libjnidispatch (JNA 5.13.0) into the app
+        # MC 26.x loads JNA at startup (NativeLibrariesBootstrap.loadJNA). Extracting the library
+        # from the jar at runtime and loading it from the data container kills the process on
+        # iPadOS 17 (log: "dlopen begin" without "dlopen end"). Shipping it inside the app bundle
+        # lets it be signed with the app and found through -Djna.boot.library.path.
+        run: |
+          set -e
+          mkdir -p /tmp/jna && cd /tmp/jna
+          ok=0
+          for u in \
+            https://libraries.minecraft.net/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar \
+            https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar; do
+            if curl -fsSL --retry 3 -o jna.jar "$u"; then ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not download jna-5.13.0.jar"; exit 1; }
+          unzip -o -q jna.jar 'com/sun/jna/darwin-aarch64/libjnidispatch.jnilib'
+          mkdir -p "$GITHUB_WORKSPACE/Natives/resources/Frameworks"
+          cp com/sun/jna/darwin-aarch64/libjnidispatch.jnilib "$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjnidispatch.dylib"
+          file "$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjnidispatch.dylib"
       - name: Build for ${{ matrix.platform_name }}
         env:
           IPHONEOS_DEPLOYMENT_TARGET: 14.0

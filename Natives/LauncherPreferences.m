@@ -128,6 +128,18 @@ void migrateDefaultControlPref(void) {
         NSLog(@"[Preferences] Task77 migrated default control layout: default.json -> custom.json");
     }
     setPrefObject(@"control.default_ctrl_migrated_custom", @YES);
+
+    // Cerulean: varsayılan dokunmatik düzen klasik Amethyst/Pojav düzeni (default.json:
+    // Keyboard, GUI, Mouse, Debug, Chat, Tab, ... + joystick). Özel ekran klavyesi çekmecesi
+    // olan custom.json artık varsayılan değil; yazı için cihazın klavyesi / bağlı donanım klavyesi.
+    if (![getPrefObject(@"control.default_ctrl_cerulean_amethyst_v2") boolValue]) {
+        NSString *cur = getPrefObject(@"control.default_ctrl");
+        if (cur.length == 0 || [cur isEqualToString:@"custom.json"] || [cur isEqualToString:@"default.json"]) {
+            setPrefObject(@"control.default_ctrl", @"default.json");
+            NSLog(@"[Preferences] Cerulean: default control layout -> default.json (Amethyst style)");
+        }
+        setPrefObject(@"control.default_ctrl_cerulean_amethyst_v2", @YES);
+    }
 }
 
 // Task 130：MobileGlues 性能默认值治愈迁移（见 LauncherPreferences.h 的根因注释）。

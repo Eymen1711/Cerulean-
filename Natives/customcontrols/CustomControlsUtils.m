@@ -242,12 +242,19 @@ BOOL convertLayoutIfNecessary(NSMutableDictionary* dict) {
 
 void generateAndSaveDefaultControl() {
     NSString *defaultPath = [NSString stringWithFormat:@"%s/controlmap/default.json", getenv("POJAV_HOME")];
-    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".joystick-controls-v1"];
+    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".amethyst-controls-v2"];
     if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath] &&
         [NSFileManager.defaultManager fileExistsAtPath:markerPath]) {
         return;
     }
     [NSFileManager.defaultManager createFileAtPath:markerPath contents:[NSData data] attributes:nil];
+
+    // Cerulean: var olan düzeni silmeden önce yedekle (kullanıcının özelleştirmesi kaybolmasın).
+    if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath]) {
+        NSString *backupPath = [defaultPath stringByAppendingString:@".bak"];
+        [NSFileManager.defaultManager removeItemAtPath:backupPath error:nil];
+        [NSFileManager.defaultManager copyItemAtPath:defaultPath toPath:backupPath error:nil];
+    }
 
     // Generate a v2.7 control
     NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
