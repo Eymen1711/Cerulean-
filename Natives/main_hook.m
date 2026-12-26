@@ -828,6 +828,21 @@ void hooked_exit(int code) {
 }
 
 void* hooked_dlopen(const char* path, int mode) {
+    // Cerulean: MC 26.x (java-objc-bridge) extracts libjcocoa to tmp and System.load()s it. That
+    // runtime-extracted, platform-retagged copy kills the process on-device (log ends right after
+    // "dlopen begin"). Load the copy that ships inside the app bundle (already retagged and
+    // signed at build time) instead.
+    char cerulean_redirect[PATH_MAX];
+    if (path != NULL && strstr(path, "libjcocoa") != NULL && strstr(path, "/tmp/") != NULL) {
+        NSString *cerulean_bundled = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Frameworks/libjcocoa.dylib"];
+        if ([[NSFileManager defaultManager] fileExistsAtPath:cerulean_bundled]) {
+            strlcpy(cerulean_redirect, cerulean_bundled.fileSystemRepresentation, sizeof(cerulean_redirect));
+            NSLog(@"[Cerulean] dlopen redirect: %s -> %s", path, cerulean_redirect);
+            path = cerulean_redirect;
+        } else {
+            NSLog(@"[Cerulean] dlopen redirect skipped: bundled libjcocoa missing");
+        }
+    }
     // ------------------------------------------------------------------
     // Task 106（BMC2 创建存档闪退根治）：拦截 spark 的原生分析器。
     //
