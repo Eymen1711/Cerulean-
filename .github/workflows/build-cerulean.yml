@@ -329,7 +329,7 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "::warning::could not download java-objc-bridge"; exit 0; }
           unzip -l objc.jar | grep -i jcocoa || true
-          entry=$(unzip -Z1 objc.jar | grep -i 'libjcocoa.*dylib$' | head -1)
+          entry=$(unzip -Z1 objc.jar | grep -E '^(.*/)?libjcocoa\.dylib$' | grep -v 'dSYM' | head -1)
           [ -n "$entry" ] || { echo "::warning::libjcocoa not found in jar"; exit 0; }
           unzip -o -q objc.jar "$entry"
           L="$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjcocoa.dylib"
