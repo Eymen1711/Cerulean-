@@ -1,15 +1,18 @@
 # Cerulean
 
-**Cerulean** is an iOS/iPadOS Minecraft Java Edition launcher based on **Amethyst**. It builds on the Amethyst/PojavLauncher codebase with project-specific changes, native iOS integrations, graphics compatibility work, and launcher improvements.
+**Cerulean** is an iOS/iPadOS Minecraft Java Edition launcher built around a **dual-engine foundation combining Amethyst and Air**. It brings together components and ideas from both launcher projects, with Cerulean-specific changes, native iOS integrations, graphics compatibility work, and its own launcher improvements.
 
-> Cerulean is an independent community project. It is not an official Minecraft, Mojang, Microsoft, or Amethyst release.
+> Cerulean is an independent community project. It is not an official Minecraft, Mojang, Microsoft, Amethyst, or Air release.
 
 ## Engine
 
-Cerulean is **Amethyst-based**, not Air-based. The repository contains the Amethyst Xcode project, Amethyst-derived native launcher code, and its Makefile build system.
+Cerulean brings together **both the Amethyst and Air engines/codebases** rather than being exclusively based on either one. The project includes Amethyst-derived native and Java-side components alongside Air-derived launcher functionality. Cerulean adapts and integrates these parts into one iOS/iPadOS launcher.
+
+The exact role of individual upstream components may vary across parts of the application; see the source tree, submodules, and license files for attribution.
 
 ## Highlights
 
+- Combines Amethyst- and Air-based components in one launcher.
 - Launch Minecraft Java Edition on supported iOS/iPadOS devices.
 - Java runtimes for Java 8, 17, 21, and 25 are packaged by the build system.
 - Graphics compatibility components including MobileGlues and other OpenGL/Metal-related libraries.
@@ -137,7 +140,7 @@ Contributions, bug reports, and focused improvements are welcome. Before opening
 
 ## Credits
 
-Cerulean is based on the open-source **Amethyst** project and incorporates work from its upstream contributors and the projects listed in the repository's submodules and license files. See [LICENSE](LICENSE) and the relevant upstream repositories for their respective terms and attribution.
+Cerulean combines and adapts work from the **Amethyst** and **Air** launcher projects, along with other upstream dependencies listed in the repository's submodules and license files. All upstream projects retain their respective licenses and attribution requirements. See [LICENSE](LICENSE) and the relevant upstream repositories for details.
 
 ---
 
