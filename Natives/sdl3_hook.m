@@ -143,6 +143,16 @@ typedef bool (*ame_fn_SDL_OpenURL)(const char *url);   // Task227：SDL 原生�
 typedef bool (*ame_fn_SDL_InitSubSystem)(uint32_t flags);
 typedef bool (*ame_fn_SDL_SetHint)(const char *name, const char *value);
 
+// Cerulean: MC 26.x registers a Java log callback through SDL_SetLogOutputFunction (a libffi
+// closure thunk). On iOS that thunk page is not executable, so the first SDL_LogInfo/SDL_Log*
+// call during SDL_Init jumps into it and the process dies with SIGBUS
+// (hs_err: SIGBUS at pc=0x...0000, frames SDL_LogMessageV <- SDL_InitSubSystem). Swallow the
+// registration so SDL keeps its built-in default output.
+static void ame_SDL_SetLogOutputFunction(void *callback, void *userdata) {
+    (void)callback; (void)userdata;
+    NSLog(@"[Cerulean] SDL_SetLogOutputFunction ignored (ffi closure thunks are not executable on iOS)");
+}
+
 // SDL3 的 SDL_Rect：{ float x, float y, float w, float h; }
 typedef struct { float x, y, w, h; } ame_SDLRect;
 
@@ -560,6 +570,8 @@ static void ame_maybeWrapWindowHook(const char *name, void **out) {
         if (ame_real_OpenURL == NULL)
             ame_real_OpenURL = (ame_fn_SDL_OpenURL)*out;
         *out = (void *)ame_SDL_OpenURL;
+    } else if (strcmp(name, "SDL_SetLogOutputFunction") == 0) {
+        *out = (void *)ame_SDL_SetLogOutputFunction;
     } else if (strcmp(name, "SDL_InitSubSystem") == 0) {
         // Task 114：SDL hint 注入点（必须在真实初始化前设置）
         if (ame_real_InitSubSystem == NULL)
@@ -2764,6 +2776,10 @@ void *amethyst_sdl3_hook_resolve(void *handle, const char *name) {
             ame_real_SetTextInputArea = (ame_fn_SDL_SetTextInputArea)amethyst_orig_dlsym(handle, name);
         NSDebugLog(@"[SDLHook] hooked SDL_SetTextInputArea -> main thread");
         return (void *)ame_SDL_SetTextInputArea;
+    }
+    if (strcmp(name, "SDL_SetLogOutputFunction") == 0) {
+        NSLog(@"[Cerulean] hooked SDL_SetLogOutputFunction -> no-op (dlsym path)");
+        return (void *)ame_SDL_SetLogOutputFunction;
     }
     if (strcmp(name, "SDL_InitSubSystem") == 0) {
         if (ame_real_InitSubSystem == NULL)
