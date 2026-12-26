@@ -242,7 +242,7 @@ BOOL convertLayoutIfNecessary(NSMutableDictionary* dict) {
 
 void generateAndSaveDefaultControl() {
     NSString *defaultPath = [NSString stringWithFormat:@"%s/controlmap/default.json", getenv("POJAV_HOME")];
-    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".amethyst-controls-v3"];
+    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".amethyst-controls-v4"];
     if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath] &&
         [NSFileManager.defaultManager fileExistsAtPath:markerPath]) {
         return;
@@ -277,14 +277,14 @@ void generateAndSaveDefaultControl() {
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"🖱\nSol",
         (int[]){SPECIALBTN_MOUSEPRI,0,0,0},
-        @"${margin}",
-        @"${screen_height} - ${margin} * 3 - ${height} * 3",
+        @"${right} - ${margin} * 2 - ${width}",
+        @"${bottom} - ${margin} * 3 - ${height} * 2",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"🖱\nSağ",
         (int[]){SPECIALBTN_MOUSESEC,0,0,0},
-        @"${margin} * 3 + ${width} * 2",
-        @"${screen_height} - ${margin} * 3 - ${height} * 3",
+        @"${right} - ${margin} * 3 - ${width} * 2",
+        @"${bottom} - ${margin} * 2 - ${height}",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"🖱\nİmleç",
