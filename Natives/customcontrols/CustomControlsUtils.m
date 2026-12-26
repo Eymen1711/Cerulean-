@@ -242,7 +242,7 @@ BOOL convertLayoutIfNecessary(NSMutableDictionary* dict) {
 
 void generateAndSaveDefaultControl() {
     NSString *defaultPath = [NSString stringWithFormat:@"%s/controlmap/default.json", getenv("POJAV_HOME")];
-    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".amethyst-controls-v5"];
+    NSString *markerPath = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@".amethyst-controls-v6"];
     if ([NSFileManager.defaultManager fileExistsAtPath:defaultPath] &&
         [NSFileManager.defaultManager fileExistsAtPath:markerPath]) {
         return;
@@ -277,14 +277,14 @@ void generateAndSaveDefaultControl() {
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"PRI",
         (int[]){SPECIALBTN_MOUSEPRI,0,0,0},
-        @"${margin}",
-        @"${screen_height} - ${margin} * 3 - ${height} * 3",
+        @"0.02326631 * ${screen_width}",
+        @"0.9753418 * ${screen_height} - (px(204.8) / 100.0 * ${preferred_scale}) / 2 - ${height} / 2",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"SEC",
         (int[]){SPECIALBTN_MOUSESEC,0,0,0},
-        @"${margin} * 3 + ${width} * 2",
-        @"${screen_height} - ${margin} * 3 - ${height} * 3",
+        @"0.02326631 * ${screen_width} + ${margin} * 2 + (px(50) / 100.0 * ${preferred_scale}) + (px(204.8) / 100.0 * ${preferred_scale})",
+        @"0.9753418 * ${screen_height} - (px(204.8) / 100.0 * ${preferred_scale}) / 2 - ${height} / 2",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"Mouse",
@@ -331,13 +331,13 @@ void generateAndSaveDefaultControl() {
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"Inv",
         (int[]){GLFW_KEY_E,0,0,0},
-        @"0.02326631 * ${screen_width} + (px(204.8) / 100.0 * ${preferred_scale}) + ${margin}",
+        @"0.02326631 * ${screen_width} + ${margin} * 3 + ${width} * 2 + (px(204.8) / 100.0 * ${preferred_scale})",
         @"${bottom} - ${margin} * 2 - ${height}",
         BTN_SQUARE
     )];
     [dict[@"mControlDataList"] addObject:createButton(@"◇",
         (int[]){GLFW_KEY_LEFT_SHIFT,0,0,0},
-        @"0.02326631 * ${screen_width} + (px(204.8) / 100.0 * ${preferred_scale}) + ${margin}",
+        @"0.02326631 * ${screen_width} + ${margin} * 3 + ${width} * 2 + (px(204.8) / 100.0 * ${preferred_scale})",
         @"${bottom} - ${margin}",
         BTN_SQUARE
     )];
@@ -356,7 +356,7 @@ void generateAndSaveDefaultControl() {
         // PojavLauncher-style movement joystick (replaces WASD buttons)
     NSMutableDictionary *joystick = createButton(@"button",
         (int[]){0,0,0,0},
-        @"0.02326631 * ${screen_width}",
+        @"0.02326631 * ${screen_width} + ${margin} + (px(50) / 100.0 * ${preferred_scale})",
         @"0.9753418 * ${screen_height} - ${height}",
         204.8, 204.8);
     joystick[@"cornerRadius"] = @(100);

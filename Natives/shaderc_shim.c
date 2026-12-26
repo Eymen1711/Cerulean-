@@ -1603,9 +1603,43 @@ void shaderc_compile_options_set_optimization_level(void *options, int level) {
 // 全部编译失败。本拦截把回调存入影子注册表（仅本进程有效，绝不序列化给
 // 沙箱子进程），编译入口用它在调用者线程做文本展开（见 ame_include_expand）。
 // 不转发给 impl：include 语义已在 shim 层收口，impl 收到的是展开后的干净源码。
+#include <mach/mach.h>
+#include <mach/vm_region.h>
+// Cerulean: the include resolver/releaser are LWJGL libffi closure thunks. On this device their
+// pages are not executable (SIGBUS at the thunk address). Log the page protections and try to
+// make the page executable (works when the process is JIT-attached).
+static void ame_cerulean_make_exec(void *fn, const char *what) {
+    if (fn == NULL) return;
+    vm_address_t addr = (vm_address_t)fn;
+    vm_size_t size = 0;
+    vm_region_basic_info_data_64_t info;
+    mach_msg_type_number_t cnt = VM_REGION_BASIC_INFO_COUNT_64;
+    mach_port_t obj = MACH_PORT_NULL;
+    vm_address_t ra = addr;
+    kern_return_t kr = vm_region_64(mach_task_self(), &ra, &size, VM_REGION_BASIC_INFO_64,
+                                    (vm_region_info_t)&info, &cnt, &obj);
+    if (kr != KERN_SUCCESS) {
+        fprintf(stderr, "[Cerulean] closure %s=%p vm_region failed kr=%d\n", what, fn, kr);
+        return;
+    }
+    fprintf(stderr, "[Cerulean] closure %s=%p region=%p+%lu prot=%d max=%d\n", what, fn,
+            (void *)ra, (unsigned long)size, info.protection, info.max_protection);
+    if (info.protection & VM_PROT_EXECUTE) return;
+    vm_address_t page = addr & ~((vm_address_t)vm_page_size - 1);
+    kr = vm_protect(mach_task_self(), page, vm_page_size, FALSE,
+                    VM_PROT_READ | VM_PROT_WRITE | VM_PROT_EXECUTE);
+    fprintf(stderr, "[Cerulean] closure %s vm_protect(RWX) kr=%d\n", what, kr);
+    if (kr != KERN_SUCCESS) {
+        kr = vm_protect(mach_task_self(), page, vm_page_size, FALSE, VM_PROT_READ | VM_PROT_EXECUTE);
+        fprintf(stderr, "[Cerulean] closure %s vm_protect(RX) kr=%d\n", what, kr);
+    }
+}
+
 void shaderc_compile_options_set_include_callbacks(void *options, void *resolver,
                                                    void *result_releaser,
                                                    void *user_data) {
+    ame_cerulean_make_exec(resolver, "resolver");
+    ame_cerulean_make_exec(result_releaser, "releaser");
     pthread_mutex_lock(&ame_opt_shadow_lock);
     ame_opt_shadow_entry_t *e = ame_opt_shadow_slot(options, 1);
     if (e != NULL) {
