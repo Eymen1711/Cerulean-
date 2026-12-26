@@ -1,111 +1,150 @@
 # Cerulean
 
-**Cerulean** is an iOS/iPadOS Minecraft Java Edition launcher built around a **dual-engine foundation combining Amethyst and Air**. It brings together components and ideas from both launcher projects, with Cerulean-specific changes, native iOS integrations, graphics compatibility work, and its own launcher improvements.
+**Cerulean** is an independent Minecraft: Java Edition launcher project for iOS and iPadOS. It is developed with help from the **Air** and **Amethyst** launcher projects: their existing work, technical approaches, components, and ideas provide a foundation that Cerulean builds upon and adapts for its own goals.
 
-> Cerulean is an independent community project. It is not an official Minecraft, Mojang, Microsoft, Amethyst, or Air release.
+Cerulean is **not a dual-engine launcher** and does not claim to run two separate engines side by side. Instead, it is a Cerulean project that draws on work from both Air and Amethyst, bringing relevant parts and project-specific changes together in one launcher.
 
-## Engine
+> Cerulean is an independent community project. It is not an official Minecraft, Mojang, Microsoft, Air, or Amethyst release.
 
-Cerulean brings together **both the Amethyst and Air engines/codebases** rather than being exclusively based on either one. The project includes Amethyst-derived native and Java-side components alongside Air-derived launcher functionality. Cerulean adapts and integrates these parts into one iOS/iPadOS launcher.
+## Project overview
 
-The exact role of individual upstream components may vary across parts of the application; see the source tree, submodules, and license files for attribution.
+The goal of Cerulean is to make Minecraft Java Edition available through an iOS/iPadOS launcher while building on the work already done by projects in this area. Developing a launcher for Apple's mobile platforms involves more than presenting a game menu: the application must coordinate its interface, Java runtime, native libraries, graphics path, input handling, packaging, and device-specific behavior.
 
-## Highlights
+Rather than presenting itself as a completely unrelated implementation, Cerulean acknowledges the technical foundation and prior work it receives from Air and Amethyst. The project adapts and develops that work toward a distinct launcher experience. The precise contribution of each upstream project can differ between components; the repository's source tree, submodules, notices, and license files are the authoritative places to identify individual origins.
 
-- Combines Amethyst- and Air-based components in one launcher.
-- Launch Minecraft Java Edition on supported iOS/iPadOS devices.
-- Java runtimes for Java 8, 17, 21, and 25 are packaged by the build system.
-- Graphics compatibility components including MobileGlues and other OpenGL/Metal-related libraries.
-- LWJGL and native libraries adapted for the iOS environment.
-- Touch controls and customizable on-screen control layouts.
-- Mod and shader management, including Modrinth-based downloads where supported by the app.
+## Relationship with Air and Amethyst
+
+Cerulean is developed with assistance from **both Air and Amethyst**. Their work informs the project's implementation and development direction. Cerulean uses and adapts relevant upstream work where appropriate, then applies its own project structure, integration work, configuration, and changes.
+
+This relationship should be understood as upstream assistance and adaptation—not as a claim that Cerulean contains two independent game engines operating simultaneously.
+
+- **Amethyst:** provides part of the existing iOS/iPadOS Minecraft Java launcher foundation and related technical work that Cerulean builds upon.
+- **Air:** provides additional upstream work, approaches, and launcher-related assistance used in the development of Cerulean.
+- **Cerulean:** is the independent project that brings the relevant work together, adapts it, and maintains its own changes and build workflow.
+
+Credit and license obligations for upstream code remain with their respective authors and projects. Please consult the relevant license files and upstream notices before redistributing modified or derived components.
+
+## Goals
+
+The project aims to:
+
+- Provide a Minecraft Java Edition launcher experience on compatible iPhone and iPad devices.
+- Build on existing Air and Amethyst work instead of misrepresenting that work as entirely original.
+- Keep Cerulean-specific integration and modifications identifiable within the repository.
+- Support the Java runtime versions and native components provided by the current build configuration.
+- Maintain a practical build and packaging workflow for iOS/iPadOS.
+- Improve compatibility across supported game versions, devices, renderers, and installation methods over time.
+
+These are project goals and configured capabilities, not a guarantee that every feature works on every device or Minecraft version.
+
+## Current project highlights
+
+The repository's build configuration and source tree include work related to:
+
+- iOS/iPadOS application and launcher components.
+- Java-side launcher components.
+- Java runtime packaging for Java 8, 17, 21, and 25.
+- Native libraries and platform-specific integration.
+- Graphics compatibility components, including MobileGlues and related OpenGL/Metal-oriented libraries.
+- LWJGL and native library integration for the mobile environment.
+- Touch input and on-screen control resources.
+- Mod, shader, and resource-management areas, including Modrinth-based downloads where supported by the application.
 - ZIP modpack import support.
-- Multiple installation/package targets, including standard IPA and TrollStore-oriented TIPA builds.
-- Automated builds through GitHub Actions.
+- Standard IPA and TrollStore-oriented TIPA packaging targets.
+- Automated build workflows through GitHub Actions.
 
-Feature availability can vary by game version, device, iOS/iPadOS version, renderer, and installation method.
+The presence of a component or build target does not necessarily mean that every related feature is complete, enabled by default, or compatible with every configuration. Check the current source, release notes, and issue tracker for the status of a particular feature.
 
 ## Requirements
 
-### For users
+### Using a release
+
+Requirements depend on the selected release and installation package. In general, you will need:
 
 - A compatible iPhone or iPad.
-- A supported iOS/iPadOS version (the project configuration targets iOS 14.0 and later; individual features may require newer versions).
-- A legitimate Minecraft account for online account-based play.
-- An installation method compatible with the package you download.
+- An iOS/iPadOS version supported by the particular build.
+- A legitimate Minecraft account for account-based online play.
+- An installation method compatible with the package you choose.
+- Any additional runtime permissions or JIT configuration required by that release and device.
 
-Some installation methods or runtime configurations may require additional permissions or JIT support. Follow the instructions provided with the specific release; do not assume every IPA has identical capabilities.
+The project configuration currently targets iOS 14.0 and later, but individual features and dependencies may require a newer system version. Do not assume every package has the same entitlements, runtime setup, or capabilities.
 
-### For building from source
+### Building from source
 
-The current build system expects a macOS build environment with:
+The current build workflow expects a macOS environment with the required Apple development tools and dependencies, including:
 
-- Xcode and the iOS SDK (iOS 14.0 SDK or newer).
+- Xcode and a compatible iOS SDK (iOS 14.0 SDK or newer).
 - Xcode Command Line Tools.
 - CMake.
 - JDK 8 for the build process.
 - `ldid` and `wget`.
 - Git with submodule support.
 
-The repository also contains a Makefile-based build workflow and native C/C++ components.
+Native C/C++ components and the Makefile-based build system are part of the project. Dependency versions and toolchain requirements may change as the project develops.
 
-## Build
+## Getting the source
 
-Clone the repository and its submodules:
+Clone the repository together with its submodules:
 
 ```bash
 git clone --recurse-submodules https://github.com/Eymen1711/Cerulean-.git
 cd Cerulean-
 ```
 
-If you already cloned it without submodules:
+If the repository was cloned without submodules, initialize them with:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-Build the complete application:
+Some components are maintained outside the main repository. Initializing submodules is therefore important for obtaining the source required by the build.
+
+## Building
+
+To build the complete application using the repository's main build workflow:
 
 ```bash
 make all
 ```
 
-Useful targets:
+The Makefile also exposes more focused targets:
 
-```bash
-make help
-make native
-make java
-make jre
-make assets
-make payload
-make package
-make clean
-```
+| Target | Purpose |
+| --- | --- |
+| `make help` | Display available build targets and options |
+| `make native` | Build native components |
+| `make java` | Build Java-side components |
+| `make jre` | Prepare or build Java runtime components |
+| `make assets` | Prepare project assets |
+| `make payload` | Assemble application payload |
+| `make package` | Create distributable package output |
+| `make clean` | Remove generated build files |
 
-Common build options:
+Common build options include:
 
 | Option | Purpose |
 | --- | --- |
-| `RELEASE=1` | Build using Release configuration |
+| `RELEASE=1` | Use the Release configuration |
 | `SLIMMED=1` | Also create a package without bundled Java runtimes |
 | `SLIMMED_ONLY=1` | Create only the slimmed package |
 | `TROLLSTORE_JIT_ENT=1` | Create a TrollStore-oriented TIPA package |
-| `PLATFORM=2` | Target iOS |
+| `PLATFORM=2` | Select the iOS platform target |
 
-Example:
+For example:
 
 ```bash
 make all RELEASE=1
 ```
 
-Build outputs are written to the `artifacts/` directory. Exact output names depend on the selected build options and target platform.
+Build artifacts are written to the `artifacts/` directory. Exact filenames and available package variants depend on the selected options and the current build configuration.
 
-## Project layout
+## Repository layout
+
+The main repository includes the following areas:
 
 | Path | Description |
 | --- | --- |
-| `Amethyst.xcodeproj/` | Xcode project |
+| `Amethyst.xcodeproj/` | Xcode project configuration |
 | `Natives/` | Native iOS, C, and C++ components |
 | `JavaApp/` | Java-side launcher components |
 | `JIT/` | JIT-related integration |
@@ -115,32 +154,62 @@ Build outputs are written to the `artifacts/` directory. Exact output names depe
 | `scripts/` | Build and maintenance scripts |
 | `Makefile` | Main build orchestration |
 
-## Compatibility and troubleshooting
+This overview is intended as a guide. The actual source tree may change as files and components are reorganized.
 
-Minecraft versions have different Java runtime requirements. Select a Java runtime compatible with the Minecraft version being launched. A game may also fail to start if a required native library, renderer, or platform-specific dependency is unavailable.
+## Compatibility notes
 
-When reporting an issue, include:
+Minecraft Java Edition versions can require different Java versions and native libraries. Choose a Java runtime compatible with the Minecraft version you intend to launch. A successful build does not by itself guarantee that a particular game version will run on a particular iOS/iPadOS device.
 
-- Cerulean version or commit.
-- Device model and iOS/iPadOS version.
-- Minecraft version and mod loader, if applicable.
-- Selected Java runtime and renderer.
-- The relevant launcher log or crash report.
+Compatibility can depend on several factors:
 
-Please avoid posting account credentials, access tokens, or other private information in issue reports.
+- Device model and available memory.
+- iOS/iPadOS version.
+- Minecraft version and mod loader.
+- Selected Java runtime.
+- Renderer and graphics backend.
+- Availability and compatibility of native libraries.
+- Installation method, entitlements, and runtime configuration.
+
+When a game fails to launch, first check that the selected Java runtime matches the game's requirements. Also verify the renderer and native-library configuration before assuming that the launcher itself is broken.
+
+## Troubleshooting and bug reports
+
+When opening an issue, include enough technical information to reproduce or understand the problem:
+
+1. Cerulean version, release, or commit.
+2. Device model and iOS/iPadOS version.
+3. Minecraft version and mod loader, if applicable.
+4. Selected Java runtime.
+5. Selected renderer or graphics backend.
+6. The relevant launcher log or crash report.
+7. The steps that led to the issue.
+
+Please remove account credentials, access tokens, session identifiers, and other private information before posting logs. Do not share passwords or authentication data in public issues.
 
 ## Contributing
 
-Contributions, bug reports, and focused improvements are welcome. Before opening a pull request:
+Contributions, bug reports, and focused improvements are welcome. Before submitting a change:
 
-1. Explain the problem or feature being addressed.
-2. Keep changes scoped and include relevant build or test details.
-3. Mention device and OS versions if the change affects runtime behavior.
-4. Do not include copyrighted game assets or private credentials.
+1. Describe the problem or improvement clearly.
+2. Keep the change focused and explain its impact.
+3. Include relevant build or test information.
+4. Mention device and OS versions when runtime behavior is affected.
+5. Preserve upstream license notices and attribution.
+6. Do not add copyrighted game assets, private credentials, or unrelated generated files.
 
-## Credits
+If a change is based on Air, Amethyst, or another upstream project, identify that origin where appropriate and retain the required notices.
 
-Cerulean combines and adapts work from the **Amethyst** and **Air** launcher projects, along with other upstream dependencies listed in the repository's submodules and license files. All upstream projects retain their respective licenses and attribution requirements. See [LICENSE](LICENSE) and the relevant upstream repositories for details.
+## Credits and acknowledgements
+
+Cerulean is developed with help from the **Air** and **Amethyst** launcher projects. Their existing work, ideas, components, and technical approaches contribute to the foundation from which Cerulean is developed. The Cerulean project adapts and builds on relevant upstream work while maintaining its own project-specific integration and modifications.
+
+We acknowledge the developers and contributors behind Air, Amethyst, and the other libraries and tools used by this repository. Their work makes it possible for projects such as Cerulean to continue exploring Minecraft Java Edition on iOS/iPadOS.
+
+All upstream code remains subject to its original license. This README does not replace the license terms or attribution notices supplied by upstream projects. Refer to [LICENSE](LICENSE), submodule metadata, and individual dependency license files for the applicable details.
+
+## Disclaimer
+
+Cerulean is an independent, community-developed project. It is not affiliated with, endorsed by, or officially supported by Mojang Studios, Microsoft, Air, or Amethyst. Minecraft is a trademark of its respective owner. Use of third-party components is subject to their respective licenses and terms.
 
 ---
 
