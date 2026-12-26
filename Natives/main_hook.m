@@ -941,11 +941,12 @@ void* hooked_dlopen(const char* path, int mode) {
     // needsPostLoadFixup 才能避开 musttail 早退路径。
     BOOL needsGl4esRecord = path != NULL && strstr(path, "libgl4es_114") != NULL;
     // Task 132/133 同样需要拿到真实句柄做后处理，与 zink 重绑同款非尾返路径
-    BOOL needsPostLoadFixup = needsZinkRebind || needsJnaDlsymRebind || needsT133Scan || needsGl4esRecord;
+    BOOL cerulean_traceLoad = path != NULL && (strstr(path, "jna") != NULL || strstr(path, ".tmp") != NULL ||
+                                               strstr(path, "jcocoa") != NULL || strstr(path, "/tmp/") != NULL);
+    BOOL needsPostLoadFixup = needsZinkRebind || needsJnaDlsymRebind || needsT133Scan || needsGl4esRecord || cerulean_traceLoad;
 
     // Cerulean teşhis: JNA/.tmp native kütüphane yüklemesinde donma/ölme olursa
     // log'un son satırı hangi aşamada kaldığını göstersin.
-    BOOL cerulean_traceLoad = path != NULL && (strstr(path, "jna") != NULL || strstr(path, ".tmp") != NULL);
     if (cerulean_traceLoad) {
         NSLog(@"[Cerulean] dlopen begin: %s (bypass=%d ppl=%d)", path, shouldUseDyldBypass, shouldUseDyldBypass26PPL);
         fflush(stdout); fflush(stderr);

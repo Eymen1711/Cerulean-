@@ -313,6 +313,43 @@ jobs:
           if otool -L "$L" | tail -n +2 | awk '{print $1}' | grep -vE '^(/usr/lib/|/System/Library/|@rpath/libjnidispatch)' ; then
             echo "::warning::libjnidispatch has non-system dependencies"
           fi
+      - name: Bundle libjcocoa (java-objc-bridge) into the app
+        # MC 26.x (MacosUtil) extracts libjcocoa to tmp and loads it; on-device that runtime-extracted
+        # library kills the process silently. Shipping it in Frameworks (java.library.path) lets
+        # System.loadLibrary find a properly signed copy. Non-fatal: build continues if unavailable.
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p /tmp/objc && cd /tmp/objc
+          ok=0
+          for u in \
+            https://libraries.minecraft.net/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar \
+            https://repo1.maven.org/maven2/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar; do
+            if curl -fsSL --retry 3 -o objc.jar "$u"; then ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "::warning::could not download java-objc-bridge"; exit 0; }
+          unzip -l objc.jar | grep -i jcocoa || true
+          entry=$(unzip -Z1 objc.jar | grep -i 'libjcocoa.*dylib$' | head -1)
+          [ -n "$entry" ] || { echo "::warning::libjcocoa not found in jar"; exit 0; }
+          unzip -o -q objc.jar "$entry"
+          L="$GITHUB_WORKSPACE/Natives/resources/Frameworks/libjcocoa.dylib"
+          cp "$entry" "$L"
+          if lipo -info "$L" | grep -q 'Architectures in the fat'; then
+            lipo -thin arm64 "$L" -output "$L.thin" && mv "$L.thin" "$L"
+          fi
+          file "$L"
+          echo "--- deps before ---"; otool -L "$L"
+          otool -L "$L" | tail -n +2 | awk '{print $1}' | while read -r dep; do
+            case "$dep" in
+              /System/Library/Frameworks/Cocoa.framework/*|/System/Library/Frameworks/AppKit.framework/*)
+                install_name_tool -change "$dep" "/System/Library/Frameworks/UIKit.framework/UIKit" "$L" ;;
+              /System/Library/Frameworks/*.framework/Versions/*/*)
+                fw="${dep#/System/Library/Frameworks/}"; name="${fw%%.framework*}"
+                install_name_tool -change "$dep" "/System/Library/Frameworks/$name.framework/$name" "$L" ;;
+            esac
+          done
+          install_name_tool -id "@rpath/libjcocoa.dylib" "$L" || true
+          echo "--- deps after ---"; otool -L "$L"
       - name: Build for ${{ matrix.platform_name }}
         env:
           IPHONEOS_DEPLOYMENT_TARGET: 14.0
